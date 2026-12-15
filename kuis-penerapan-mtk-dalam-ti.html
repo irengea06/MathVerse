@@ -1,0 +1,459 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kuis Matematika dalam TI | MathVerse</title>
+
+<script>
+window.MathJax = {
+  tex: {inlineMath: [['\\(', '\\)'], ['$', '$']]},
+  svg: {fontCache: 'global'}
+};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+
+<style>
+:root{
+  --bg:#080d1b;--panel:#111a2e;--text:#edf2ff;
+  --muted:#9ba9c5;--purple:#9b7bff;--cyan:#50d9e8;
+  --green:#48d597;--red:#ff7185;--border:rgba(255,255,255,.09);
+}
+*{box-sizing:border-box}
+body{
+  margin:0;min-height:100vh;color:var(--text);
+  background:radial-gradient(ellipse at top left,#19244a 0,transparent 42%),var(--bg);
+  font-family:Inter,system-ui,-apple-system,sans-serif;
+}
+button{font:inherit;cursor:pointer}
+header{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:20px max(5%,calc((100% - 1100px)/2));
+  border-bottom:1px solid var(--border);
+}
+.logo{font-weight:900;letter-spacing:2px}
+.logo span{color:var(--purple)}
+.header-tag{font-size:12px;color:var(--muted)}
+main{max-width:850px;margin:42px auto;padding:0 20px 50px}
+.hero{text-align:center;margin-bottom:28px}
+.eyebrow{color:var(--cyan);font-size:12px;letter-spacing:3px;font-weight:800}
+h1{font-size:clamp(29px,6vw,43px);margin:12px 0}
+.hero p{color:var(--muted);line-height:1.7;margin:0}
+.panel{
+  background:linear-gradient(145deg,rgba(23,35,59,.97),rgba(14,22,39,.97));
+  border:1px solid var(--border);border-radius:22px;
+  padding:clamp(20px,5vw,34px);box-shadow:0 20px 60px #0003;
+}
+.topline{display:flex;justify-content:space-between;gap:12px;align-items:center}
+.counter{font-size:13px;color:var(--muted)}
+.counter strong{color:var(--text)}
+.progress{height:7px;background:#293650;border-radius:20px;margin:16px 0 28px;overflow:hidden}
+.progress div{
+  height:100%;width:0;
+  background:linear-gradient(90deg,var(--purple),var(--cyan));transition:.3s
+}
+.category{
+  display:inline-block;color:var(--cyan);background:#50d9e814;
+  padding:7px 11px;border-radius:8px;font-size:11px;font-weight:800;
+  letter-spacing:1px;text-transform:uppercase
+}
+.question{font-size:clamp(19px,3vw,23px);line-height:1.6;margin:18px 0 24px}
+.mathbox{
+  background:#0b1325;border:1px solid var(--border);
+  border-radius:14px;padding:20px;text-align:center;
+  margin:18px 0;overflow-x:auto;font-size:19px
+}
+.options{display:grid;gap:12px}
+.option{
+  display:flex;align-items:center;gap:14px;text-align:left;
+  width:100%;padding:15px;background:#17243c;color:var(--text);
+  border:1px solid var(--border);border-radius:13px;transition:.2s
+}
+.option:hover:not(:disabled){
+  border-color:var(--purple);transform:translateY(-2px);background:#202e4b
+}
+.option:disabled{cursor:default;opacity:1}
+.letter{
+  flex-shrink:0;width:32px;height:32px;display:grid;place-items:center;
+  border-radius:9px;background:#293754;color:#cbd7f4;font-weight:800
+}
+.option.correct{border-color:var(--green);background:#48d59717}
+.option.correct .letter{background:var(--green);color:#071b15}
+.option.wrong{border-color:var(--red);background:#ff718515}
+.option.wrong .letter{background:var(--red);color:#25070d}
+.feedback{
+  display:none;margin-top:20px;padding:18px;border-radius:14px;
+  line-height:1.7;background:#0b1427;border:1px solid var(--border)
+}
+.feedback.show{display:block}
+.feedback.good{border-color:#48d59766}
+.feedback.bad{border-color:#ff718566}
+.feedback h3{margin:0 0 8px;font-size:16px}
+.feedback p{margin:8px 0;color:#c6d2eb}
+.solution{padding-top:10px;border-top:1px solid var(--border);margin-top:12px}
+.actions{display:flex;justify-content:space-between;gap:12px;margin-top:24px}
+.btn{
+  border:0;border-radius:11px;padding:13px 21px;font-weight:800;
+  color:white;background:linear-gradient(100deg,#7958e9,#467ce9)
+}
+.btn:disabled{opacity:.35;cursor:not-allowed}
+.btn.secondary{background:#263550;color:#dce6ff}
+.result{text-align:center;display:none}
+.result.show{display:block}
+.score{
+  width:145px;height:145px;border-radius:50%;margin:25px auto;
+  display:grid;place-items:center;border:7px solid var(--purple);
+  background:#9b7bff13;font-size:38px;font-weight:900
+}
+.result h2{font-size:27px}
+.result p{color:var(--muted);line-height:1.7}
+.statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:24px 0}
+.stat{background:#0b1427;padding:16px 8px;border-radius:12px}
+.stat strong{display:block;font-size:24px}
+.stat span{font-size:11px;color:var(--muted)}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
+@media(max-width:550px){
+  header{padding:17px 20px}
+  main{margin:28px auto}
+  .actions{flex-direction:column-reverse}
+  .actions button{width:100%}
+}
+</style>
+</head>
+
+<body>
+<header>
+  <div class="logo">MATH<span>VERSE</span></div>
+  <div class="header-tag">INTERACTIVE LEARNING</div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="eyebrow">MATHEMATICS × TECHNOLOGY</div>
+    <h1>Matematika dalam TI</h1>
+    <p>Temukan bagaimana matematika bekerja di balik teknologi digital.</p>
+  </section>
+
+  <section class="panel" id="quizPanel">
+    <div class="topline">
+      <span class="category" id="category">Sistem Bilangan</span>
+      <span class="counter">Soal <strong id="current">1</strong> / <strong id="total">10</strong></span>
+    </div>
+
+    <div class="progress"><div id="progressBar"></div></div>
+
+    <div id="questionArea">
+      <div class="question" id="question"></div>
+      <div id="mathArea"></div>
+      <div class="options" id="options"></div>
+      <div class="feedback" id="feedback" aria-live="polite"></div>
+
+      <div class="actions">
+        <button class="btn secondary" onclick="exitQuiz()">Keluar</button>
+        <button class="btn" id="nextBtn" onclick="nextQuestion()" disabled>
+          Periksa jawaban
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel result" id="resultPanel">
+    <div class="eyebrow">QUIZ COMPLETED</div>
+    <h2>Hasil Kuis Matematika dalam TI</h2>
+    <div class="score" id="scoreCircle">0</div>
+    <p id="resultMessage"></p>
+
+    <div class="statgrid">
+      <div class="stat"><strong id="correctCount">0</strong><span>Benar</span></div>
+      <div class="stat"><strong id="wrongCount">0</strong><span>Salah</span></div>
+      <div class="stat"><strong id="percent">0%</strong><span>Nilai</span></div>
+    </div>
+
+    <button class="btn" onclick="restartQuiz()">Ulangi Kuis</button>
+    <button class="btn secondary" onclick="exitQuiz()">Kembali</button>
+  </section>
+</main>
+
+<footer>MathVerse · Explore Mathematics Beyond Limits</footer>
+
+<script>
+const questions = [
+{
+ category:"Sistem Bilangan",
+ question:"Komputer menggunakan sistem bilangan biner yang hanya memiliki dua digit, yaitu ...",
+ options:["0 dan 1","1 dan 2","0 sampai 9","A sampai F"],
+ answer:0,
+ explanation:"Sistem bilangan biner berbasis 2 dan hanya menggunakan digit 0 serta 1. Sistem ini digunakan untuk merepresentasikan data dalam komputer."
+},
+{
+ category:"Konversi Biner",
+ question:"Bilangan desimal 13 jika dikonversikan ke bilangan biner adalah ...",
+ math:"\\(13_{10}=\\;?_{2}\\)",
+ options:["1010","1011","1101","1110"],
+ answer:2,
+ explanation:"13 = 8 + 4 + 1 = 2³ + 2² + 2⁰. Jadi representasi binernya adalah 1101₂."
+},
+{
+ category:"Logika Boolean",
+ question:"Dalam aljabar Boolean, operasi AND menghasilkan nilai 1 apabila ...",
+ options:[
+  "Kedua input bernilai 0",
+  "Minimal satu input bernilai 1",
+  "Kedua input bernilai 1",
+  "Kedua input berbeda"
+ ],
+ answer:2,
+ explanation:"Operasi AND bernilai 1 hanya jika seluruh input bernilai 1. Jika salah satu input bernilai 0, hasilnya 0."
+},
+{
+ category:"Gerbang Logika",
+ question:"Sebuah gerbang NOT menerima input 0. Berapakah output-nya?",
+ math:"\\(Y=\\neg A,\\quad A=0\\)",
+ options:["0","1","10","Tidak terdefinisi"],
+ answer:1,
+ explanation:"Gerbang NOT membalik nilai input. Jika input 0, output menjadi 1. Jika input 1, output menjadi 0."
+},
+{
+ category:"Himpunan dan Basis Data",
+ question:"Dalam sebuah basis data, himpunan A berisi pengguna yang menyukai matematika dan B berisi pengguna yang menyukai pemrograman. Operasi A ∩ B menunjukkan ...",
+ math:"\\(A\\cap B\\)",
+ options:[
+  "Pengguna yang menyukai matematika saja",
+  "Pengguna yang menyukai pemrograman saja",
+  "Pengguna yang menyukai keduanya",
+  "Seluruh pengguna di luar kedua himpunan"
+ ],
+ answer:2,
+ explanation:"Irisan dua himpunan A ∩ B memuat anggota yang terdapat pada A dan B sekaligus. Dalam konteks ini, pengguna tersebut menyukai matematika dan pemrograman."
+},
+{
+ category:"Matriks dan Grafika",
+ question:"Dalam grafika komputer 2D, koordinat titik dapat ditulis sebagai vektor kolom. Jika titik P(3, 2) ditranslasikan oleh vektor (2, 1), koordinat barunya adalah ...",
+ math:"\\(P'=P+T\\)",
+ options:["(1, 1)","(5, 3)","(6, 2)","(3, 5)"],
+ answer:1,
+ explanation:"Translasi menambahkan komponen vektor secara berpasangan: x' = 3 + 2 = 5 dan y' = 2 + 1 = 3. Jadi titik baru adalah (5, 3)."
+},
+{
+ category:"Algoritma",
+ question:"Sebuah algoritma memeriksa setiap elemen dalam daftar yang terdiri atas n elemen tepat satu kali. Kompleksitas waktunya adalah ...",
+ math:"\\(T(n)\\propto n\\)",
+ options:["O(1)","O(log n)","O(n)","O(n²)"],
+ answer:2,
+ explanation:"Karena setiap elemen diperiksa satu kali, jumlah operasi bertambah sebanding dengan jumlah elemen n. Kompleksitas waktunya adalah O(n), atau linear."
+},
+{
+ category:"Aritmetika Modular",
+ question:"Dalam sistem jam 12 jam, jika sekarang pukul 10.00, maka 5 jam kemudian adalah ...",
+ math:"\\((10+5)\\bmod 12\\)",
+ options:["1.00","2.00","3.00","4.00"],
+ answer:2,
+ explanation:"10 + 5 = 15. Dalam sistem jam 12 jam, 15 mod 12 = 3. Jadi lima jam kemudian adalah pukul 3.00."
+},
+{
+ category:"Peluang Komputasi",
+ question:"Sebuah program memilih satu bilangan secara acak dari 1 sampai 10 dengan peluang yang sama. Peluang terpilihnya bilangan genap adalah ...",
+ math:"\\(P(A)=\\frac{n(A)}{n(S)}\\)",
+ options:["1/5","1/2","2/5","3/5"],
+ answer:1,
+ explanation:"Bilangan genap dari 1 sampai 10 adalah 2, 4, 6, 8, dan 10. Ada 5 hasil yang sesuai dari 10 kemungkinan. Peluangnya 5/10 = 1/2."
+},
+{
+ category:"Jaringan Komputer",
+ question:"Dalam model jaringan komputer yang direpresentasikan sebagai graf, apa yang biasanya diwakili oleh simpul (vertex)?",
+ options:[
+  "Perangkat atau titik jaringan",
+  "Panjang kabel jaringan",
+  "Kecepatan transfer data",
+  "Waktu pengiriman paket"
+ ],
+ answer:0,
+ explanation:"Pada model graf jaringan, simpul (vertex) dapat merepresentasikan perangkat atau titik jaringan, sedangkan sisi (edge) merepresentasikan hubungan atau koneksi antarperangkat."
+}
+];
+
+let order=[];
+let index=0;
+let selected=null;
+let score=0;
+let answered=false;
+
+function shuffle(){
+  order=questions.map((_,i)=>i);
+  for(let i=order.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [order[i],order[j]]=[order[j],order[i]];
+  }
+}
+
+function renderMath(){
+  if(window.MathJax && MathJax.typesetPromise){
+    MathJax.typesetPromise();
+  }
+}
+
+function loadQuestion(){
+  answered=false;
+  selected=null;
+
+  const q=questions[order[index]];
+
+  document.getElementById("current").textContent=index+1;
+  document.getElementById("category").textContent=q.category;
+  document.getElementById("question").textContent=q.question;
+
+  document.getElementById("mathArea").innerHTML=
+    q.math?`<div class="mathbox">${q.math}</div>`:"";
+
+  document.getElementById("feedback").className="feedback";
+  document.getElementById("feedback").innerHTML="";
+
+  document.getElementById("nextBtn").textContent="Periksa jawaban";
+  document.getElementById("nextBtn").disabled=true;
+
+  document.getElementById("progressBar").style.width=
+    (index/questions.length*100)+"%";
+
+  const area=document.getElementById("options");
+  area.innerHTML="";
+
+  q.options.forEach((option,i)=>{
+    const button=document.createElement("button");
+    button.className="option";
+    button.innerHTML=`
+      <span class="letter">${String.fromCharCode(65+i)}</span>
+      <span>${option}</span>
+    `;
+    button.addEventListener("click",()=>selectAnswer(i));
+    area.appendChild(button);
+  });
+
+  renderMath();
+}
+
+function selectAnswer(i){
+  if(answered)return;
+
+  selected=i;
+
+  document.querySelectorAll(".option").forEach((el,j)=>{
+    el.style.borderColor=j===i?"var(--purple)":"";
+    el.style.background=j===i?"#9b7bff20":"";
+  });
+
+  document.getElementById("nextBtn").disabled=false;
+}
+
+function checkAnswer(){
+  if(selected===null)return;
+
+  answered=true;
+
+  const q=questions[order[index]];
+  const correct=selected===q.answer;
+
+  if(correct)score++;
+
+  const buttons=document.querySelectorAll(".option");
+
+  buttons.forEach((el,i)=>{
+    el.disabled=true;
+    el.style.background="";
+    el.style.borderColor="";
+
+    if(i===q.answer)el.classList.add("correct");
+    else if(i===selected)el.classList.add("wrong");
+  });
+
+  const feedback=document.getElementById("feedback");
+  feedback.className="feedback show "+(correct?"good":"bad");
+
+  feedback.innerHTML=`
+    <h3>${correct?"✓ Jawaban benar!":"✕ Belum tepat."}</h3>
+    <p>${correct
+      ?"Bagus! Kamu memahami penerapan matematika ini."
+      :"Jawaban yang benar adalah pilihan "+String.fromCharCode(65+q.answer)+"."}
+    </p>
+    <div class="solution">
+      <strong>Pembahasan:</strong>
+      <p>${q.explanation}</p>
+    </div>
+  `;
+
+  document.getElementById("nextBtn").textContent=
+    index===questions.length-1?"Lihat hasil":"Soal berikutnya";
+
+  renderMath();
+}
+
+function nextQuestion(){
+  if(!answered){
+    checkAnswer();
+    return;
+  }
+
+  index++;
+
+  if(index<questions.length){
+    loadQuestion();
+  }else{
+    showResult();
+  }
+}
+
+function showResult(){
+  document.getElementById("quizPanel").style.display="none";
+
+  const panel=document.getElementById("resultPanel");
+  panel.classList.add("show");
+
+  const wrong=questions.length-score;
+  const percent=Math.round(score/questions.length*100);
+
+  document.getElementById("scoreCircle").textContent=
+    score+"/"+questions.length;
+
+  document.getElementById("correctCount").textContent=score;
+  document.getElementById("wrongCount").textContent=wrong;
+  document.getElementById("percent").textContent=percent+"%";
+
+  let message="";
+
+  if(percent===100){
+    message="Luar biasa! Kamu berhasil menguasai seluruh tantangan matematika dalam TI.";
+  }else if(percent>=80){
+    message="Hebat! Kamu sudah memahami sebagian besar penerapan matematika dalam teknologi.";
+  }else if(percent>=60){
+    message="Bagus! Terus berlatih untuk memperkuat pemahaman matematika dan informatika.";
+  }else{
+    message="Jangan menyerah. Pelajari kembali pembahasan setiap soal dan coba lagi.";
+  }
+
+  document.getElementById("resultMessage").textContent=message;
+}
+
+function restartQuiz(){
+  score=0;
+  index=0;
+  selected=null;
+
+  shuffle();
+
+  document.getElementById("resultPanel").classList.remove("show");
+  document.getElementById("quizPanel").style.display="block";
+
+  loadQuestion();
+}
+
+function exitQuiz(){
+  window.location.href="index.html";
+}
+
+document.getElementById("total").textContent=questions.length;
+
+shuffle();
+loadQuestion();
+</script>
+</body>
+</html>

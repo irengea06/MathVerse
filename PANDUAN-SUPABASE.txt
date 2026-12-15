@@ -1,0 +1,48 @@
+MATHVERSE — PANDUAN KONEKSI SUPABASE
+===================================
+
+APA YANG BERUBAH
+- Admin sekarang meminta login melalui Supabase Auth.
+- Admin memeriksa role akun pada tabel public.profiles. Role harus 'admin'.
+- Topik dan konten disimpan ke tabel public.topics dan public.contents.
+- Website pengunjung mengambil topik dan konten berstatus 'published' dari Supabase.
+- File JSON tetap menjadi sumber awal/cadangan ketika database masih kosong atau konfigurasi belum aktif.
+
+LANGKAH 1 — ISI KONFIGURASI
+Buka file assets/supabase-config.js menggunakan VS Code / Notepad.
+Isi:
+  url     = Project URL dari Supabase > Project Settings > API
+  anonKey = Publishable key (biasanya diawali sb_publishable_)
+Jangan pernah menaruh service_role key atau secret key di file website.
+Jangan mengirim URL/key privat, password, atau screenshot yang menampilkan kredensial ke chat.
+
+LANGKAH 2 — PASTIKAN TABEL DAN ROLE
+Di Supabase, pastikan tersedia tabel:
+- public.profiles (kolom id, role)
+- public.topics (id, slug, title, short_title, description, page, status, has_material, has_quiz)
+- public.contents (id, topic_slug, content_type, title, description, content_data, status)
+Role akun admin pada public.profiles harus bernilai 'admin'.
+RLS harus aktif dan policy admin/public yang sebelumnya dibuat harus tetap aktif.
+
+LANGKAH 3 — JALANKAN DI XAMPP
+Salin isi folder mathverse-irma ke folder project aktif di htdocs (setelah backup).
+Jalankan Apache dari XAMPP.
+Buka: http://localhost/mathverse-irma-admin-v1/mathverse-irma/admin/login.html
+Masuk menggunakan email dan password akun Supabase yang sudah dibuat.
+
+LANGKAH 4 — CEK DATA AWAL
+Saat pertama kali Admin berhasil masuk, jika tabel topics masih kosong, Admin akan mengimpor topics.json ke Supabase.
+Konten awal dari file JSON juga akan dimasukkan jika tabel contents belum memiliki konten untuk jenis tersebut.
+
+LANGKAH 5 — UJI PUBLIKASI
+1. Tambahkan atau edit topik dari Admin.
+2. Tambahkan konten, simpan, lalu tekan Publikasikan.
+3. Buka halaman pengunjung di tab baru dan muat ulang.
+4. Pastikan konten yang berstatus Draft tidak tampil dan konten Published tampil.
+5. Uji link website online setelah frontend di-hosting.
+
+CATATAN PENTING
+- Supabase adalah database/auth, bukan hosting website. Agar dosen dapat mengakses dari perangkat lain, frontend MathVerse tetap harus dipublikasikan ke hosting seperti GitHub Pages/Netlify.
+- Untuk tahap lokal, URL localhost hanya bisa dibuka di komputer yang menjalankan XAMPP.
+- CDN Supabase membutuhkan koneksi internet.
+- Paket ini sudah diperiksa sintaks JavaScript-nya, tetapi belum dapat diuji ke project Supabase milik pengguna karena URL/key dan akun tidak tersedia di lingkungan pengujian.

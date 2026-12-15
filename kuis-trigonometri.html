@@ -1,0 +1,576 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080d1c">
+<title>Kuis Perbandingan Trigonometri | MathVerse</title>
+
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['\\(', '\\)']],
+    displayMath: [['\\[', '\\]']]
+  },
+  svg: { fontCache: 'global' }
+};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+
+<style>
+:root {
+  --bg:#080d1c;
+  --panel:#111a30;
+  --panel2:#172440;
+  --line:#293957;
+  --text:#eef4ff;
+  --muted:#9eacc8;
+  --purple:#8b5cf6;
+  --cyan:#22d3ee;
+  --green:#34d399;
+  --red:#fb7185;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;min-height:100vh;color:var(--text);
+  background:radial-gradient(circle at 85% 0%,#28205b 0,transparent 32%),
+  radial-gradient(circle at 0% 70%,#103b55 0,transparent 28%),var(--bg);
+  font:15px/1.65 Inter,"Segoe UI",Arial,sans-serif;
+}
+button{font:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+.shell{width:min(100% - 30px,1000px);margin:auto;padding:23px 0 45px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px}
+.brand{font-weight:900;letter-spacing:.12em}
+.brand span{color:var(--cyan)}
+.link{
+  color:var(--muted);text-decoration:none;border:1px solid var(--line);
+  padding:8px 14px;border-radius:30px;font-size:13px
+}
+.hero{
+  position:relative;overflow:hidden;padding:35px;border-radius:26px;
+  border:1px solid #414775;background:linear-gradient(120deg,#251c55,#12354d);
+  box-shadow:0 20px 65px #0005
+}
+.hero:after{
+  content:"θ";position:absolute;right:7%;top:-65px;
+  font-size:240px;font-weight:900;color:#ffffff0b
+}
+.eyebrow{color:var(--cyan);font-size:12px;font-weight:850;letter-spacing:.17em;text-transform:uppercase}
+.hero h1{font-size:clamp(32px,6vw,52px);line-height:1.12;margin:12px 0}
+.hero p{max-width:680px;color:#c5d0e8}
+.tags{display:flex;gap:9px;flex-wrap:wrap;margin-top:20px}
+.tag{background:#ffffff12;border:1px solid #ffffff20;border-radius:10px;padding:7px 11px;font-size:12px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+.stat{background:#101a30;border:1px solid var(--line);border-radius:15px;padding:14px}
+.stat small{display:block;color:var(--muted)}
+.stat strong{font-size:21px}
+.quiz{
+  background:#0e172bdc;border:1px solid var(--line);
+  border-radius:22px;padding:clamp(18px,4vw,32px)
+}
+.quiz-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.badge{background:#7c3aed25;color:#c4b5fd;border-radius:9px;padding:6px 11px;font-size:12px;font-weight:800}
+.muted{color:var(--muted);font-size:13px}
+.progress{height:9px;background:#263653;border-radius:20px;overflow:hidden;margin:17px 0 25px}
+.progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--purple),var(--cyan));transition:width .3s}
+.question{font-size:clamp(19px,3vw,25px);font-weight:750;line-height:1.5;margin:13px 0 20px}
+.options{display:grid;gap:10px}
+.option{
+  width:100%;display:flex;align-items:center;gap:13px;text-align:left;
+  padding:13px;color:var(--text);background:#101b32;
+  border:1px solid var(--line);border-radius:13px;transition:.2s
+}
+.option:hover:not(:disabled){border-color:var(--cyan);background:#1b2946;transform:translateY(-2px)}
+.option:disabled{cursor:default}
+.letter{
+  display:grid;place-items:center;flex-shrink:0;width:34px;height:34px;
+  border-radius:10px;background:#263653;font-weight:850
+}
+.option.correct{background:#064e3b;border-color:var(--green)}
+.option.correct .letter{background:var(--green);color:#052e24}
+.option.wrong{background:#4c1728;border-color:var(--red)}
+.option.wrong .letter{background:var(--red);color:#450a16}
+.feedback{
+  display:none;margin-top:20px;padding:17px;border-radius:14px;
+  background:#101b32;border:1px solid var(--line);animation:appear .3s ease
+}
+.feedback.show{display:block}
+.feedback.correct{border-color:#16865e}
+.feedback.wrong{border-color:#a83b59}
+.feedback-title{font-weight:850;margin-bottom:8px}
+.feedback.correct .feedback-title{color:var(--green)}
+.feedback.wrong .feedback-title{color:var(--red)}
+.solution{
+  background:#080f21;border-radius:11px;padding:13px;margin-top:12px;
+  overflow-x:auto;color:#dce8ff
+}
+.solution p{margin:7px 0}
+.actions{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:22px}
+.btn{border:0;border-radius:11px;padding:11px 17px;font-weight:800;color:white;background:linear-gradient(110deg,var(--purple),#536cf5)}
+.btn.secondary{background:#1b2b48;border:1px solid var(--line);color:#dce8ff}
+.hidden{display:none!important}
+.result-screen{display:none;text-align:center;padding:18px 5px;animation:appear .4s ease}
+.result-screen.show{display:block}
+.score-circle{
+  width:155px;height:155px;margin:20px auto;border-radius:50%;
+  display:grid;place-items:center;background:linear-gradient(145deg,#33216c,#123b57);
+  border:5px solid var(--purple);box-shadow:0 0 35px #8b5cf633
+}
+.score-circle strong{display:block;font-size:42px;line-height:1.2}
+.score-circle small{color:var(--muted)}
+.result-screen h2{font-size:29px;margin:10px 0}
+.result-screen p{color:var(--muted)}
+.result-details{
+  max-width:480px;margin:22px auto;text-align:left;padding:16px;
+  border-radius:14px;background:#101b32;border:1px solid var(--line)
+}
+.result-details div{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--line)}
+.result-details div:last-child{border:0}
+.footer{text-align:center;color:#71819e;font-size:12px;margin-top:22px}
+@keyframes appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(max-width:600px){
+  .shell{width:calc(100% - 22px);padding-top:14px}
+  .hero{padding:23px}
+  .hero:after{font-size:150px;right:-5%}
+  .stats{grid-template-columns:1fr}
+  .stat{display:flex;justify-content:space-between;align-items:center}
+  .stat strong{font-size:18px}
+}
+</style>
+</head>
+
+<body>
+<main class="shell">
+
+<header class="top">
+  <div class="brand">MATH<span>VERSE</span></div>
+  <a class="link" href="index.html">← Dashboard</a>
+</header>
+
+<section class="hero">
+  <div class="eyebrow">MathVerse · Interactive Assessment</div>
+  <h1>Kuis Perbandingan<br>Trigonometri</h1>
+  <p>
+    Seberapa baik kamu memahami hubungan antara sudut dan sisi
+    segitiga siku-siku? Uji kemampuanmu melalui soal konsep,
+    perhitungan, sudut istimewa, dan penerapan trigonometri.
+  </p>
+  <div class="tags">
+    <span class="tag">10 Soal</span>
+    <span class="tag">Pilihan Ganda</span>
+    <span class="tag">Pembahasan Otomatis</span>
+    <span class="tag">MathJax Equation</span>
+  </div>
+</section>
+
+<section class="stats">
+  <div class="stat"><small>Jumlah soal</small><strong>10</strong></div>
+  <div class="stat"><small>Skor maksimal</small><strong>100</strong></div>
+  <div class="stat"><small>Waktu pengerjaan</small><strong>Bebas</strong></div>
+</section>
+
+<section class="quiz">
+
+  <div id="questionArea">
+    <div class="quiz-head">
+      <span class="badge" id="category">KONSEP DASAR</span>
+      <span class="muted" id="counter">Soal 1 dari 10</span>
+    </div>
+
+    <div class="progress">
+      <div class="progress-fill" id="progress"></div>
+    </div>
+
+    <div class="eyebrow">Pertanyaan</div>
+    <div class="question" id="question"></div>
+    <div class="options" id="options"></div>
+
+    <div class="feedback" id="feedback" aria-live="polite">
+      <div class="feedback-title" id="feedbackTitle"></div>
+      <div id="feedbackText"></div>
+      <div class="solution" id="solution"></div>
+    </div>
+
+    <div class="actions">
+      <button class="btn secondary" id="exitBtn" onclick="confirmExit()">Keluar</button>
+      <button class="btn hidden" id="nextBtn" onclick="nextQuestion()">Soal Berikutnya →</button>
+    </div>
+  </div>
+
+  <div class="result-screen" id="resultScreen">
+    <div class="eyebrow">Assessment Completed</div>
+    <div class="score-circle">
+      <div><strong id="finalScore">0</strong><small>Nilai akhir</small></div>
+    </div>
+    <h2 id="resultTitle">Kuis Selesai!</h2>
+    <p id="resultMessage"></p>
+
+    <div class="result-details">
+      <div><span>Jawaban benar</span><strong id="correctCount">0</strong></div>
+      <div><span>Jawaban salah</span><strong id="wrongCount">0</strong></div>
+      <div><span>Total soal</span><strong>10</strong></div>
+      <div><span>Nilai akhir</span><strong id="scoreDetail">0</strong></div>
+    </div>
+
+    <button class="btn" onclick="restartQuiz()">↻ Ulangi Kuis</button>
+  </div>
+
+</section>
+
+<div class="footer">MATHVERSE LEARNING STUDIO · PERBANDINGAN TRIGONOMETRI</div>
+</main>
+
+<script>
+const questions = [
+{
+ category:"Konsep Dasar",
+ question:"Pada segitiga siku-siku, sisi yang berada tepat di depan sudut siku-siku disebut ...",
+ options:[
+  {text:"Sisi depan",correct:false},
+  {text:"Sisi samping",correct:false},
+  {text:"Sisi miring (hipotenusa)",correct:true},
+  {text:"Garis tinggi",correct:false}
+ ],
+ explanation:"Sisi miring atau hipotenusa merupakan sisi yang berhadapan dengan sudut siku-siku dan merupakan sisi terpanjang segitiga.",
+ solution:[
+  "Segitiga siku-siku memiliki satu sudut sebesar 90°.",
+  "Sisi yang berhadapan dengan sudut 90° disebut hipotenusa atau sisi miring.",
+  "Sisi ini menjadi penyebut pada perbandingan sinus dan cosinus."
+ ]
+},
+{
+ category:"Perbandingan Sinus",
+ question:"Dalam segitiga siku-siku, terhadap sudut α, sisi depan memiliki panjang 3 cm dan sisi miring 5 cm. Berapakah nilai sin α?",
+ options:[
+  {text:"\\(\\frac{3}{5}\\)",correct:true},
+  {text:"\\(\\frac{4}{5}\\)",correct:false},
+  {text:"\\(\\frac{3}{4}\\)",correct:false},
+  {text:"\\(\\frac{5}{3}\\)",correct:false}
+ ],
+ explanation:"Sinus merupakan perbandingan sisi depan terhadap sisi miring.",
+ solution:[
+  "\\(\\sin\\alpha=\\frac{\\text{sisi depan}}{\\text{sisi miring}}\\)",
+  "\\(\\sin\\alpha=\\frac{3}{5}\\)",
+  "Jadi, nilai sin α adalah 3/5 atau 0,6."
+ ]
+},
+{
+ category:"Perbandingan Cosinus",
+ question:"Sebuah segitiga siku-siku memiliki sisi samping terhadap sudut α sepanjang 4 cm dan sisi miring 5 cm. Nilai cos α adalah ...",
+ options:[
+  {text:"\\(\\frac{3}{5}\\)",correct:false},
+  {text:"\\(\\frac{4}{5}\\)",correct:true},
+  {text:"\\(\\frac{4}{3}\\)",correct:false},
+  {text:"\\(\\frac{5}{4}\\)",correct:false}
+ ],
+ explanation:"Cosinus membandingkan sisi samping dengan sisi miring.",
+ solution:[
+  "\\(\\cos\\alpha=\\frac{\\text{sisi samping}}{\\text{sisi miring}}\\)",
+  "\\(\\cos\\alpha=\\frac{4}{5}\\)",
+  "Jadi, nilai cos α adalah 4/5 atau 0,8."
+ ]
+},
+{
+ category:"Perbandingan Tangen",
+ question:"Perbandingan trigonometri tangen pada segitiga siku-siku didefinisikan sebagai ...",
+ options:[
+  {text:"Sisi depan dibagi sisi miring",correct:false},
+  {text:"Sisi samping dibagi sisi miring",correct:false},
+  {text:"Sisi depan dibagi sisi samping",correct:true},
+  {text:"Sisi miring dibagi sisi depan",correct:false}
+ ],
+ explanation:"Tangen membandingkan sisi depan dengan sisi samping terhadap sudut yang sedang ditinjau.",
+ solution:[
+  "\\(\\tan\\alpha=\\frac{\\text{sisi depan}}{\\text{sisi samping}}\\)",
+  "Ingat pola SOH–CAH–TOA:",
+  "TOA berarti Tangent = Opposite / Adjacent."
+ ]
+},
+{
+ category:"Menghitung Tangen",
+ question:"Terhadap sudut α, sisi depan sebuah segitiga siku-siku adalah 6 cm dan sisi sampingnya 8 cm. Nilai tan α adalah ...",
+ options:[
+  {text:"\\(\\frac{3}{4}\\)",correct:true},
+  {text:"\\(\\frac{4}{3}\\)",correct:false},
+  {text:"\\(\\frac{3}{5}\\)",correct:false},
+  {text:"\\(\\frac{5}{4}\\)",correct:false}
+ ],
+ explanation:"Tangen diperoleh dengan membagi panjang sisi depan dengan panjang sisi samping.",
+ solution:[
+  "\\(\\tan\\alpha=\\frac{6}{8}\\)",
+  "\\(\\tan\\alpha=\\frac{3}{4}=0,75\\)",
+  "Jadi, nilai tan α adalah 3/4."
+ ]
+},
+{
+ category:"Sudut Istimewa",
+ question:"Berapakah nilai sin 30°?",
+ options:[
+  {text:"\\(\\frac{1}{2}\\)",correct:true},
+  {text:"\\(\\frac{\\sqrt{2}}{2}\\)",correct:false},
+  {text:"\\(\\frac{\\sqrt{3}}{2}\\)",correct:false},
+  {text:"\\(1\\)",correct:false}
+ ],
+ explanation:"Sudut 30° merupakan salah satu sudut istimewa yang memiliki nilai sinus 1/2.",
+ solution:[
+  "Dari tabel sudut istimewa:",
+  "\\(\\sin 30^\\circ=\\frac{1}{2}\\)",
+  "Nilai tersebut juga dapat diperoleh dari segitiga istimewa 30°–60°–90°."
+ ]
+},
+{
+ category:"Sudut Istimewa",
+ question:"Nilai cos 60° sama dengan ...",
+ options:[
+  {text:"\\(0\\)",correct:false},
+  {text:"\\(\\frac{1}{2}\\)",correct:true},
+  {text:"\\(\\frac{\\sqrt{2}}{2}\\)",correct:false},
+  {text:"\\(1\\)",correct:false}
+ ],
+ explanation:"Cosinus 60° bernilai 1/2.",
+ solution:[
+  "Berdasarkan tabel sudut istimewa:",
+  "\\(\\cos 60^\\circ=\\frac{1}{2}\\)",
+  "Perhatikan bahwa nilai cos 60° sama dengan sin 30°."
+ ]
+},
+{
+ category:"Penerapan Tangen",
+ question:"Seorang siswa berdiri sejauh 10 meter dari kaki sebuah tiang. Sudut elevasi dari posisi siswa ke puncak tiang adalah 45°. Jika tinggi mata siswa diabaikan, berapakah tinggi tiang?",
+ options:[
+  {text:"5 meter",correct:false},
+  {text:"10 meter",correct:true},
+  {text:"15 meter",correct:false},
+  {text:"20 meter",correct:false}
+ ],
+ explanation:"Jarak horizontal menjadi sisi samping, sedangkan tinggi tiang menjadi sisi depan. Karena diketahui sudut dan sisi samping, gunakan tangen.",
+ solution:[
+  "Diketahui: jarak = 10 m dan α = 45°.",
+  "\\(\\tan45^\\circ=\\frac{h}{10}\\)",
+  "\\(1=\\frac{h}{10}\\)",
+  "\\(h=10\\text{ m}\\)",
+  "Jadi, tinggi tiang adalah 10 meter."
+ ]
+},
+{
+ category:"Penerapan Sinus",
+ question:"Sebuah tangga sepanjang 10 meter bersandar pada dinding dan membentuk sudut 30° terhadap permukaan tanah. Berapakah ketinggian ujung tangga pada dinding?",
+ options:[
+  {text:"\\(5\\sqrt{3}\\) meter",correct:false},
+  {text:"5 meter",correct:true},
+  {text:"10 meter",correct:false},
+  {text:"\\(10\\sqrt{3}\\) meter",correct:false}
+ ],
+ explanation:"Panjang tangga merupakan sisi miring, sedangkan tinggi pada dinding merupakan sisi depan. Gunakan sinus.",
+ solution:[
+  "Diketahui: sisi miring = 10 m dan α = 30°.",
+  "\\(\\sin30^\\circ=\\frac{h}{10}\\)",
+  "\\(\\frac{1}{2}=\\frac{h}{10}\\)",
+  "\\(h=10\\times\\frac{1}{2}=5\\text{ m}\\)",
+  "Jadi, tinggi ujung tangga adalah 5 meter."
+ ]
+},
+{
+ category:"Menentukan Sudut",
+ question:"Sebuah segitiga siku-siku memiliki sisi depan dan sisi samping yang sama panjang terhadap sudut α. Jika α merupakan sudut lancip, berapakah besar sudut tersebut?",
+ options:[
+  {text:"30°",correct:false},
+  {text:"45°",correct:true},
+  {text:"60°",correct:false},
+  {text:"90°",correct:false}
+ ],
+ explanation:"Jika sisi depan dan sisi samping sama panjang, nilai tangennya adalah 1. Sudut lancip yang memiliki tangen 1 adalah 45°.",
+ solution:[
+  "\\(\\tan\\alpha=\\frac{\\text{sisi depan}}{\\text{sisi samping}}\\)",
+  "Karena kedua sisi sama panjang:",
+  "\\(\\tan\\alpha=1\\)",
+  "Maka:",
+  "\\(\\alpha=45^\\circ\\)",
+  "Jadi, besar sudut α adalah 45°."
+ ]
+}
+];
+
+let quizQuestions=[];
+let current=0;
+let score=0;
+let correctTotal=0;
+let wrongTotal=0;
+let answered=false;
+
+function shuffle(array){
+  const result=[...array];
+  for(let i=result.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [result[i],result[j]]=[result[j],result[i]];
+  }
+  return result;
+}
+
+function typeset(){
+  if(window.MathJax && MathJax.typesetPromise){
+    MathJax.typesetPromise();
+  }
+}
+
+function loadQuestion(){
+  answered=false;
+  const q=quizQuestions[current];
+
+  document.getElementById("category").textContent=q.category;
+  document.getElementById("counter").textContent=
+    `Soal ${current+1} dari ${quizQuestions.length}`;
+  document.getElementById("progress").style.width=
+    `${current/quizQuestions.length*100}%`;
+  document.getElementById("question").textContent=q.question;
+
+  const options=document.getElementById("options");
+  options.innerHTML="";
+
+  q.options.forEach((option,index)=>{
+    const button=document.createElement("button");
+    button.className="option";
+
+    const letter=document.createElement("span");
+    letter.className="letter";
+    letter.textContent=String.fromCharCode(65+index);
+
+    const label=document.createElement("span");
+    label.innerHTML=option.text;
+
+    button.append(letter,label);
+    button.addEventListener("click",()=>selectAnswer(index));
+    options.appendChild(button);
+  });
+
+  const feedback=document.getElementById("feedback");
+  feedback.className="feedback";
+  document.getElementById("feedbackTitle").textContent="";
+  document.getElementById("feedbackText").textContent="";
+  document.getElementById("solution").innerHTML="";
+
+  document.getElementById("nextBtn").classList.add("hidden");
+  document.getElementById("exitBtn").classList.remove("hidden");
+
+  typeset();
+}
+
+function selectAnswer(selected){
+  if(answered)return;
+  answered=true;
+
+  const q=quizQuestions[current];
+  const correctIndex=q.options.findIndex(option=>option.correct);
+  const isCorrect=selected===correctIndex;
+
+  document.querySelectorAll(".option").forEach((button,index)=>{
+    button.disabled=true;
+    if(index===correctIndex)button.classList.add("correct");
+    if(index===selected && !isCorrect)button.classList.add("wrong");
+  });
+
+  if(isCorrect){
+    score+=10;
+    correctTotal++;
+  }else{
+    wrongTotal++;
+  }
+
+  const feedback=document.getElementById("feedback");
+  feedback.className=`feedback show ${isCorrect?"correct":"wrong"}`;
+
+  document.getElementById("feedbackTitle").textContent=
+    isCorrect?"✓ Jawaban benar!":"✕ Jawaban belum tepat";
+
+  document.getElementById("feedbackText").textContent=q.explanation;
+
+  const solution=document.getElementById("solution");
+  solution.innerHTML="<b>Pembahasan langkah demi langkah:</b>";
+
+  q.solution.forEach(line=>{
+    const p=document.createElement("p");
+    p.innerHTML=line;
+    solution.appendChild(p);
+  });
+
+  document.getElementById("progress").style.width=
+    `${(current+1)/quizQuestions.length*100}%`;
+
+  document.getElementById("nextBtn").textContent=
+    current===quizQuestions.length-1
+    ?"Lihat Hasil Akhir →"
+    :"Soal Berikutnya →";
+
+  document.getElementById("nextBtn").classList.remove("hidden");
+  document.getElementById("exitBtn").classList.add("hidden");
+
+  typeset();
+}
+
+function nextQuestion(){
+  if(!answered)return;
+
+  if(current<quizQuestions.length-1){
+    current++;
+    loadQuestion();
+  }else{
+    showResult();
+  }
+}
+
+function showResult(){
+  document.getElementById("questionArea").classList.add("hidden");
+  document.getElementById("resultScreen").classList.add("show");
+  document.getElementById("progress").style.width="100%";
+
+  document.getElementById("finalScore").textContent=score;
+  document.getElementById("correctCount").textContent=correctTotal;
+  document.getElementById("wrongCount").textContent=wrongTotal;
+  document.getElementById("scoreDetail").textContent=score;
+
+  let title,message;
+
+  if(score>=90){
+    title="Luar Biasa!";
+    message="Pemahamanmu tentang perbandingan trigonometri sangat baik. Pertahankan!";
+  }else if(score>=70){
+    title="Bagus!";
+    message="Kamu sudah memahami sebagian besar konsep. Terus tingkatkan kemampuanmu!";
+  }else if(score>=50){
+    title="Terus Berlatih!";
+    message="Kamu sudah memiliki dasar pemahaman. Pelajari kembali pembahasan setiap soal.";
+  }else{
+    title="Jangan Menyerah!";
+    message="Tidak apa-apa. Buka kembali materi PPT, pahami konsepnya, lalu coba lagi.";
+  }
+
+  document.getElementById("resultTitle").textContent=title;
+  document.getElementById("resultMessage").textContent=message;
+}
+
+function restartQuiz(){
+  current=0;
+  score=0;
+  correctTotal=0;
+  wrongTotal=0;
+  quizQuestions=shuffle(questions);
+
+  document.getElementById("questionArea").classList.remove("hidden");
+  document.getElementById("resultScreen").classList.remove("show");
+
+  loadQuestion();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function confirmExit(){
+  if(confirm("Apakah kamu ingin keluar dari kuis?")){
+    window.location.href="index.html";
+  }
+}
+
+restartQuiz();
+</script>
+</body>
+</html>

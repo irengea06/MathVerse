@@ -1,0 +1,1359 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Matematika dalam Teknologi Informasi | MathVerse</title>
+
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['\\(', '\\)']],
+    displayMath: [['\\[', '\\]']]
+  },
+  svg: { fontCache: 'global' }
+};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+:root {
+  --bg: #080b18;
+  --panel: #11172b;
+  --panel2: #171f38;
+  --line: rgba(255,255,255,.09);
+  --text: #f3f5ff;
+  --muted: #a4aecb;
+  --purple: #a78bfa;
+  --blue: #60a5fa;
+  --cyan: #67e8f9;
+  --green: #6ee7b7;
+  --yellow: #fcd34d;
+  --pink: #f9a8d4;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(circle at 80% 10%, rgba(99,102,241,.13), transparent 28%),
+    radial-gradient(circle at 10% 90%, rgba(34,211,238,.08), transparent 30%),
+    var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  min-height: 100vh;
+}
+
+button { font: inherit; }
+
+.app {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  min-height: 100vh;
+}
+
+.sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  padding: 25px 17px;
+  border-right: 1px solid var(--line);
+  background: rgba(8,11,24,.92);
+  backdrop-filter: blur(18px);
+  z-index: 10;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 8px 10px 23px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 20px;
+}
+
+.brand-icon {
+  width: 39px;
+  height: 39px;
+  border-radius: 13px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg,var(--purple),var(--blue));
+  color: #080b18;
+  font-size: 21px;
+  font-weight: 800;
+}
+
+.brand strong {
+  font-family: 'Space Grotesk',sans-serif;
+  font-size: 17px;
+}
+
+.brand small {
+  display: block;
+  color: var(--muted);
+  font-size: 10px;
+  margin-top: 3px;
+}
+
+.nav-label {
+  color: #687493;
+  font-size: 10px;
+  letter-spacing: 1.8px;
+  font-weight: 700;
+  padding: 13px 10px 9px;
+}
+
+.nav button {
+  display: flex;
+  width: 100%;
+  gap: 10px;
+  align-items: center;
+  padding: 11px 12px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  border-radius: 11px;
+  text-align: left;
+  cursor: pointer;
+  font-size: 12px;
+  margin: 3px 0;
+  transition: .2s;
+}
+
+.nav button:hover,
+.nav button.active {
+  color: white;
+  background: rgba(167,139,250,.12);
+  border-color: rgba(167,139,250,.2);
+}
+
+.nav button.active { color: var(--purple); }
+
+.nav-num {
+  margin-left: auto;
+  color: #697594;
+  font-size: 10px;
+}
+
+.sidebar-bottom {
+  margin-top: 25px;
+  padding: 14px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.main {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 34px;
+  background: rgba(8,11,24,.83);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--line);
+}
+
+.topbar small { color: var(--muted); }
+
+.progress-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.progress {
+  width: 125px;
+  height: 5px;
+  background: #252d47;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.progress-bar {
+  width: 5%;
+  height: 100%;
+  background: linear-gradient(90deg,var(--purple),var(--cyan));
+  transition: width .3s;
+}
+
+.content {
+  width: min(1100px,100%);
+  margin: auto;
+  padding: 38px 48px 100px;
+}
+
+.slide { display: none; animation: enter .35s ease; }
+.slide.active { display: block; }
+
+@keyframes enter {
+  from { opacity: 0; transform: translateY(9px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.eyebrow {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  color: var(--cyan);
+  background: rgba(103,232,249,.08);
+  border: 1px solid rgba(103,232,249,.17);
+  border-radius: 30px;
+  padding: 7px 12px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+}
+
+h1,h2,h3 {
+  font-family: 'Space Grotesk',sans-serif;
+  line-height: 1.15;
+}
+
+h1 {
+  font-size: clamp(37px,6vw,68px);
+  letter-spacing: -2.5px;
+  margin: 23px 0 17px;
+}
+
+h2 {
+  font-size: clamp(28px,4vw,42px);
+  letter-spacing: -1.3px;
+  margin: 17px 0 14px;
+}
+
+h3 { font-size: 17px; margin: 0 0 10px; }
+
+p {
+  color: var(--muted);
+  line-height: 1.85;
+  font-size: 14px;
+}
+
+.lead {
+  font-size: 17px;
+  max-width: 760px;
+  line-height: 1.8;
+}
+
+.gradient {
+  background: linear-gradient(100deg,#c4b5fd,#60a5fa,#67e8f9);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero {
+  min-height: 440px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-art {
+  position: absolute;
+  right: 5%;
+  top: 12%;
+  width: 270px;
+  height: 270px;
+  border-radius: 50%;
+  border: 1px solid rgba(167,139,250,.25);
+  background: radial-gradient(circle,rgba(167,139,250,.15),transparent 68%);
+  display: grid;
+  place-items: center;
+  font-size: 100px;
+  opacity: .8;
+}
+
+.hero-art::before,
+.hero-art::after {
+  content: '';
+  position: absolute;
+  border: 1px solid rgba(103,232,249,.2);
+  border-radius: 50%;
+  inset: 25px;
+}
+
+.hero-art::after { inset: -25px; }
+
+.hero-copy { position: relative; z-index: 1; max-width: 720px; }
+
+.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 28px;
+}
+
+.pill {
+  border: 1px solid var(--line);
+  padding: 8px 12px;
+  border-radius: 30px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 15px;
+  margin: 23px 0;
+}
+
+.grid.three { grid-template-columns: repeat(3,minmax(0,1fr)); }
+
+.card {
+  background: linear-gradient(145deg,rgba(23,31,56,.94),rgba(15,21,39,.94));
+  border: 1px solid var(--line);
+  border-radius: 17px;
+  padding: 20px;
+  min-width: 0;
+}
+
+.card p { font-size: 12px; margin-bottom: 0; }
+
+.icon {
+  width: 39px;
+  height: 39px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font-size: 19px;
+  margin-bottom: 15px;
+  background: rgba(167,139,250,.12);
+}
+
+.callout {
+  padding: 17px 19px;
+  background: rgba(96,165,250,.08);
+  border: 1px solid rgba(96,165,250,.2);
+  border-left: 3px solid var(--blue);
+  border-radius: 12px;
+  margin: 20px 0;
+}
+
+.callout p { margin: 5px 0 0; }
+
+.mathbox {
+  background: #0b1224;
+  border: 1px solid rgba(167,139,250,.2);
+  padding: 17px;
+  border-radius: 13px;
+  overflow-x: auto;
+  margin: 15px 0;
+  color: #e8e8ff;
+}
+
+.mathbox .MathJax { color: white !important; }
+
+.tag {
+  display: inline-block;
+  color: var(--purple);
+  font-size: 10px;
+  letter-spacing: 1px;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin-bottom: 9px;
+}
+
+.steps {
+  display: grid;
+  gap: 10px;
+  margin: 15px 0;
+}
+
+.step {
+  display: flex;
+  gap: 13px;
+  align-items: flex-start;
+  background: rgba(255,255,255,.025);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 13px;
+}
+
+.step b {
+  width: 25px;
+  height: 25px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  background: rgba(167,139,250,.15);
+  color: var(--purple);
+  font-size: 11px;
+}
+
+.step p { margin: 0; font-size: 12px; }
+
+.demo {
+  background: linear-gradient(145deg,#151d36,#10172a);
+  border: 1px solid rgba(103,232,249,.18);
+  border-radius: 18px;
+  padding: 21px;
+  margin: 22px 0;
+}
+
+.demo h3 { color: var(--cyan); }
+
+.demo label {
+  display: block;
+  font-size: 11px;
+  color: var(--muted);
+  margin: 12px 0 6px;
+}
+
+.demo input,
+.demo select {
+  width: 100%;
+  background: #090f20;
+  color: white;
+  border: 1px solid #303b5c;
+  border-radius: 9px;
+  padding: 11px;
+  outline: none;
+}
+
+.demo input:focus,
+.demo select:focus { border-color: var(--purple); }
+
+.btn {
+  border: 0;
+  padding: 10px 15px;
+  border-radius: 10px;
+  background: linear-gradient(100deg,var(--purple),var(--blue));
+  color: #090d1b;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  margin-top: 13px;
+}
+
+.btn.secondary {
+  background: #26314e;
+  color: white;
+  border: 1px solid var(--line);
+}
+
+.result {
+  padding: 13px;
+  margin-top: 13px;
+  border-radius: 10px;
+  background: rgba(110,231,183,.08);
+  border: 1px solid rgba(110,231,183,.2);
+  color: var(--green);
+  font-size: 13px;
+  line-height: 1.7;
+  min-height: 43px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 14px 0;
+  font-size: 12px;
+}
+
+th,td {
+  border-bottom: 1px solid var(--line);
+  padding: 11px;
+  text-align: left;
+}
+
+th { color: var(--cyan); background: rgba(103,232,249,.05); }
+td { color: var(--muted); }
+
+.bar-list { display: grid; gap: 13px; margin-top: 18px; }
+
+.bar-row {
+  display: grid;
+  grid-template-columns: 100px 1fr 45px;
+  align-items: center;
+  gap: 10px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.bar-track {
+  height: 10px;
+  background: #27304b;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  border-radius: 20px;
+  background: linear-gradient(90deg,var(--purple),var(--cyan));
+}
+
+.quiz-option {
+  display: block;
+  width: 100%;
+  text-align: left;
+  border: 1px solid var(--line);
+  background: rgba(255,255,255,.025);
+  color: var(--text);
+  padding: 13px;
+  border-radius: 10px;
+  cursor: pointer;
+  margin: 8px 0;
+  font-size: 12px;
+}
+
+.quiz-option:hover { border-color: var(--purple); }
+.quiz-option.correct { border-color: var(--green); background: rgba(110,231,183,.09); }
+.quiz-option.wrong { border-color: #fb7185; background: rgba(251,113,133,.08); }
+
+.quiz-feedback {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
+  margin-top: 12px;
+}
+
+.quiz-progress {
+  color: var(--cyan);
+  font-size: 11px;
+  margin-bottom: 12px;
+}
+
+.footer-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  border-top: 1px solid var(--line);
+  margin-top: 45px;
+  padding-top: 18px;
+}
+
+.footer-nav button {
+  background: var(--panel2);
+  border: 1px solid var(--line);
+  color: white;
+  border-radius: 10px;
+  padding: 11px 16px;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.footer-nav button:disabled { opacity: .3; cursor: not-allowed; }
+
+.source-list li {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.8;
+  margin: 9px 0;
+}
+
+.source-list a { color: var(--cyan); text-decoration: none; }
+.source-list a:hover { text-decoration: underline; }
+
+.mobile-menu { display: none; }
+
+@media(max-width:850px) {
+  .app { grid-template-columns: 1fr; }
+  .sidebar {
+    position: fixed;
+    left: -280px;
+    width: 260px;
+    transition: .25s;
+    box-shadow: 15px 0 40px rgba(0,0,0,.35);
+  }
+  .sidebar.open { left: 0; }
+  .mobile-menu {
+    display: inline-block;
+    border: 1px solid var(--line);
+    background: var(--panel);
+    color: white;
+    border-radius: 9px;
+    padding: 8px 11px;
+    cursor: pointer;
+  }
+  .topbar { padding: 12px 16px; }
+  .content { padding: 27px 20px 70px; }
+  .hero-art { opacity: .2; right: -40px; }
+}
+
+@media(max-width:600px) {
+  .grid,.grid.three { grid-template-columns: 1fr; }
+  h1 { font-size: 39px; }
+  .progress { width: 70px; }
+  .bar-row { grid-template-columns: 75px 1fr 35px; }
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+<aside class="sidebar" id="sidebar">
+  <div class="brand">
+    <div class="brand-icon">∑</div>
+    <div>
+      <strong>MathVerse</strong>
+      <small>MATHEMATICS × TECHNOLOGY</small>
+    </div>
+  </div>
+
+  <div class="nav-label">MATERI PRESENTASI</div>
+  <nav class="nav" id="nav"></nav>
+
+  <div class="sidebar-bottom">
+    <strong style="color:white">Learning objective</strong><br>
+    Memahami bagaimana konsep matematika diterapkan untuk membangun, menganalisis, dan mengembangkan teknologi informasi.
+  </div>
+</aside>
+
+<main class="main">
+  <header class="topbar">
+    <div style="display:flex;align-items:center;gap:12px">
+      <button class="mobile-menu" onclick="toggleSidebar()">☰</button>
+      <small>MathVerse / Penerapan Matematika dalam TI</small>
+    </div>
+    <div class="progress-wrap">
+      <span id="counter">01 / 18</span>
+      <div class="progress"><div class="progress-bar" id="progress"></div></div>
+    </div>
+  </header>
+
+  <div class="content">
+
+  <!-- 1 -->
+  <section class="slide active" data-title="Pembukaan">
+    <div class="hero">
+      <div class="hero-art">∑</div>
+      <div class="hero-copy">
+        <span class="eyebrow">MATHVERSE LEARNING SERIES</span>
+        <h1>Matematika dalam <span class="gradient">Teknologi Informasi</span></h1>
+        <p class="lead">Dari teori abstrak menjadi solusi nyata: bagaimana matematika bekerja di balik algoritma, kecerdasan buatan, keamanan digital, dan jaringan komputer.</p>
+        <div class="hero-meta">
+          <span class="pill">📐 Konsep matematika</span>
+          <span class="pill">💻 Implementasi TI</span>
+          <span class="pill">⚡ Simulasi interaktif</span>
+        </div>
+      </div>
+    </div>
+    <div class="callout">
+      <strong>Pertanyaan pemantik</strong>
+      <p>Ketika kita membuka aplikasi, menerima rekomendasi video, atau melakukan transaksi digital, apakah matematika sedang bekerja di balik layar?</p>
+    </div>
+  </section>
+
+  <!-- 2 -->
+  <section class="slide" data-title="Tujuan Pembelajaran">
+    <span class="eyebrow">01 · ORIENTASI</span>
+    <h2>Apa yang akan dipelajari?</h2>
+    <p class="lead">Setelah mempelajari materi ini, peserta diharapkan mampu menjelaskan hubungan konsep matematika dengan penerapan teknologi informasi.</p>
+    <div class="grid">
+      <div class="card"><div class="icon">🧠</div><h3>Memahami fondasi</h3><p>Mengenali peran logika, himpunan, graf, matriks, statistika, probabilitas, dan teori bilangan.</p></div>
+      <div class="card"><div class="icon">⚙️</div><h3>Menghubungkan konsep</h3><p>Menjelaskan bagaimana konsep matematika digunakan dalam algoritma dan sistem digital.</p></div>
+      <div class="card"><div class="icon">🔍</div><h3>Menganalisis contoh</h3><p>Membaca contoh perhitungan sederhana yang menggambarkan proses teknologi.</p></div>
+      <div class="card"><div class="icon">💡</div><h3>Berpikir solutif</h3><p>Memahami bahwa matematika membantu merancang sistem yang efisien, akurat, dan aman.</p></div>
+    </div>
+  </section>
+
+  <!-- 3 -->
+  <section class="slide" data-title="Hubungan Matematika dan TI">
+    <span class="eyebrow">02 · KONSEP DASAR</span>
+    <h2>Mengapa TI membutuhkan matematika?</h2>
+    <p class="lead">Teknologi informasi tidak hanya berkaitan dengan menulis kode. Sistem digital juga membutuhkan aturan logis, representasi data, perhitungan, dan analisis.</p>
+    <div class="grid three">
+      <div class="card"><div class="icon">🧩</div><h3>Logika</h3><p>Menentukan kondisi dan keputusan yang harus diambil oleh program.</p></div>
+      <div class="card"><div class="icon">📊</div><h3>Representasi</h3><p>Mengubah data menjadi bentuk numerik atau struktur yang dapat diproses.</p></div>
+      <div class="card"><div class="icon">🎯</div><h3>Optimasi</h3><p>Mencari solusi yang lebih cepat, efisien, dan sesuai kebutuhan.</p></div>
+    </div>
+    <div class="callout">
+      <strong>Gagasan utama</strong>
+      <p>Matematika menjadi fondasi untuk memahami bagaimana sistem bekerja, bukan sekadar kumpulan rumus yang harus dihafalkan.</p>
+    </div>
+  </section>
+
+  <!-- 4 -->
+  <section class="slide" data-title="Matematika Diskrit dan Algoritma">
+    <span class="eyebrow">03 · PENERAPAN PERTAMA</span>
+    <h2>Matematika diskrit dan algoritma</h2>
+    <p>Matematika diskrit mempelajari objek yang terpisah atau dapat dihitung, seperti bilangan bulat, himpunan, relasi, logika, graf, dan struktur kombinatorial.</p>
+    <div class="grid">
+      <div class="card"><div class="icon">🌳</div><h3>Struktur data</h3><p>Tree, graph, stack, dan queue memiliki dasar konsep matematika diskrit.</p></div>
+      <div class="card"><div class="icon">🧭</div><h3>Algoritma</h3><p>Konsep matematika membantu merancang langkah penyelesaian masalah secara sistematis.</p></div>
+      <div class="card"><div class="icon">🔗</div><h3>Relasi dan graf</h3><p>Digunakan untuk memodelkan hubungan antardata dan koneksi dalam jaringan.</p></div>
+      <div class="card"><div class="icon">⏱️</div><h3>Kompleksitas</h3><p>Menganalisis kebutuhan waktu dan ruang ketika algoritma memproses data.</p></div>
+    </div>
+    <div class="callout">
+      <strong>Contoh penerapan</strong>
+      <p>Ketika aplikasi mencari sebuah nama dalam daftar pengguna, algoritma pencarian menentukan bagaimana data diperiksa dan berapa banyak langkah yang diperlukan.</p>
+    </div>
+  </section>
+
+  <!-- 5 -->
+  <section class="slide" data-title="Kompleksitas Algoritma">
+    <span class="eyebrow">04 · ANALISIS ALGORITMA</span>
+    <h2>Mengukur efisiensi algoritma</h2>
+    <p>Kompleksitas waktu menggambarkan pertumbuhan jumlah operasi algoritma terhadap ukuran input. Salah satu notasi yang sering digunakan adalah Big-O.</p>
+    <div class="mathbox">
+      \[
+      O(1),\quad O(\log n),\quad O(n),\quad O(n^2)
+      \]
+    </div>
+    <div class="grid">
+      <div class="card"><h3>Linear — \(O(n)\)</h3><p>Jumlah operasi bertambah sebanding dengan jumlah data.</p></div>
+      <div class="card"><h3>Kuadratik — \(O(n^2)\)</h3><p>Jumlah operasi tumbuh sebanding dengan kuadrat ukuran data.</p></div>
+    </div>
+    <div class="demo">
+      <h3>Eksplorasi jumlah operasi</h3>
+      <p>Masukkan jumlah data untuk melihat gambaran pertumbuhan operasi pada dua model sederhana.</p>
+      <label>Jumlah data (n)</label>
+      <input type="number" id="complexN" min="1" max="10000" value="100">
+      <button class="btn" onclick="calcComplexity()">Hitung perbandingan</button>
+      <div class="result" id="complexResult">Hasil akan muncul di sini.</div>
+      <div id="complexBars" class="bar-list"></div>
+    </div>
+    <p><small>Catatan: jumlah operasi di sini merupakan model ilustratif, bukan pengukuran waktu eksekusi nyata. Big-O menjelaskan laju pertumbuhan, bukan durasi pasti.</small></p>
+  </section>
+
+  <!-- 6 -->
+  <section class="slide" data-title="AI dan Data Science">
+    <span class="eyebrow">05 · PENERAPAN KEDUA</span>
+    <h2>Aljabar linear dalam AI dan data science</h2>
+    <p>Aljabar linear mempelajari vektor, matriks, dan operasi di antaranya. Dalam AI dan machine learning, data sering direpresentasikan sebagai kumpulan angka yang kemudian diproses melalui operasi matematis.</p>
+    <div class="grid">
+      <div class="card"><div class="icon">➗</div><h3>Vektor</h3><p>Dapat merepresentasikan fitur suatu objek, misalnya nilai beberapa karakteristik produk.</p></div>
+      <div class="card"><div class="icon">▦</div><h3>Matriks</h3><p>Dapat menyimpan kumpulan data atau parameter yang digunakan dalam perhitungan model.</p></div>
+    </div>
+    <div class="mathbox">
+      \[
+      A =
+      \begin{bmatrix}
+      2 & 1\\
+      3 & 2
+      \end{bmatrix},
+      \qquad
+      x =
+      \begin{bmatrix}
+      4\\
+      5
+      \end{bmatrix}
+      \]
+      \[
+      Ax =
+      \begin{bmatrix}
+      2(4)+1(5)\\
+      3(4)+2(5)
+      \end{bmatrix}
+      =
+      \begin{bmatrix}
+      13\\
+      22
+      \end{bmatrix}
+      \]
+    </div>
+    <p>Hasil perkalian matriks dan vektor menghasilkan nilai baru yang merupakan kombinasi berbobot dari input. Operasi semacam ini menjadi salah satu dasar perhitungan dalam jaringan saraf.</p>
+  </section>
+
+  <!-- 7 -->
+  <section class="slide" data-title="Simulasi Matriks">
+    <span class="eyebrow">06 · LAB MATEMATIKA</span>
+    <h2>Lab: perkalian matriks dan vektor</h2>
+    <p>Ubah nilai input untuk melihat bagaimana setiap komponen vektor hasil diperoleh.</p>
+    <div class="demo">
+      <h3>Input vektor</h3>
+      <div class="grid">
+        <div><label>Nilai x₁</label><input type="number" id="x1" value="4"></div>
+        <div><label>Nilai x₂</label><input type="number" id="x2" value="5"></div>
+      </div>
+      <p>Matriks tetap:</p>
+      <div class="mathbox">
+        \[
+        A=\begin{bmatrix}2&1\\3&2\end{bmatrix}
+        \]
+      </div>
+      <button class="btn" onclick="matrixCalc()">Hitung Ax</button>
+      <div class="result" id="matrixResult">Hasil: [13, 22]</div>
+    </div>
+    <div class="callout">
+      <strong>Makna dalam TI</strong>
+      <p>Dalam model machine learning, operasi matriks dapat dilakukan berulang kali terhadap data dan parameter untuk menghasilkan transformasi atau prediksi.</p>
+    </div>
+  </section>
+
+  <!-- 8 -->
+  <section class="slide" data-title="Statistika dan Probabilitas">
+    <span class="eyebrow">07 · PENERAPAN KETIGA</span>
+    <h2>Statistika dan probabilitas</h2>
+    <p>Statistika membantu mengolah data menjadi informasi. Probabilitas membantu memperkirakan kemungkinan suatu peristiwa ketika hasilnya belum pasti.</p>
+    <div class="grid">
+      <div class="card"><div class="icon">📊</div><h3>Statistika</h3><p>Menganalisis data performa aplikasi, perilaku pengguna, dan tren penggunaan layanan.</p></div>
+      <div class="card"><div class="icon">🎲</div><h3>Probabilitas</h3><p>Membantu sistem memperkirakan kemungkinan kejadian berdasarkan informasi yang tersedia.</p></div>
+    </div>
+    <div class="mathbox">
+      Rata-rata:
+      \[
+      \bar{x}=\frac{\sum_{i=1}^{n}x_i}{n}
+      \]
+      Probabilitas:
+      \[
+      P(A)=\frac{\text{banyak hasil yang mendukung A}}
+      {\text{banyak seluruh hasil yang mungkin}}
+      \]
+    </div>
+    <div class="callout">
+      <strong>Contoh penerapan</strong>
+      <p>Platform digital dapat menganalisis pola penggunaan untuk memperbaiki layanan. Sistem rekomendasi juga dapat menggunakan pendekatan probabilistik untuk memperkirakan konten yang relevan.</p>
+    </div>
+  </section>
+
+  <!-- 9 -->
+  <section class="slide" data-title="Kalkulator Statistik">
+    <span class="eyebrow">08 · LAB MATEMATIKA</span>
+    <h2>Lab: menghitung rata-rata data</h2>
+    <p>Misalnya, kita ingin menghitung rata-rata waktu respons sebuah aplikasi dari beberapa pengukuran.</p>
+    <div class="demo">
+      <h3>Kalkulator mean</h3>
+      <label>Masukkan data, pisahkan dengan koma</label>
+      <input id="dataInput" value="120, 150, 100, 130, 110">
+      <button class="btn" onclick="meanCalc()">Hitung rata-rata</button>
+      <div class="result" id="meanResult">Hasil perhitungan akan tampil di sini.</div>
+    </div>
+    <div class="callout">
+      <strong>Interpretasi</strong>
+      <p>Rata-rata memberikan gambaran umum dari sekumpulan pengukuran. Namun, rata-rata saja belum cukup untuk menggambarkan seluruh variasi data; ukuran seperti median dan simpangan baku dapat melengkapi analisis.</p>
+    </div>
+  </section>
+
+  <!-- 10 -->
+  <section class="slide" data-title="Keamanan Siber">
+    <span class="eyebrow">09 · PENERAPAN KEEMPAT</span>
+    <h2>Matematika dalam keamanan siber</h2>
+    <p>Keamanan siber menggunakan berbagai konsep matematika untuk mendukung kerahasiaan, autentikasi, dan integritas informasi digital.</p>
+    <div class="grid">
+      <div class="card"><div class="icon">🔐</div><h3>Kriptografi</h3><p>Mengubah informasi menjadi bentuk yang hanya dapat dipahami oleh pihak yang memiliki otorisasi.</p></div>
+      <div class="card"><div class="icon">🔢</div><h3>Teori bilangan</h3><p>Bilangan prima, pembagian, dan aritmetika modulo menjadi konsep penting dalam sejumlah sistem kriptografi.</p></div>
+      <div class="card"><div class="icon">🛡️</div><h3>Aljabar</h3><p>Struktur aljabar digunakan dalam berbagai konstruksi kriptografi modern.</p></div>
+      <div class="card"><div class="icon">✍️</div><h3>Tanda tangan digital</h3><p>Mendukung pemeriksaan keaslian dan integritas pesan atau dokumen digital.</p></div>
+    </div>
+    <div class="callout">
+      <strong>Contoh di kehidupan sehari-hari</strong>
+      <p>Ketika pengguna mengakses layanan online melalui koneksi aman, mekanisme kriptografi membantu melindungi komunikasi dan data yang dikirimkan.</p>
+    </div>
+  </section>
+
+  <!-- 11 -->
+  <section class="slide" data-title="Aritmetika Modulo">
+    <span class="eyebrow">10 · LAB MATEMATIKA</span>
+    <h2>Lab: memahami aritmetika modulo</h2>
+    <p>Aritmetika modulo berhubungan dengan sisa pembagian. Konsep ini digunakan dalam teori bilangan dan menjadi salah satu dasar matematis dalam kriptografi.</p>
+    <div class="mathbox">
+      \[
+      17 \bmod 5 = 2
+      \]
+      Karena:
+      \[
+      17=3(5)+2
+      \]
+    </div>
+    <div class="demo">
+      <h3>Kalkulator modulo</h3>
+      <div class="grid">
+        <div><label>Bilangan a</label><input type="number" id="modA" value="17"></div>
+        <div><label>Modulus m</label><input type="number" id="modM" value="5" min="1"></div>
+      </div>
+      <button class="btn" onclick="modCalc()">Hitung sisa</button>
+      <div class="result" id="modResult">17 mod 5 = 2</div>
+    </div>
+    <div class="callout">
+      <strong>Catatan penting</strong>
+      <p>Contoh modulo di atas hanya memperkenalkan operasi sisa pembagian. Sistem kriptografi modern jauh lebih kompleks dan tidak dapat disamakan dengan kalkulator modulo sederhana ini.</p>
+    </div>
+  </section>
+
+  <!-- 12 -->
+  <section class="slide" data-title="Jaringan Komputer dan Graf">
+    <span class="eyebrow">11 · PENERAPAN KELIMA</span>
+    <h2>Teori graf dalam jaringan komputer</h2>
+    <p>Teori graf memodelkan objek dan hubungan antarobjek. Dalam jaringan komputer, perangkat dapat direpresentasikan sebagai simpul, sedangkan koneksi ant perangkat direpresentasikan sebagai sisi.</p>
+    <div class="grid">
+      <div class="card"><h3>Vertex / simpul</h3><p>Mewakili perangkat atau titik dalam jaringan.</p></div>
+      <div class="card"><h3>Edge / sisi</h3><p>Mewakili koneksi atau hubungan antarsimpul.</p></div>
+    </div>
+    <div class="mathbox">
+      \[
+      G=(V,E)
+      \]
+      \[
+      V=\{A,B,C,D\}
+      \]
+      \[
+      E=\{(A,B),(A,C),(B,D),(C,D)\}
+      \]
+    </div>
+    <p>Graf berbobot dapat menambahkan nilai pada setiap sisi, misalnya biaya, jarak, atau estimasi waktu pengiriman data. Algoritma pencarian jalur dapat menggunakan bobot tersebut untuk menentukan rute yang sesuai.</p>
+    <div class="callout">
+      <strong>Contoh penerapan</strong>
+      <p>Perutean data di jaringan membutuhkan pemilihan jalur melalui sejumlah perangkat yang saling terhubung.</p>
+    </div>
+  </section>
+
+  <!-- 13 -->
+  <section class="slide" data-title="Internet of Things">
+    <span class="eyebrow">12 · PENERAPAN KEENAM</span>
+    <h2>Matematika dalam Internet of Things</h2>
+    <p>Internet of Things (IoT) menghubungkan perangkat fisik, sensor, dan sistem digital sehingga data dari lingkungan dapat dikumpulkan dan dianalisis.</p>
+    <div class="grid">
+      <div class="card"><div class="icon">🌡️</div><h3>Sensor</h3><p>Menghasilkan data seperti suhu, kelembapan, cahaya, atau tekanan.</p></div>
+      <div class="card"><div class="icon">📡</div><h3>Jaringan</h3><p>Mengirimkan data dari perangkat menuju sistem pemrosesan.</p></div>
+      <div class="card"><div class="icon">📈</div><h3>Analisis</h3><p>Matematika membantu mengolah dan menafsirkan data sensor.</p></div>
+      <div class="card"><div class="icon">🤖</div><h3>Keputusan otomatis</h3><p>Sistem dapat merespons kondisi berdasarkan aturan atau model analisis.</p></div>
+    </div>
+    <div class="callout">
+      <strong>Ilustrasi</strong>
+      <p>Sistem pemantauan suhu ruangan dapat membaca data sensor, menghitung nilai rata-rata, lalu membandingkannya dengan batas yang telah ditentukan untuk memberikan pemberitahuan.</p>
+    </div>
+  </section>
+
+  <!-- 14 -->
+  <section class="slide" data-title="Studi Kasus IoT">
+    <span class="eyebrow">13 · STUDI KASUS</span>
+    <h2>Studi kasus: pemantauan suhu</h2>
+    <p>Sebuah sensor mencatat suhu ruangan setiap jam. Sistem ingin menghitung rata-rata suhu dari lima pembacaan.</p>
+    <div class="mathbox">
+      \[
+      T=\{27,28,29,28,30\}
+      \]
+      \[
+      \bar{T}=\frac{27+28+29+28+30}{5}
+      =28.4^\circ C
+      \]
+    </div>
+    <div class="card">
+      <span class="tag">Interpretasi hasil</span>
+      <h3>Rata-rata suhu = 28,4 °C</h3>
+      <p>Nilai tersebut merangkum lima pengukuran. Sistem dapat menggunakan hasil ini sebagai salah satu informasi untuk pemantauan kondisi ruangan.</p>
+    </div>
+    <div class="callout">
+      <strong>Hal yang perlu diperhatikan</strong>
+      <p>Keputusan otomatis tidak seharusnya hanya bergantung pada satu nilai rata-rata. Sistem perlu mempertimbangkan batas operasional, kualitas sensor, dan kondisi aktual.</p>
+    </div>
+  </section>
+
+  <!-- 15 -->
+  <section class="slide" data-title="Integrasi Matematika dalam TI">
+    <span class="eyebrow">14 · KETERKAITAN</span>
+    <h2>Satu teknologi, banyak konsep matematika</h2>
+    <p>Dalam penerapan nyata, beberapa cabang matematika sering bekerja bersama untuk menyelesaikan satu permasalahan teknologi.</p>
+    <table>
+      <thead><tr><th>Teknologi</th><th>Konsep matematika</th><th>Peran</th></tr></thead>
+      <tbody>
+        <tr><td>Algoritma</td><td>Logika, kombinatorika</td><td>Menyusun langkah dan menganalisis efisiensi.</td></tr>
+        <tr><td>AI / ML</td><td>Aljabar linear, kalkulus, statistika</td><td>Memproses data dan melatih model.</td></tr>
+        <tr><td>Keamanan digital</td><td>Teori bilangan, aljabar</td><td>Mendukung konstruksi kriptografi.</td></tr>
+        <tr><td>Jaringan komputer</td><td>Teori graf, optimasi</td><td>Memodelkan koneksi dan rute.</td></tr>
+        <tr><td>IoT</td><td>Statistika, probabilitas</td><td>Menganalisis data sensor dan ketidakpastian.</td></tr>
+      </tbody>
+    </table>
+    <div class="callout">
+      <strong>Kesimpulan antara</strong>
+      <p>Matematika tidak bekerja sendirian. Konsep-konsepnya saling melengkapi dalam proses perancangan, pengembangan, dan evaluasi sistem teknologi informasi.</p>
+    </div>
+  </section>
+
+  <!-- 16 -->
+  <section class="slide" data-title="Tantangan dan Manfaat">
+    <span class="eyebrow">15 · REFLEKSI</span>
+    <h2>Manfaat memahami matematika bagi pengembang TI</h2>
+    <div class="grid">
+      <div class="card"><div class="icon">🧠</div><h3>Berpikir logis</h3><p>Membantu memecah masalah menjadi langkah-langkah yang dapat dianalisis.</p></div>
+      <div class="card"><div class="icon">🎯</div><h3>Lebih teliti</h3><p>Membantu mengurangi kesalahan dalam perhitungan dan pemrosesan data.</p></div>
+      <div class="card"><div class="icon">⚡</div><h3>Solusi efisien</h3><p>Mendukung pemilihan algoritma dan metode yang sesuai.</p></div>
+      <div class="card"><div class="icon">🚀</div><h3>Inovasi teknologi</h3><p>Menjadi bekal untuk memahami dan mengembangkan teknologi baru.</p></div>
+    </div>
+    <p>Tantangan yang sering muncul adalah memahami hubungan antara teori matematika dan praktik teknologi. Mempelajari konsep melalui contoh penerapan dapat membuat hubungan tersebut lebih mudah dipahami.</p>
+  </section>
+
+  <!-- 17 -->
+  <section class="slide" data-title="Rangkuman">
+    <span class="eyebrow">16 · RANGKUMAN</span>
+    <h2>Matematika bukan sekadar teori</h2>
+    <p class="lead">Matematika merupakan fondasi penting dalam berbagai bidang teknologi informasi.</p>
+    <div class="steps">
+      <div class="step"><b>1</b><p><strong>Matematika diskrit</strong><br>Menjadi dasar struktur data, graf, logika, dan analisis algoritma.</p></div>
+      <div class="step"><b>2</b><p><strong>Aljabar linear</strong><br>Mendukung representasi data dan perhitungan dalam AI serta machine learning.</p></div>
+      <div class="step"><b>3</b><p><strong>Statistika dan probabilitas</strong><br>Membantu analisis data dan pengambilan keputusan dalam kondisi tidak pasti.</p></div>
+      <div class="step"><b>4</b><p><strong>Teori bilangan dan aljabar</strong><br>Menjadi dasar matematis berbagai sistem kriptografi.</p></div>
+      <div class="step"><b>5</b><p><strong>Teori graf dan pemodelan</strong><br>Membantu memahami jaringan komputer dan sistem IoT.</p></div>
+    </div>
+    <div class="callout">
+      <strong>Pesan utama</strong>
+      <p>Memahami matematika berarti memperkuat kemampuan untuk merancang, menganalisis, dan mengembangkan solusi teknologi yang bermanfaat.</p>
+    </div>
+  </section>
+
+  <!-- 18 -->
+  <section class="slide" data-title="Kuis Interaktif">
+    <span class="eyebrow">17 · UJI PEMAHAMAN</span>
+    <h2>Kuis interaktif</h2>
+    <p>Uji pemahamanmu melalui pertanyaan berikut. Pilih satu jawaban yang paling tepat untuk setiap soal.</p>
+    <div class="demo" id="quizBox">
+      <div class="quiz-progress" id="quizProgress">PERTANYAAN 1 DARI 8</div>
+      <h3 id="quizQuestion"></h3>
+      <div id="quizOptions"></div>
+      <div class="quiz-feedback" id="quizFeedback"></div>
+      <button class="btn" id="quizNext" onclick="nextQuiz()" style="display:none">Pertanyaan berikutnya →</button>
+    </div>
+  </section>
+
+  <!-- 19 -->
+  <section class="slide" data-title="Sumber Referensi">
+    <span class="eyebrow">18 · REFERENSI</span>
+    <h2>Sumber referensi</h2>
+    <p>Materi utama mengikuti artikel Universitas Internasional Batam. Referensi berikut digunakan untuk memperkuat konsep dan contoh penerapan matematika dalam komputasi.</p>
+    <ol class="source-list">
+      <li>
+        Tresnawan, M. I. A. (2026, 6 Januari).
+        <strong>Matematika dalam Teknologi Informasi: Teori Abstrak atau Solusi Nyata?</strong>
+        Universitas Internasional Batam.
+        <br><a href="https://www.uib.ac.id/matematika-dalam-teknologi-informasi-solusi-nyata/" target="_blank" rel="noopener">Baca artikel utama ↗</a>
+      </li>
+      <li>
+        Rosen, K. H. (2019). <em>Discrete Mathematics and Its Applications.</em>
+        McGraw-Hill Education.
+        <br>Referensi matematika diskrit, logika, graf, dan algoritma.
+      </li>
+      <li>
+        Cormen, T. H., Leiserson, C. E., Rivest, R. L., & Stein, C. (2022).
+        <em>Introduction to Algorithms.</em> MIT Press.
+        <br>Referensi analisis dan perancangan algoritma.
+      </li>
+      <li>
+        Deisenroth, M. P., Faisal, A. A., & Ong, C. S. (2020).
+        <em>Mathematics for Machine Learning.</em> Cambridge University Press.
+        <br><a href="https://mml-book.github.io/" target="_blank" rel="noopener">Akses buku ↗</a>
+      </li>
+      <li>
+        Bishop, C. M. (2006). <em>Pattern Recognition and Machine Learning.</em>
+        Springer.
+        <br>Referensi pemodelan statistik dan machine learning.
+      </li>
+      <li>
+        Menezes, A. J., Van Oorschot, P. C., & Vanstone, S. A. (2018).
+        <em>Handbook of Applied Cryptography.</em> CRC Press.
+        <br><a href="https://cacr.uwaterloo.ca/hac/" target="_blank" rel="noopener">Akses buku ↗</a>
+      </li>
+      <li>
+        O'Regan, G. (2021). <em>Guide to Discrete Mathematics.</em>
+        Springer.
+        <br><a href="https://link.springer.com/book/10.1007/978-3-030-81588-2" target="_blank" rel="noopener">Lihat referensi ↗</a>
+      </li>
+      <li>
+        Open Book Project. <em>Number Theory and Cryptography.</em>
+        <br><a href="https://open-book-project.github.io/mathematics/discrete_mathematics/number-theory-and-cryptography.html" target="_blank" rel="noopener">Baca materi ↗</a>
+      </li>
+    </ol>
+    <div class="callout">
+      <strong>Keterangan akademik</strong>
+      <p>Contoh hitungan matriks, rata-rata, modulo, dan kompleksitas dalam presentasi ini merupakan ilustrasi pembelajaran yang disusun untuk menjelaskan konsep. Contoh tersebut bukan kutipan langsung dari artikel utama.</p>
+    </div>
+  </section>
+
+  <!-- 20 -->
+  <section class="slide" data-title="Penutup">
+    <div class="hero" style="min-height:390px">
+      <div class="hero-copy">
+        <span class="eyebrow">END OF PRESENTATION</span>
+        <h1>Matematika adalah <span class="gradient">fondasi inovasi.</span></h1>
+        <p class="lead">Di balik teknologi yang terlihat sederhana, terdapat konsep matematika yang membantu sistem bekerja secara logis, efisien, dan terukur.</p>
+        <div class="hero-meta">
+          <span class="pill">Think mathematically</span>
+          <span class="pill">Build technologically</span>
+        </div>
+      </div>
+    </div>
+    <div class="callout">
+      <strong>Terima kasih</strong>
+      <p>Semoga materi ini membantu memahami bahwa matematika bukan hanya teori abstrak, tetapi juga bagian penting dari solusi nyata dalam teknologi informasi.</p>
+    </div>
+  </section>
+
+  <div class="footer-nav">
+    <button id="prevBtn" onclick="changeSlide(-1)">← Sebelumnya</button>
+    <button id="nextBtn" onclick="changeSlide(1)">Selanjutnya →</button>
+  </div>
+
+  </div>
+</main>
+</div>
+
+<script>
+const slides = [...document.querySelectorAll('.slide')];
+const nav = document.getElementById('nav');
+let current = 0;
+
+slides.forEach((slide, index) => {
+  const button = document.createElement('button');
+  button.innerHTML = `<span>${slide.dataset.title}</span><span class="nav-num">${String(index+1).padStart(2,'0')}</span>`;
+  button.onclick = () => showSlide(index);
+  nav.appendChild(button);
+});
+
+function showSlide(index) {
+  current = Math.max(0, Math.min(index, slides.length - 1));
+  slides.forEach((s,i) => s.classList.toggle('active',i === current));
+  [...nav.children].forEach((b,i) => b.classList.toggle('active',i === current));
+  document.getElementById('counter').textContent =
+    `${String(current+1).padStart(2,'0')} / ${slides.length}`;
+  document.getElementById('progress').style.width =
+    `${((current+1)/slides.length)*100}%`;
+  document.getElementById('prevBtn').disabled = current === 0;
+  document.getElementById('nextBtn').disabled = current === slides.length-1;
+  document.getElementById('sidebar').classList.remove('open');
+  if (window.MathJax) MathJax.typesetPromise([slides[current]]);
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function changeSlide(direction) { showSlide(current + direction); }
+
+function toggleSidebar() {
+  document.getElementById('sidebar').classList.toggle('open');
+}
+
+document.addEventListener('keydown',e => {
+  if (e.key === 'ArrowRight') changeSlide(1);
+  if (e.key === 'ArrowLeft') changeSlide(-1);
+});
+
+function calcComplexity() {
+  const n = Number(document.getElementById('complexN').value);
+  const result = document.getElementById('complexResult');
+  const bars = document.getElementById('complexBars');
+
+  if (!Number.isInteger(n) || n < 1 || n > 10000) {
+    result.textContent = 'Masukkan bilangan bulat antara 1 dan 10.000.';
+    bars.innerHTML = '';
+    return;
+  }
+
+  const linear = n;
+  const quadratic = n*n;
+  const max = Math.max(linear,quadratic);
+
+  result.innerHTML =
+    `Untuk n = ${n.toLocaleString('id-ID')}, model O(n) menghasilkan ${linear.toLocaleString('id-ID')} unit operasi, sedangkan model O(n²) menghasilkan ${quadratic.toLocaleString('id-ID')} unit operasi.`;
+
+  bars.innerHTML = `
+    <div class="bar-row">
+      <span>O(n)</span>
+      <div class="bar-track"><div class="bar-fill" style="width:${linear/max*100}%"></div></div>
+      <b>${linear.toLocaleString('id-ID')}</b>
+    </div>
+    <div class="bar-row">
+      <span>O(n²)</span>
+      <div class="bar-track"><div class="bar-fill" style="width:${quadratic/max*100}%"></div></div>
+      <b>${quadratic.toLocaleString('id-ID')}</b>
+    </div>`;
+}
+
+function matrixCalc() {
+  const x1 = Number(document.getElementById('x1').value);
+  const x2 = Number(document.getElementById('x2').value);
+
+  if (!Number.isFinite(x1) || !Number.isFinite(x2)) return;
+
+  const y1 = 2*x1 + x2;
+  const y2 = 3*x1 + 2*x2;
+
+  document.getElementById('matrixResult').innerHTML =
+    `Komponen pertama: 2(${x1}) + ${x2} = <b>${y1}</b><br>
+     Komponen kedua: 3(${x1}) + 2(${x2}) = <b>${y2}</b><br>
+     <b>Hasil Ax = [${y1}, ${y2}]</b>`;
+}
+
+function meanCalc() {
+  const raw = document.getElementById('dataInput').value;
+  const values = raw.split(',').map(x => Number(x.trim()));
+
+  if (!values.length || values.some(x => !Number.isFinite(x))) {
+    document.getElementById('meanResult').textContent =
+      'Periksa kembali data. Gunakan angka yang dipisahkan dengan koma.';
+    return;
+  }
+
+  const sum = values.reduce((a,b) => a+b,0);
+  const mean = sum/values.length;
+
+  document.getElementById('meanResult').innerHTML =
+    `Jumlah data = ${values.length}<br>
+     Total = ${sum}<br>
+     Rata-rata = ${sum} ÷ ${values.length} = <b>${mean.toFixed(2)}</b>`;
+}
+
+function modCalc() {
+  const a = Number(document.getElementById('modA').value);
+  const m = Number(document.getElementById('modM').value);
+
+  if (!Number.isInteger(a) || !Number.isInteger(m) || m <= 0) {
+    document.getElementById('modResult').textContent =
+      'Masukkan bilangan bulat dan modulus positif.';
+    return;
+  }
+
+  const remainder = ((a % m) + m) % m;
+  const quotient = Math.floor(a/m);
+
+  document.getElementById('modResult').innerHTML =
+    `${a} = (${quotient} × ${m}) + ${a-quotient*m}<br>
+     Sisa pembagian = <b>${remainder}</b><br>
+     Jadi, ${a} mod ${m} = <b>${remainder}</b>.`;
+}
+
+const questions = [
+  {
+    q:'Cabang matematika yang menjadi dasar konsep graf, tree, relasi, dan struktur data adalah ...',
+    options:['Kalkulus integral','Matematika diskrit','Trigonometri','Geometri analitik'],
+    answer:1,
+    explain:'Matematika diskrit mempelajari struktur terpisah seperti himpunan, relasi, graf, dan objek kombinatorial yang menjadi dasar banyak struktur komputasi.'
+  },
+  {
+    q:'Apa tujuan utama analisis kompleksitas algoritma?',
+    options:['Menentukan warna tampilan aplikasi','Mengukur pertumbuhan kebutuhan sumber daya algoritma','Mengubah bahasa pemrograman','Memperbesar ukuran file'],
+    answer:1,
+    explain:'Analisis kompleksitas mempelajari pertumbuhan kebutuhan waktu atau ruang algoritma terhadap ukuran input.'
+  },
+  {
+    q:'Operasi matematika yang banyak digunakan untuk mengolah vektor dan matriks dalam machine learning adalah ...',
+    options:['Aljabar linear','Geometri ruang saja','Aritmetika jam','Trigonometri dasar saja'],
+    answer:0,
+    explain:'Aljabar linear menyediakan operasi vektor dan matriks yang digunakan dalam banyak model machine learning.'
+  },
+  {
+    q:'Data 2, 4, 6, dan 8 memiliki nilai rata-rata ...',
+    options:['4','5','6','8'],
+    answer:1,
+    explain:'Rata-rata = (2 + 4 + 6 + 8) / 4 = 20 / 4 = 5.'
+  },
+  {
+    q:'Salah satu konsep matematika yang menjadi dasar sejumlah sistem kriptografi adalah ...',
+    options:['Teori bilangan','Pengukuran sudut saja','Luas bangun datar','Rasio trigonometri saja'],
+    answer:0,
+    explain:'Teori bilangan, termasuk bilangan prima dan aritmetika modulo, digunakan dalam berbagai konstruksi kriptografi.'
+  },
+  {
+    q:'Dalam model graf jaringan komputer, perangkat yang dihubungkan biasanya direpresentasikan sebagai ...',
+    options:['Simpul','Turunan','Integral','Matriks identitas'],
+    answer:0,
+    explain:'Perangkat atau titik jaringan dapat dimodelkan sebagai simpul (vertex), sedangkan koneksi sebagai sisi (edge).'
+  },
+  {
+    q:'Aritmetika modulo 17 mod 5 menghasilkan ...',
+    options:['1','2','3','4'],
+    answer:1,
+    explain:'17 = 3 × 5 + 2, sehingga sisa pembagiannya adalah 2.'
+  },
+  {
+    q:'Dalam sistem IoT, statistika dapat digunakan untuk ...',
+    options:['Menghapus seluruh data sensor','Menganalisis data hasil pengukuran sensor','Mengganti fungsi jaringan','Membuat perangkat tidak membutuhkan energi'],
+    answer:1,
+    explain:'Statistika membantu merangkum dan menganalisis data sensor, misalnya menghitung rata-rata pengukuran suhu.'
+  }
+];
+
+let quizIndex = 0;
+let quizScore = 0;
+let quizAnswered = false;
+
+function showQuiz() {
+  const q = questions[quizIndex];
+  quizAnswered = false;
+
+  document.getElementById('quizProgress').textContent =
+    `PERTANYAAN ${quizIndex+1} DARI ${questions.length}`;
+  document.getElementById('quizQuestion').textContent = q.q;
+  document.getElementById('quizFeedback').textContent = '';
+  document.getElementById('quizNext').style.display = 'none';
+
+  document.getElementById('quizOptions').innerHTML =
+    q.options.map((option,i) =>
+      `<button class="quiz-option" onclick="answerQuiz(${i})">${String.fromCharCode(65+i)}. ${option}</button>`
+    ).join('');
+}
+
+function answerQuiz(choice) {
+  if (quizAnswered) return;
+  quizAnswered = true;
+
+  const q = questions[quizIndex];
+  const buttons = [...document.querySelectorAll('.quiz-option')];
+
+  buttons.forEach((button,i) => {
+    button.disabled = true;
+    if (i === q.answer) button.classList.add('correct');
+    if (i === choice && choice !== q.answer) button.classList.add('wrong');
+  });
+
+  if (choice === q.answer) quizScore++;
+
+  document.getElementById('quizFeedback').innerHTML =
+    `<strong>${choice === q.answer ? 'Jawaban tepat!' : 'Belum tepat.'}</strong><br>${q.explain}`;
+
+  document.getElementById('quizNext').textContent =
+    quizIndex === questions.length-1 ? 'Lihat hasil kuis' : 'Pertanyaan berikutnya →';
+
+  document.getElementById('quizNext').style.display = 'inline-block';
+}
+
+function nextQuiz() {
+  if (quizIndex < questions.length-1) {
+    quizIndex++;
+    showQuiz();
+    return;
+  }
+
+  document.getElementById('quizProgress').textContent = 'HASIL KUIS';
+  document.getElementById('quizQuestion').textContent =
+    `Skor kamu: ${quizScore} dari ${questions.length}`;
+  document.getElementById('quizOptions').innerHTML =
+    `<p>${quizScore >= 7 ? 'Pemahamanmu sangat baik!' :
+      quizScore >= 5 ? 'Bagus! Terus perdalam materi.' :
+      'Terus berlatih. Pelajari kembali bagian yang belum dipahami.'}</p>
+     <button class="btn secondary" onclick="restartQuiz()">Ulangi kuis</button>`;
+  document.getElementById('quizFeedback').textContent =
+    `Nilai: ${Math.round(quizScore/questions.length*100)} / 100`;
+  document.getElementById('quizNext').style.display = 'none';
+}
+
+function restartQuiz() {
+  quizIndex = 0;
+  quizScore = 0;
+  showQuiz();
+}
+
+calcComplexity();
+matrixCalc();
+meanCalc();
+modCalc();
+showQuiz();
+showSlide(0);
+</script>
+</body>
+</html>

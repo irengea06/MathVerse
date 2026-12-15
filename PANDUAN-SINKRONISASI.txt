@@ -1,0 +1,27 @@
+MATHVERSE — PANDUAN SINKRONISASI ADMIN DAN PENGUNJUNG
+
+PEMBARUAN INI
+- Halaman pengunjung membaca daftar topik dan konten dari data JSON.
+- Jika Admin dan pengunjung dibuka pada browser yang sama dengan origin/host yang sama (contoh: localhost), halaman pengunjung juga membaca draft data Admin dari localStorage.
+- Hanya konten berstatus published yang ditampilkan pada halaman pengunjung. Draft tetap tersimpan di Admin dan tidak ditampilkan.
+- Materi yang dipublikasikan untuk suatu topik akan tampil secara dinamis pada halaman materi, termasuk rumus LaTeX melalui MathJax.
+- PPT, infografis, dan video berstatus published juga ditampilkan pada menu masing-masing.
+
+CARA UJI LOKAL
+1. Salin folder project ini ke C:\xampp\htdocs\mathverse-irma-admin-v1\mathverse-irma (buat backup folder lama terlebih dahulu).
+2. Jalankan Apache dari XAMPP.
+3. Buka Admin: http://localhost/mathverse-irma-admin-v1/mathverse-irma/admin/
+4. Tambah materi pada topik yang dipilih lalu Simpan Konten. Materi akan berstatus Draft.
+5. Klik Publikasikan pada kartu materi.
+6. Buka halaman pengunjung pada host yang sama: http://localhost/mathverse-irma-admin-v1/mathverse-irma/index.html
+7. Masuk ke Materi Pembelajaran, lalu buka topik terkait. Materi terbit akan tampil.
+8. Coba Tarik Publikasi. Setelah halaman pengunjung dimuat ulang, materi tersebut tidak tampil lagi.
+
+PENTING: BATASAN MODE LOKAL
+- localStorage hanya dibagikan oleh halaman pada browser/perangkat dan origin yang sama. Data ini tidak otomatis terkirim ke browser dosen atau perangkat lain.
+- Agar dosen dapat melihat perubahan dari perangkat lain melalui link online, MathVerse tetap membutuhkan hosting dan backend/database, atau proses ekspor JSON lalu deployment ulang.
+- Untuk alur file JSON statis: pada Admin, ekspor topics.json dari Kelola Topik serta ekspor materials.json, presentations.json, infographics.json, videos.json, dan quizzes.json dari menu masing-masing. Salin file hasil ekspor ke folder data project dengan nama yang sama, lalu deploy/publish ulang website.
+- Jangan mengunggah file JSON yang berisi data draft ke hosting publik jika draft harus tetap privat. Sebelum deployment statis, pastikan hanya data yang boleh dipublikasikan yang ada di file JSON publik.
+- MathJax dimuat dari CDN sehingga koneksi internet diperlukan untuk merender rumus pada halaman pengunjung.
+
+Catatan: pembaruan ini membuat sinkronisasi lokal pada browser yang sama. Ini belum merupakan backend multi-pengguna dan tidak menyediakan login admin yang aman.

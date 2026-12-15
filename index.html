@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MathVerse — Irma</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.MathJax={tex:{inlineMath:[["\\(","\\)"],["$","$"]],displayMath:[["\\[","\\]"]]}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="logo">✦ <span>Math</span>Verse</div>
+    <div class="profile" onclick="document.getElementById('input-foto').click()" style="cursor:pointer;">
+      <img id="foto-profil" src="foto-irma.jpg" class="avatar-img" onerror="this.src='https://ui-avatars.com/api/?name=Irma&background=7C3AED&color=fff'">
+      <div><b>Irma Alfa Innes Gea</b><br><small>Tifa 1 • Matematika Dasar</small><br><small style="color:#A78BFA;">✎ Klik foto untuk ganti</small></div>
+      <span class="dot"></span>
+    </div>
+    <input type="file" id="input-foto" accept="image/*" style="display:none;" onchange="gantiFoto(event)">
+
+    <button class="side-btn active" onclick="showPage('dashboard', this)">🏠 Dashboard</button>
+    <button class="side-btn" onclick="showPage('daftar-topik', this)">📖 Materi Pembelajaran</button>
+    <button class="side-btn" onclick="showPage('presentasi', this)">📊 PPT Interaktif</button>
+    <button class="side-btn" onclick="toggleMenu('menu-kuis', this)">📝 Kuis <span>▸</span></button>
+    <div id="menu-kuis" class="submenu" style="display:none;">
+      <div id="daftar-kuis"><small class="muted">Memuat daftar kuis...</small></div>
+    </div>
+    <p class="label">PEMBELAJARAN</p>
+    <button class="side-btn" onclick="showPage('infografis', this)">🖼️ Infografis</button>
+    <button class="side-btn" onclick="showPage('video', this)">🎬 Video Pembelajaran</button>
+    <p class="label">LAINNYA</p>
+    <button class="side-btn" onclick="showPage('kalkulator', this)">🧮 Kalkulator</button>
+    <button class="side-btn" onclick="showPage('lab', this)">📈 Lab Grafik</button>
+    <button class="side-btn" onclick="showPage('rumus', this)">📚 Bank Rumus</button>
+    <button class="side-btn" onclick="showPage('ranking', this)">🏆 Ranking</button>
+    <button class="side-btn" onclick="showPage('referensi', this)">📖 Referensi</button>
+  </aside>
+
+  <main class="content">
+    <div id="page-dashboard" class="page">
+      <span class="badge" id="dashboard-badge">✦ MATHVERSE • BELAJAR INTERAKTIF</span>
+      <h1>Matematika,<br><span class="gradient">Bukan Lagi<br>Yang Menakutkan.</span></h1>
+      <p class="subtitle">Geser angka, lihat grafik bergerak, dan jawab kuis untuk naik ranking. Belajar tanpa menghafal.</p>
+      <div class="stat-row">
+        <div class="stat"><b id="jumlah-topik">0</b><span>Topik Materi</span></div>
+        <div class="stat"><b id="jumlah-kuis">0</b><span>Kuis Latihan</span></div>
+        <div class="stat stat-ungu"><b id="poin-dashboard">0</b><span>Poin Kamu</span></div>
+      </div>
+      <div class="banner">
+        <div><b>Mulai Belajar di MathVerse →</b><br><small>Temukan materi, presentasi, infografis, video, dan latihan.</small></div>
+        <button class="btn-neon" onclick="showPage('daftar-topik')">Jelajahi Materi</button>
+      </div>
+      <div class="dashboard-welcome">
+        <h2>Selamat datang di MathVerse!</h2>
+        <p>Semua topik pembelajaran tersedia melalui menu <b>Materi Pembelajaran</b>. Pilih topik yang ingin kamu pelajari dan temukan media belajar pendukungnya.</p>
+      </div>
+    </div>
+
+    <div id="page-daftar-topik" class="page" style="display:none;">
+      <button class="back" onclick="showPage('dashboard')">← Kembali ke Dashboard</button>
+      <span class="badge">✦ PERPUSTAKAAN MATERI</span>
+      <h2 class="section-title">Semua Topik Pembelajaran</h2>
+      <p class="subtitle">Jelajahi seluruh topik MathVerse. Daftar ini akan bertambah secara otomatis ketika topik baru ditambahkan.</p>
+      <div class="topic-tools">
+        <input type="search" id="cari-topik" class="search-input" placeholder="Cari nama topik atau materi..." oninput="filterTopik(this.value)" aria-label="Cari topik">
+        <span id="jumlah-hasil-topik" class="muted"></span>
+      </div>
+      <div id="daftar-semua-topik" class="topic-grid"><p class="muted">Memuat topik pembelajaran...</p></div>
+    </div>
+
+    <div id="page-materi" class="page" style="display:none;">
+      <button class="back" onclick="showPage('dashboard')">← Kembali</button>
+      <h2 id="judul-materi"></h2>
+      <div class="glass"><div id="isi-materi"></div>
+        <div class="box-interaktif">
+          <h3>🎮 Coba Ubah Angkanya!</h3>
+          <label>Suku pertama (a): <span id="nilai-a">2</span></label>
+          <input type="range" min="1" max="20" value="2" id="slider-a" oninput="updateMateri()">
+          <p>Barisan: <b id="hasil-barisan">2, 5, 8, 11...</b></p>
+        </div>
+      </div>
+    </div>
+
+    <div id="page-presentasi" class="page" style="display:none;">
+      <button class="back" onclick="showPage('dashboard')">← Kembali ke Dashboard</button>
+      <span class="badge">✦ MEDIA PEMBELAJARAN</span>
+      <h2 class="section-title">PPT Interaktif</h2>
+      <p class="subtitle">Presentasi yang telah dipublikasikan oleh pengelola MathVerse.</p>
+      <div class="topic-tools presentation-tools">
+        <input type="search" id="cari-presentasi" class="search-input" placeholder="Cari judul PPT atau topik..." oninput="filterPresentasi()" aria-label="Cari presentasi">
+        <select id="filter-topik-presentasi" class="search-input filter-select" onchange="filterPresentasi()" aria-label="Filter berdasarkan topik"><option value="">Semua topik</option></select>
+        <span id="jumlah-hasil-presentasi" class="muted"></span>
+      </div>
+      <div id="daftar-presentasi" class="topic-grid"><p class="muted">Memuat presentasi...</p></div>
+    </div>
+
+    <div id="page-kuis" class="page" style="display:none;">
+      <button class="back" onclick="showPage('dashboard')">← Kembali</button>
+      <h2 id="judul-kuis"></h2>
+      <div class="glass">
+        <p id="soal-kuis"></p>
+        <input id="jawaban-user" placeholder="Ketik jawabanmu di sini...">
+        <button class="btn-neon" onclick="cekJawaban()">Cek Jawaban</button>
+        <p id="hasil-kuis"></p>
+      </div>
+    </div>
+
+    <div id="page-infografis" class="page" style="display:none;">
+      <button class="back" onclick="showPage('dashboard')">← Kembali ke Dashboard</button>
+      <span class="badge">✦ GALERI VISUAL MATHVERSE</span>
+      <h2 class="section-title">Infografis Pembelajaran</h2>
+      <p class="subtitle">Ringkasan visual untuk membantu memahami konsep, rumus, dan contoh pada setiap topik. Infografis dapat ditambahkan kemudian melalui data konten.</p>
+      <div class="topic-tools">
+        <input type="search" id="cari-infografis" class="search-input" placeholder="Cari infografis atau topik..." oninput="filterInfografis(this.value)" aria-label="Cari infografis">
+        <span id="jumlah-hasil-infografis" class="muted"></span>
+      </div>
+      <div id="daftar-infografis" class="topic-grid"><p class="muted">Memuat infografis...</p></div>
+    </div>
+
+    <div id="page-video" class="page" style="display:none;">
+      <button class="back" onclick="showPage('dashboard')">← Kembali</button>
+      <h2>🎬 Video Pembelajaran</h2>
+      <p class="subtitle">Perpustakaan video pembelajaran MathVerse. Daftar video dapat ditambahkan dan diperbarui melalui data konten.</p>
+      <div class="glass">
+        <div id="daftar-video" class="topic-grid"><p class="muted">Belum ada video yang ditambahkan. Video dapat diisi kemudian.</p></div>
+      </div>
+    </div>
+
+    <div id="page-kalkulator" class="page" style="display:none;">
+      <h2>🧮 Kalkulator</h2><div class="glass"><p>Hitung sin dari sudut:</p>
+      <input type="number" id="input-sudut" value="30"><button class="btn-neon" onclick="hitungSin()">Hitung</button><p id="hasil-kalkulator"></p></div>
+    </div>
+
+    <div id="page-lab" class="page" style="display:none;">
+      <h2>📈 Lab Grafik</h2><div class="glass"><p>Geser untuk melihat grafik berubah:</p>
+      <input type="range" min="1" max="5" value="1" id="slider-grafik" oninput="gambarGrafik()">
+      <canvas id="canvas-grafik" width="600" height="200"></canvas></div>
+    </div>
+
+    <div id="page-rumus" class="page" style="display:none;"><h2>📚 Bank Rumus</h2><div class="glass"><p>Bank rumus - kamu isi sendiri di sini ya, di index.html bagian page-rumus</p></div></div>
+    <div id="page-ranking" class="page" style="display:none;"><h2>🏆 Ranking</h2><div class="glass"><div id="list-ranking"></div></div></div>
+
+    <!-- REFERENSI - KAMU ISI SENDIRI DI SINI -->
+    <div id="page-referensi" class="page" style="display:none;"><h2>📖 Referensi</h2><div class="glass">
+      <ul>
+        <li><a href="#" target="_blank">ISI REFERENSI 1 - GANTI LINK & JUDULNYA DI SINI</a></li>
+        <li><a href="#" target="_blank">ISI REFERENSI 2 - GANTI LINK & JUDULNYA DI SINI</a></li>
+        <li><a href="#" target="_blank">ISI REFERENSI 3 - GANTI LINK & JUDULNYA DI SINI</a></li>
+      </ul>
+      <p><small>Caranya: ganti # dengan link buku / PDF kamu, dan ganti tulisannya dengan judul bukunya.</small></p>
+    </div></div>
+
+  </main>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="assets/supabase-config.js"></script>
+<script src="assets/supabase-client.js"></script>
+<script src="assets/script.js"></script>
+</body>
+</html>

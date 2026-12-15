@@ -1,0 +1,877 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d1c">
+<title>Kuis Barisan & Deret | MathVerse</title>
+
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['\\(', '\\)']],
+    displayMath: [['\\[', '\\]']]
+  },
+  svg: { fontCache: 'global' },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+
+<style>
+:root {
+  --bg:#080d1c;
+  --panel:#111a30;
+  --panel2:#172440;
+  --line:#293957;
+  --text:#eef4ff;
+  --muted:#9eacc8;
+  --purple:#8b5cf6;
+  --cyan:#22d3ee;
+  --green:#34d399;
+  --red:#fb7185;
+  --gold:#fbbf24;
+}
+
+* { box-sizing:border-box; }
+
+body {
+  margin:0;
+  min-height:100vh;
+  color:var(--text);
+  background:
+    radial-gradient(circle at 85% 0%,#28205b 0,transparent 32%),
+    radial-gradient(circle at 0% 70%,#103b55 0,transparent 28%),
+    var(--bg);
+  font-family:Inter,"Segoe UI",Arial,sans-serif;
+  line-height:1.65;
+}
+
+button { font:inherit; cursor:pointer; }
+
+button:focus-visible {
+  outline:3px solid var(--cyan);
+  outline-offset:3px;
+}
+
+.shell {
+  width:min(100% - 32px,1000px);
+  margin:auto;
+  padding:24px 0 50px;
+}
+
+.top {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  margin-bottom:24px;
+}
+
+.brand {
+  font-weight:900;
+  letter-spacing:.12em;
+}
+
+.brand span { color:var(--cyan); }
+
+.top a {
+  text-decoration:none;
+  color:var(--muted);
+  border:1px solid var(--line);
+  padding:8px 15px;
+  border-radius:30px;
+  font-size:13px;
+}
+
+.hero {
+  position:relative;
+  overflow:hidden;
+  padding:35px;
+  border:1px solid #414775;
+  border-radius:26px;
+  background:linear-gradient(120deg,#251c55,#12354d);
+  box-shadow:0 20px 65px #0005;
+}
+
+.hero::after {
+  content:"∑";
+  position:absolute;
+  right:7%;
+  top:-55px;
+  font-size:230px;
+  font-weight:900;
+  color:#ffffff0b;
+}
+
+.eyebrow {
+  color:var(--cyan);
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:.17em;
+  text-transform:uppercase;
+}
+
+.hero h1 {
+  font-size:clamp(32px,6vw,53px);
+  line-height:1.12;
+  margin:12px 0;
+}
+
+.hero p {
+  max-width:650px;
+  color:#c5d0e8;
+  margin:0;
+}
+
+.tags {
+  display:flex;
+  gap:9px;
+  flex-wrap:wrap;
+  margin-top:22px;
+}
+
+.tag {
+  padding:7px 12px;
+  border-radius:10px;
+  background:#ffffff12;
+  border:1px solid #ffffff20;
+  color:#dce8ff;
+  font-size:12px;
+}
+
+.info-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+  margin:18px 0;
+}
+
+.info {
+  background:#101a30;
+  border:1px solid var(--line);
+  border-radius:15px;
+  padding:15px;
+}
+
+.info small {
+  display:block;
+  color:var(--muted);
+  font-size:12px;
+}
+
+.info strong {
+  display:block;
+  font-size:22px;
+  margin-top:4px;
+}
+
+.quiz-card {
+  background:#0e172bdc;
+  border:1px solid var(--line);
+  border-radius:23px;
+  padding:clamp(18px,4vw,32px);
+  box-shadow:0 18px 55px #0003;
+}
+
+.quiz-top {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+}
+
+.badge {
+  display:inline-flex;
+  padding:6px 11px;
+  border-radius:9px;
+  background:#7c3aed25;
+  color:#c4b5fd;
+  font-size:12px;
+  font-weight:800;
+}
+
+.progress {
+  height:9px;
+  background:#263653;
+  border-radius:20px;
+  overflow:hidden;
+  margin:17px 0 24px;
+}
+
+.progress-fill {
+  width:0%;
+  height:100%;
+  background:linear-gradient(90deg,var(--purple),var(--cyan));
+  transition:width .35s;
+}
+
+.question {
+  font-size:clamp(19px,3vw,25px);
+  font-weight:750;
+  line-height:1.5;
+  margin:12px 0 22px;
+}
+
+.options {
+  display:grid;
+  gap:11px;
+}
+
+.option {
+  display:flex;
+  align-items:center;
+  gap:13px;
+  width:100%;
+  padding:14px;
+  text-align:left;
+  color:var(--text);
+  background:#101b32;
+  border:1px solid var(--line);
+  border-radius:14px;
+  transition:.2s;
+}
+
+.option:hover:not(:disabled) {
+  background:#1b2946;
+  border-color:var(--cyan);
+  transform:translateY(-2px);
+}
+
+.option:disabled { cursor:default; }
+
+.option .letter {
+  display:grid;
+  place-items:center;
+  flex-shrink:0;
+  width:34px;
+  height:34px;
+  border-radius:10px;
+  background:#263653;
+  color:#dbeafe;
+  font-weight:800;
+}
+
+.option.correct {
+  background:#064e3b;
+  border-color:var(--green);
+}
+
+.option.correct .letter {
+  background:var(--green);
+  color:#052e24;
+}
+
+.option.wrong {
+  background:#4c1728;
+  border-color:var(--red);
+}
+
+.option.wrong .letter {
+  background:var(--red);
+  color:#450a16;
+}
+
+.feedback {
+  display:none;
+  margin-top:20px;
+  padding:18px;
+  border-radius:15px;
+  background:#101b32;
+  border:1px solid var(--line);
+  animation:appear .3s ease;
+}
+
+.feedback.show { display:block; }
+
+.feedback.correct { border-color:#16865e; }
+.feedback.wrong { border-color:#a83b59; }
+
+.feedback-title {
+  font-weight:850;
+  margin-bottom:8px;
+}
+
+.feedback.correct .feedback-title { color:var(--green); }
+.feedback.wrong .feedback-title { color:var(--red); }
+
+.solution {
+  margin-top:12px;
+  padding:13px;
+  border-radius:11px;
+  background:#080f21;
+  color:#d8e4fa;
+  overflow-x:auto;
+}
+
+.solution p { margin:7px 0; }
+
+.actions {
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-top:22px;
+}
+
+.btn {
+  border:0;
+  border-radius:12px;
+  padding:12px 19px;
+  font-weight:800;
+  color:white;
+  background:linear-gradient(110deg,var(--purple),#536cf5);
+}
+
+.btn.secondary {
+  background:#1b2b48;
+  border:1px solid var(--line);
+  color:#dce8ff;
+}
+
+.btn:disabled {
+  opacity:.4;
+  cursor:not-allowed;
+}
+
+.hidden { display:none !important; }
+
+.result-screen {
+  display:none;
+  text-align:center;
+  padding:20px 5px;
+  animation:appear .4s ease;
+}
+
+.result-screen.show { display:block; }
+
+.score-circle {
+  width:155px;
+  height:155px;
+  margin:20px auto;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  background:linear-gradient(145deg,#33216c,#123b57);
+  border:5px solid #8b5cf6;
+  box-shadow:0 0 35px #8b5cf633;
+}
+
+.score-circle strong {
+  display:block;
+  font-size:42px;
+  line-height:1.1;
+}
+
+.score-circle small {
+  color:var(--muted);
+}
+
+.result-screen h2 {
+  font-size:29px;
+  margin:10px 0;
+}
+
+.result-screen p {
+  color:var(--muted);
+}
+
+.result-details {
+  max-width:480px;
+  margin:22px auto;
+  text-align:left;
+  background:#101b32;
+  border:1px solid var(--line);
+  border-radius:15px;
+  padding:17px;
+}
+
+.result-details div {
+  display:flex;
+  justify-content:space-between;
+  padding:6px 0;
+  border-bottom:1px solid #293957;
+}
+
+.result-details div:last-child { border:0; }
+
+.footer {
+  text-align:center;
+  color:#71819e;
+  font-size:12px;
+  margin-top:22px;
+}
+
+@keyframes appear {
+  from { opacity:0; transform:translateY(8px); }
+  to { opacity:1; transform:translateY(0); }
+}
+
+@media(max-width:600px) {
+  .shell { width:min(100% - 22px,1000px); padding-top:15px; }
+  .hero { padding:23px; }
+  .info-grid { grid-template-columns:1fr; }
+  .info { display:flex; justify-content:space-between; align-items:center; }
+  .info strong { font-size:19px; margin:0; }
+  .quiz-card { padding:17px; }
+  .hero::after { font-size:150px; right:-5%; }
+}
+</style>
+</head>
+
+<body>
+<main class="shell">
+
+<header class="top">
+  <div class="brand">MATH<span>VERSE</span></div>
+  <a href="index.html">← Dashboard</a>
+</header>
+
+<section class="hero">
+  <div class="eyebrow">MathVerse · Interactive Assessment</div>
+  <h1>Uji Pemahaman<br>Barisan & Deret</h1>
+  <p>
+    Saatnya menguji pemahamanmu! Temukan pola bilangan,
+    hitung suku ke-n, dan selesaikan berbagai persoalan
+    mengenai jumlah suku barisan.
+  </p>
+  <div class="tags">
+    <span class="tag">10 Soal</span>
+    <span class="tag">Pilihan Ganda</span>
+    <span class="tag">Pembahasan Otomatis</span>
+    <span class="tag">Skor Langsung</span>
+  </div>
+</section>
+
+<section class="info-grid">
+  <div class="info">
+    <small>Jumlah soal</small>
+    <strong>10</strong>
+  </div>
+  <div class="info">
+    <small>Skor maksimal</small>
+    <strong>100</strong>
+  </div>
+  <div class="info">
+    <small>Durasi</small>
+    <strong>Bebas</strong>
+  </div>
+</section>
+
+<section class="quiz-card" id="quizArea">
+
+  <div class="quiz-top">
+    <span class="badge" id="category">KONSEP DASAR</span>
+    <span id="counter" style="color:var(--muted);font-size:13px">
+      Soal 1 dari 10
+    </span>
+  </div>
+
+  <div class="progress">
+    <div class="progress-fill" id="progress"></div>
+  </div>
+
+  <div id="questionArea">
+    <div class="eyebrow">Pertanyaan</div>
+    <div class="question" id="question"></div>
+    <div class="options" id="options"></div>
+
+    <div class="feedback" id="feedback" aria-live="polite">
+      <div class="feedback-title" id="feedbackTitle"></div>
+      <div id="feedbackText"></div>
+      <div class="solution" id="solution"></div>
+    </div>
+
+    <div class="actions">
+      <button class="btn secondary" id="quitBtn" onclick="confirmExit()">
+        Keluar
+      </button>
+      <button class="btn hidden" id="nextBtn" onclick="nextQuestion()">
+        Soal Berikutnya →
+      </button>
+    </div>
+  </div>
+
+  <div class="result-screen" id="resultScreen">
+    <div class="eyebrow">Assessment Completed</div>
+    <div class="score-circle">
+      <div>
+        <strong id="finalScore">0</strong>
+        <small>Nilai akhir</small>
+      </div>
+    </div>
+
+    <h2 id="resultTitle">Kuis Selesai!</h2>
+    <p id="resultMessage"></p>
+
+    <div class="result-details">
+      <div><span>Jawaban benar</span><strong id="correctCount">0</strong></div>
+      <div><span>Jawaban salah</span><strong id="wrongCount">0</strong></div>
+      <div><span>Total soal</span><strong>10</strong></div>
+      <div><span>Nilai</span><strong id="scoreDetail">0</strong></div>
+    </div>
+
+    <button class="btn" onclick="restartQuiz()">↻ Ulangi Kuis</button>
+  </div>
+
+</section>
+
+<div class="footer">
+  MATHVERSE LEARNING STUDIO · BARISAN & DERET
+</div>
+
+</main>
+
+<script>
+const questions = [
+
+{
+ category:"Konsep Dasar",
+ question:"Perhatikan urutan bilangan berikut: 5, 8, 11, 14, 17, ... . Berapakah beda dari barisan tersebut?",
+ options:["2","3","4","5"],
+ answer:1,
+ explanation:"Beda merupakan selisih antara dua suku berurutan.",
+ solution:[
+  "Diketahui:  U₁ = 5 dan U₂ = 8.",
+  "\\(b = U_2-U_1\\)",
+  "\\(b = 8-5 = 3\\)",
+  "Jadi, beda barisan tersebut adalah 3."
+ ]
+},
+
+{
+ category:"Barisan Aritmetika",
+ question:"Diketahui barisan aritmetika 3, 7, 11, 15, ... . Berapakah nilai suku ke-10?",
+ options:["35","37","39","41"],
+ answer:2,
+ explanation:"Gunakan rumus suku ke-n barisan aritmetika.",
+ solution:[
+  "Diketahui: a = 3, b = 4, dan n = 10.",
+  "\\(U_n=a+(n-1)b\\)",
+  "\\(U_{10}=3+(10-1)(4)\\)",
+  "\\(U_{10}=3+36=39\\)",
+  "Jadi, suku ke-10 adalah 39."
+ ]
+},
+
+{
+ category:"Barisan Aritmetika",
+ question:"Suatu barisan aritmetika memiliki suku pertama 12 dan beda −2. Berapakah suku ke-8?",
+ options:["−4","−2","−1","2"],
+ answer:1,
+ explanation:"Perhatikan bahwa bedanya negatif, sehingga nilai suku semakin kecil.",
+ solution:[
+  "Diketahui: a = 12, b = −2, dan n = 8.",
+  "\\(U_n=a+(n-1)b\\)",
+  "\\(U_8=12+(8-1)(-2)\\)",
+  "\\(U_8=12-14=-2\\)",
+  "Jadi, suku ke-8 adalah −2."
+ ]
+},
+
+{
+ category:"Barisan Geometri",
+ question:"Diketahui barisan 2, 6, 18, 54, ... . Berapakah rasio barisan tersebut?",
+ options:["2","3","4","6"],
+ answer:1,
+ explanation:"Rasio diperoleh dengan membandingkan dua suku berurutan.",
+ solution:[
+  "Diketahui: U₁ = 2 dan U₂ = 6.",
+  "\\(r=\\frac{U_2}{U_1}\\)",
+  "\\(r=\\frac{6}{2}=3\\)",
+  "Jadi, rasio barisan tersebut adalah 3."
+ ]
+},
+
+{
+ category:"Barisan Geometri",
+ question:"Diketahui barisan geometri 2, 6, 18, 54, ... . Tentukan suku ke-7.",
+ options:["486","729","1.458","2.187"],
+ answer:2,
+ explanation:"Gunakan rumus suku ke-n barisan geometri.",
+ solution:[
+  "Diketahui: a = 2, r = 3, dan n = 7.",
+  "\\(U_n=ar^{n-1}\\)",
+  "\\(U_7=2\\times3^{7-1}\\)",
+  "\\(U_7=2\\times3^6\\)",
+  "\\(U_7=2\\times729=1.458\\)"
+ ]
+},
+
+{
+ category:"Konsep Deret",
+ question:"Manakah yang merupakan bentuk deret dari barisan 3, 6, 9, 12, ... untuk empat suku pertama?",
+ options:[
+  "3, 6, 9, 12",
+  "3 + 6 + 9 + 12",
+  "3 × 6 × 9 × 12",
+  "3 − 6 − 9 − 12"
+ ],
+ answer:1,
+ explanation:"Deret merupakan penjumlahan suku-suku dalam suatu barisan.",
+ solution:[
+  "Barisan: 3, 6, 9, 12.",
+  "Deret: \\(3+6+9+12\\).",
+  "Hasil penjumlahannya adalah 30."
+ ]
+},
+
+{
+ category:"Deret Aritmetika",
+ question:"Hitunglah jumlah 10 suku pertama dari deret 3 + 7 + 11 + 15 + ... .",
+ options:["190","200","210","220"],
+ answer:2,
+ explanation:"Gunakan rumus jumlah n suku pertama deret aritmetika.",
+ solution:[
+  "Diketahui: a = 3, b = 4, dan n = 10.",
+  "\\(S_n=\\frac{n}{2}[2a+(n-1)b]\\)",
+  "\\(S_{10}=\\frac{10}{2}[2(3)+9(4)]\\)",
+  "\\(S_{10}=5[6+36]\\)",
+  "\\(S_{10}=5(42)=210\\)"
+ ]
+},
+
+{
+ category:"Deret Geometri",
+ question:"Hitung jumlah empat suku pertama dari deret 2 + 4 + 8 + 16 + ... .",
+ options:["24","28","30","32"],
+ answer:2,
+ explanation:"Deret tersebut merupakan deret geometri dengan rasio 2.",
+ solution:[
+  "Diketahui: a = 2, r = 2, dan n = 4.",
+  "\\(S_n=a\\frac{r^n-1}{r-1}\\)",
+  "\\(S_4=2\\frac{2^4-1}{2-1}\\)",
+  "\\(S_4=2(16-1)\\)",
+  "\\(S_4=2(15)=30\\)"
+ ]
+},
+
+{
+ category:"Analisis Pola",
+ question:"Sebuah barisan aritmetika memiliki suku pertama 4 dan beda 5. Berapakah jumlah lima suku pertamanya?",
+ options:["60","65","70","75"],
+ answer:2,
+ explanation:"Tentukan jumlah lima suku pertama menggunakan rumus deret aritmetika.",
+ solution:[
+  "Diketahui: a = 4, b = 5, dan n = 5.",
+  "\\(S_n=\\frac{n}{2}[2a+(n-1)b]\\)",
+  "\\(S_5=\\frac{5}{2}[2(4)+4(5)]\\)",
+  "\\(S_5=\\frac{5}{2}(8+20)\\)",
+  "\\(S_5=\\frac{5}{2}(28)=70\\)"
+ ]
+},
+
+{
+ category:"Analisis Pola",
+ question:"Deret geometri memiliki suku pertama 3 dan rasio 2. Berapakah jumlah lima suku pertamanya?",
+ options:["45","63","75","93"],
+ answer:3,
+ explanation:"Gunakan rumus jumlah n suku pertama deret geometri.",
+ solution:[
+  "Diketahui: a = 3, r = 2, dan n = 5.",
+  "\\(S_n=a\\frac{r^n-1}{r-1}\\)",
+  "\\(S_5=3\\frac{2^5-1}{2-1}\\)",
+  "\\(S_5=3(32-1)\\)",
+  "\\(S_5=3(31)=93\\)"
+ ]
+}
+
+];
+
+let quizQuestions = [];
+let current = 0;
+let score = 0;
+let answered = false;
+let correctTotal = 0;
+let wrongTotal = 0;
+
+function shuffle(array) {
+  const copy = [...array];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+function renderMath() {
+  if (window.MathJax && MathJax.typesetPromise) {
+    MathJax.typesetPromise();
+  }
+}
+
+function loadQuestion() {
+  answered = false;
+
+  const q = quizQuestions[current];
+
+  document.getElementById("category").textContent = q.category;
+  document.getElementById("counter").textContent =
+    `Soal ${current + 1} dari ${quizQuestions.length}`;
+
+  document.getElementById("progress").style.width =
+    `${(current / quizQuestions.length) * 100}%`;
+
+  document.getElementById("question").textContent = q.question;
+
+  const options = document.getElementById("options");
+  options.innerHTML = "";
+
+  q.options.forEach((option, index) => {
+    const button = document.createElement("button");
+    button.className = "option";
+
+    const letter = document.createElement("span");
+    letter.className = "letter";
+    letter.textContent = String.fromCharCode(65 + index);
+
+    const text = document.createElement("span");
+    text.textContent = option;
+
+    button.append(letter, text);
+    button.addEventListener("click", () => selectAnswer(index));
+
+    options.appendChild(button);
+  });
+
+  const feedback = document.getElementById("feedback");
+  feedback.className = "feedback";
+  document.getElementById("feedbackTitle").textContent = "";
+  document.getElementById("feedbackText").textContent = "";
+  document.getElementById("solution").innerHTML = "";
+
+  document.getElementById("nextBtn").classList.add("hidden");
+  document.getElementById("quitBtn").classList.remove("hidden");
+
+  renderMath();
+}
+
+function selectAnswer(selected) {
+  if (answered) return;
+  answered = true;
+
+  const q = quizQuestions[current];
+  const buttons = [...document.querySelectorAll(".option")];
+  const isCorrect = selected === q.answer;
+
+  buttons.forEach((button, index) => {
+    button.disabled = true;
+
+    if (index === q.answer) {
+      button.classList.add("correct");
+    }
+
+    if (index === selected && !isCorrect) {
+      button.classList.add("wrong");
+    }
+  });
+
+  if (isCorrect) {
+    score += 10;
+    correctTotal++;
+  } else {
+    wrongTotal++;
+  }
+
+  const feedback = document.getElementById("feedback");
+  feedback.className = `feedback show ${isCorrect ? "correct" : "wrong"}`;
+
+  document.getElementById("feedbackTitle").textContent =
+    isCorrect ? "✓ Jawaban benar!" : "✕ Jawaban belum tepat";
+
+  document.getElementById("feedbackText").textContent = q.explanation;
+
+  const solution = document.getElementById("solution");
+  solution.innerHTML = "<b>Pembahasan:</b>";
+
+  q.solution.forEach(line => {
+    const p = document.createElement("p");
+    p.innerHTML = line;
+    solution.appendChild(p);
+  });
+
+  document.getElementById("progress").style.width =
+    `${((current + 1) / quizQuestions.length) * 100}%`;
+
+  const next = document.getElementById("nextBtn");
+  next.textContent =
+    current === quizQuestions.length - 1
+      ? "Lihat Hasil Akhir →"
+      : "Soal Berikutnya →";
+
+  next.classList.remove("hidden");
+  document.getElementById("quitBtn").classList.add("hidden");
+
+  renderMath();
+}
+
+function nextQuestion() {
+  if (!answered) return;
+
+  if (current < quizQuestions.length - 1) {
+    current++;
+    loadQuestion();
+  } else {
+    showResult();
+  }
+}
+
+function showResult() {
+  document.getElementById("questionArea").classList.add("hidden");
+  document.getElementById("resultScreen").classList.add("show");
+
+  document.getElementById("progress").style.width = "100%";
+  document.getElementById("finalScore").textContent = score;
+  document.getElementById("correctCount").textContent = correctTotal;
+  document.getElementById("wrongCount").textContent = wrongTotal;
+  document.getElementById("scoreDetail").textContent = score;
+
+  let title = "";
+  let message = "";
+
+  if (score >= 90) {
+    title = "Luar Biasa!";
+    message = "Pemahamanmu tentang barisan dan deret sangat baik. Pertahankan!";
+  } else if (score >= 70) {
+    title = "Bagus!";
+    message = "Kamu sudah memahami sebagian besar materi. Terus tingkatkan!";
+  } else if (score >= 50) {
+    title = "Terus Berlatih!";
+    message = "Kamu sudah memiliki dasar pemahaman. Pelajari kembali pembahasannya.";
+  } else {
+    title = "Jangan Menyerah!";
+    message = "Coba pelajari kembali materi PPT, kemudian ulangi kuis ini.";
+  }
+
+  document.getElementById("resultTitle").textContent = title;
+  document.getElementById("resultMessage").textContent = message;
+}
+
+function restartQuiz() {
+  current = 0;
+  score = 0;
+  correctTotal = 0;
+  wrongTotal = 0;
+
+  quizQuestions = shuffle(questions);
+
+  document.getElementById("questionArea").classList.remove("hidden");
+  document.getElementById("resultScreen").classList.remove("show");
+
+  loadQuestion();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function confirmExit() {
+  const leave = confirm("Apakah kamu ingin keluar dari kuis?");
+  if (leave) {
+    window.location.href = "index.html";
+  }
+}
+
+restartQuiz();
+</script>
+</body>
+</html>
