@@ -1,0 +1,106 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: 'Poppins', sans-serif; background: #080814; color: #EDEDF2; }
+.layout { display: flex; min-height: 100vh; }
+.sidebar { width: 285px; background: #0F0F24; padding: 24px 18px; border-right: 1px solid rgba(255,255,255,0.07); flex-shrink: 0; }
+.logo { font-size: 24px; font-weight: 700; }
+.logo span { background: linear-gradient(90deg,#A78BFA,#22D3EE); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.profile { display: flex; gap: 12px; align-items: center; background: rgba(255,255,255,0.06); padding: 12px; border-radius: 16px; margin: 20px 0; border: 1px solid rgba(255,255,255,0.08); }
+.avatar-img { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; border: 2px solid #A78BFA; flex-shrink: 0; }
+.dot { width: 8px; height: 8px; background: #22C55E; border-radius: 50%; margin-left: auto; }
+.label { font-size: 10px; letter-spacing: 1.5px; color: #8B8BA7; margin: 22px 0 8px 10px; }
+.side-btn { display: flex; justify-content: space-between; width: 100%; text-align: left; background: transparent; color: #C9C9D9; border: none; padding: 11px 12px; border-radius: 12px; cursor: pointer; margin: 2px 0; font-family: 'Poppins'; font-size: 14px; }
+.side-btn:hover { background: rgba(255,255,255,0.07); color: white; }
+.side-btn.active { background: linear-gradient(90deg,#7C3AED,#6D28D9); color: white; }
+.submenu { padding-left: 8px; }
+.submenu button { display: block; width: 100%; text-align: left; background: transparent; color: #9A9AB0; border: none; padding: 9px 12px; border-radius: 10px; cursor: pointer; font-family: 'Poppins'; font-size: 13px; }
+.submenu button:hover { background: rgba(167,139,250,0.12); color: white; }
+.content { flex: 1; padding: 36px 42px; }
+.badge { background: rgba(167,139,250,0.12); border: 1px solid rgba(167,139,250,0.3); color: #C4B5FD; padding: 6px 14px; border-radius: 20px; font-size: 11px; }
+h1 { font-size: 52px; line-height: 1.05; margin: 18px 0 12px; }
+.gradient { background: linear-gradient(90deg,#A78BFA,#22D3EE); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.subtitle { color: #9A9AB0; max-width: 520px; line-height: 1.7; }
+.stat-row { display: flex; gap: 14px; margin: 28px 0; }
+.stat { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.09); padding: 16px 24px; border-radius: 18px; text-align: center; min-width: 130px; }
+.stat b { display: block; font-size: 26px; }
+.stat span { font-size: 11px; color: #9A9AB0; }
+.stat-ungu { background: linear-gradient(135deg,#7C3AED,#06B6D4); border: none; }
+.banner { display: flex; justify-content: space-between; align-items: center; background: linear-gradient(90deg, rgba(124,58,237,0.25), rgba(6,182,212,0.15)); border: 1px solid rgba(167,139,250,0.3); padding: 18px 20px; border-radius: 18px; }
+.glass { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); padding: 22px; border-radius: 20px; margin-top: 16px; }
+.box-interaktif { background: #080814; padding: 18px; border-radius: 14px; margin-top: 16px; border: 1px solid rgba(255,255,255,0.07); }
+.btn-neon { background: linear-gradient(90deg,#7C3AED,#06B6D4); color: white; padding: 11px 22px; border-radius: 20px; border: none; cursor: pointer; font-family: 'Poppins'; font-weight: 600; }
+.back { background: transparent; border: 1px solid rgba(255,255,255,0.15); color: white; padding: 8px 14px; border-radius: 12px; cursor: pointer; }
+input { padding: 12px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.12); background: #080814; color: white; width: 80%; margin: 10px 0; font-family: 'Poppins'; }
+input[type=range] { accent-color: #A78BFA; padding: 0; }
+canvas { background: #080814; border-radius: 12px; width: 100%; margin-top: 12px; }
+a { color: #A78BFA; }
+
+/* ===== MathVerse dynamic content (v1) ===== */
+.section-title { margin: 34px 0 14px; font-size: 22px; }
+.topic-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; margin-top:16px; }
+.topic-card { background:rgba(255,255,255,.045); border:1px solid rgba(255,255,255,.10); border-radius:18px; padding:18px; min-width:0; transition:transform .2s ease,border-color .2s ease,background .2s ease; }
+.topic-card:hover { transform:translateY(-3px); border-color:rgba(167,139,250,.45); background:rgba(255,255,255,.065); }
+.topic-card-top { display:flex; justify-content:space-between; align-items:center; gap:8px; }
+.topic-number { color:#A78BFA; font-size:10px; letter-spacing:1px; font-weight:700; }
+.topic-status { font-size:10px; padding:4px 8px; border-radius:20px; white-space:nowrap; }
+.is-ready { color:#86EFAC; background:rgba(34,197,94,.12); }
+.is-soon { color:#FCD34D; background:rgba(245,158,11,.12); }
+.topic-card h3 { font-size:16px; margin:15px 0 7px; }
+.topic-card p { color:#9A9AB0; font-size:12px; line-height:1.65; min-height:40px; }
+.topic-link { display:inline-block; margin-top:8px; padding:8px 12px; border:1px solid rgba(167,139,250,.35); border-radius:10px; background:rgba(124,58,237,.13); color:#D8B4FE; font:600 12px 'Poppins',sans-serif; text-decoration:none; cursor:pointer; }
+.topic-link:hover { background:rgba(124,58,237,.25); }
+.muted { color:#9A9AB0; }
+.error-text { color:#FCA5A5; }
+.empty-state { text-align:center; padding:28px 16px; color:#C9C9D9; }
+.empty-state>span { font-size:34px; }
+.empty-state h3 { margin:10px 0 6px; }
+.empty-state p { color:#9A9AB0; font-size:13px; line-height:1.7; max-width:620px; margin:8px auto; }
+.video-thumb { height:130px; border-radius:12px; display:grid; place-items:center; background:linear-gradient(135deg,rgba(124,58,237,.35),rgba(6,182,212,.25)); color:white; font-size:34px; overflow:hidden; }
+.video-thumb img { width:100%; height:100%; object-fit:cover; }
+@media(max-width:850px) { .layout { display:block; } .sidebar { width:100%; min-height:auto; border-right:0; border-bottom:1px solid rgba(255,255,255,.08); } .content { padding:26px 20px; } h1 { font-size:clamp(34px,8vw,52px); } .stat-row { flex-wrap:wrap; } }
+@media(max-width:520px) { .banner { align-items:flex-start; gap:12px; flex-direction:column; } .stat { flex:1; min-width:95px; padding:13px 10px; } }
+
+/* Katalog topik: halaman khusus agar daftar tidak berulang di sidebar */
+.topic-tools { display:flex; align-items:center; gap:14px; flex-wrap:wrap; margin:18px 0 8px; }
+.search-input { width:min(100%,440px); margin:0; background:rgba(255,255,255,.055); border:1px solid rgba(167,139,250,.25); }
+.search-input:focus { outline:2px solid rgba(167,139,250,.45); outline-offset:2px; }
+#page-daftar-topik .back { margin-bottom:22px; }
+#page-daftar-topik .section-title { margin-top:18px; }
+
+
+/* Dashboard ringkas dan galeri infografis */
+.dashboard-welcome { margin-top:28px; padding:22px 24px; border:1px solid rgba(255,255,255,.09); border-radius:18px; background:rgba(255,255,255,.035); }
+.dashboard-welcome h2 { margin:0 0 8px; font-size:20px; }
+.dashboard-welcome p { margin:0; max-width:760px; color:#9A9AB0; font-size:13px; line-height:1.8; }
+.infographic-card { overflow:hidden; }
+.infographic-image { display:block; width:100%; max-height:260px; aspect-ratio:16/10; object-fit:contain; background:#080814; border-radius:12px; margin-bottom:14px; }
+.infographic-placeholder { display:grid; place-items:center; width:100%; height:160px; border-radius:12px; margin-bottom:14px; background:linear-gradient(135deg,rgba(124,58,237,.22),rgba(6,182,212,.16)); font-size:38px; }
+#page-infografis .section-title { margin-top:18px; }
+
+
+/* Materi yang diterbitkan dari Admin */
+.published-material-list{display:grid;gap:24px}
+.published-material{padding:8px 2px 18px}
+.published-material h2{margin:12px 0;font-size:clamp(21px,3vw,28px);color:var(--text,#fff)}
+.material-subchapter{margin:12px 0;color:#A78BFA}
+.material-description{color:#AAB0C5;line-height:1.7}
+.published-material-content{line-height:1.85;overflow-wrap:anywhere}
+.published-material-content h2,.published-material-content h3,.published-material-content h4{margin:18px 0 10px}
+.published-material-content p{margin:10px 0}
+.published-material-content table{width:100%;border-collapse:collapse;margin:16px 0;display:block;overflow-x:auto}
+.published-material-content th,.published-material-content td{border:1px solid rgba(167,139,250,.35);padding:10px;text-align:left}
+.published-material-content th{background:rgba(124,58,237,.16)}
+.published-material-content img{max-width:100%;height:auto;border-radius:12px}
+.published-material-content blockquote{border-left:3px solid #8B5CF6;padding:10px 16px;margin:14px 0;background:rgba(124,58,237,.10);border-radius:0 10px 10px 0}
+.material-divider{border:0;border-top:1px solid rgba(167,139,250,.2);margin:8px 0}
+
+
+/* Integrasi materi dan perpustakaan PPT */
+.content-availability{display:inline-flex;align-items:center;gap:6px;margin:0 0 4px;padding:5px 9px;border:1px solid rgba(167,139,250,.24);border-radius:999px;background:rgba(124,58,237,.12);color:#C4B5FD;font-size:10px;font-weight:600}
+.topic-detail-section{margin:24px 0 30px;padding:20px;border:1px solid rgba(255,255,255,.09);border-radius:18px;background:rgba(255,255,255,.025)}
+.topic-detail-heading{margin:0 0 18px;font-size:19px;color:#EDEDF2}
+.topic-presentation-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.text-link-button{margin-top:16px;padding:8px 0;border:0;background:transparent;color:#C4B5FD;font:600 12px 'Poppins',sans-serif;cursor:pointer}
+.text-link-button:hover{color:#fff}
+.filter-select{width:min(100%,260px);cursor:pointer}
+.presentation-tools .search-input{margin:0}
+@media(max-width:520px){.topic-detail-section{padding:15px}.presentation-tools{align-items:stretch}.presentation-tools .search-input{width:100%;max-width:none}.topic-presentation-grid{grid-template-columns:1fr}}
