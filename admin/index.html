@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MathVerse Admin</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="admin.css">
+  <script>window.MathJax={tex:{inlineMath:[["\\(","\\)"],["$","$"]],displayMath:[["\\[","\\]"]]},chtml:{matchFontHeight:false}};</script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body class="auth-pending">
+<div class="admin-layout">
+  <aside class="sidebar">
+    <a class="brand" href="../index.html"><span>✦</span> MathVerse <small>ADMIN</small></a>
+    <div class="admin-user"><div class="avatar">A</div><div><b>Administrator</b><small>Pengelola konten</small></div></div>
+    <p class="nav-label">PENGELOLAAN</p>
+    <button class="nav-item active" data-view="overview">▦ <span>Ringkasan</span></button>
+    <button class="nav-item" data-view="topics">▤ <span>Kelola Topik</span></button>
+    <button class="nav-item" data-view="materials">▣ <span>Materi & Media</span></button>
+    <button class="nav-item" data-view="presentations">▧ <span>PPT Interaktif</span></button>
+    <button class="nav-item" data-view="infographics">▧ <span>Infografis</span></button>
+    <button class="nav-item" data-view="videos">▶ <span>Video</span></button>
+    <button class="nav-item" data-view="quizzes">☷ <span>Kuis</span></button>
+    <div class="sidebar-bottom"><a href="../index.html">← Kembali ke MathVerse</a></div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><div><span class="eyebrow">CONTENT MANAGEMENT</span><h1>Admin Panel</h1></div><a class="public-link" href="../index.html" target="_blank" rel="noopener">Lihat Website ↗</a></header>
+    <div class="notice"><b>Terhubung ke Supabase</b><span>Draft dan konten yang dipublikasikan disimpan ke database cloud. Hanya konten berstatus dipublikasikan yang tampil di halaman pengunjung.</span><button class="secondary" id="logout-button" type="button">Keluar</button></div>
+
+    <section class="view active" id="view-overview">
+      <div class="welcome"><div><span class="eyebrow">MATHVERSE WORKSPACE</span><h2>Kelola pengalaman belajar.</h2><p>Atur topik dan seluruh media pembelajaran MathVerse dari satu tempat.</p><button class="primary" id="go-content">+ Kelola Materi & Media</button></div><div class="orb">✦</div></div>
+      <div class="stats"><article><span>Total topik</span><b id="stat-topics">—</b></article><article><span>Materi & media</span><b id="stat-content">—</b></article><article><span>Draft lokal</span><b id="stat-draft">Tidak</b></article></div>
+      <div class="panel"><div class="panel-head"><div><h3>Topik terbaru</h3><p>Daftar topik yang terdaftar di MathVerse.</p></div><button class="secondary" id="view-all">Lihat semua</button></div><div id="recent-list" class="recent-list"></div></div>
+      <div class="panel quick-panel"><div class="panel-head"><div><h3>Kelola konten</h3><p>Pilih jenis konten yang ingin ditambahkan.</p></div></div><div class="quick-grid">
+        <button data-open-module="materials"><b>📚 Materi</b><small>Subbab, penjelasan, contoh soal</small></button>
+        <button data-open-module="presentations"><b>📽️ PPT Interaktif</b><small>Link presentasi atau file</small></button>
+        <button data-open-module="infographics"><b>🖼️ Infografis</b><small>Gambar dan file infografis</small></button>
+        <button data-open-module="videos"><b>🎬 Video</b><small>YouTube atau video pembelajaran</small></button>
+        <button data-open-module="quizzes"><b>📝 Kuis</b><small>Bank soal per topik</small></button>
+      </div></div>
+    </section>
+
+    <section class="view" id="view-topics">
+      <div class="section-head"><div><span class="eyebrow">KATALOG PEMBELAJARAN</span><h2>Kelola Topik</h2><p>Tambah, ubah, atau hapus topik. Tidak ada batas jumlah topik dari sisi antarmuka.</p></div><button class="primary" id="add-topic">+ Tambah Topik</button></div>
+      <div class="toolbar"><input type="search" id="search-topic" placeholder="Cari topik..."><div class="toolbar-actions"><button class="secondary" id="import-json">Impor JSON</button><button class="secondary" id="export-json">Ekspor JSON</button><button class="ghost" id="reset-draft">Buang draft topik</button><input type="file" id="json-file" accept=".json,application/json" hidden></div></div>
+      <div class="table-wrap"><table><thead><tr><th>Topik</th><th>Status</th><th>Materi</th><th>Aksi</th></tr></thead><tbody id="topic-table"></tbody></table></div>
+      <p class="helper">Ekspor akan mengunduh <code>topics.json</code>. Salin hasilnya ke folder <code>data</code> untuk memperbarui daftar topik di website.</p>
+    </section>
+
+    <section class="view" id="view-materials"><div class="section-head"><div><span class="eyebrow">CONTENT LIBRARY</span><h2>Materi Pembelajaran</h2><p>Kelola materi dan subbab untuk setiap topik.</p></div><button class="primary" id="add-materials">+ Tambah Materi</button></div><div class="content-toolbar"><label>Filter topik<select id="filter-materials"></select></label><div class="toolbar-actions"><button class="secondary" data-export="materials">Ekspor materials.json</button></div></div><div id="list-materials" class="content-list"></div></section>
+
+    <section class="view" id="view-presentations"><div class="section-head"><div><span class="eyebrow">PRESENTATION LIBRARY</span><h2>PPT Interaktif</h2><p>Simpan tautan presentasi, PDF, atau file presentasi yang akan ditampilkan untuk setiap topik.</p></div><button class="primary" id="add-presentations">+ Tambah PPT</button></div><div class="content-toolbar"><label>Filter topik<select id="filter-presentations"></select></label><div class="toolbar-actions"><button class="secondary" data-export="presentations">Ekspor presentations.json</button></div></div><div id="list-presentations" class="content-list"></div></section>
+
+    <section class="view" id="view-infographics"><div class="section-head"><div><span class="eyebrow">VISUAL LEARNING</span><h2>Infografis</h2><p>Kelola gambar infografis dan file unduhan berdasarkan topik.</p></div><button class="primary" id="add-infographics">+ Tambah Infografis</button></div><div class="content-toolbar"><label>Filter topik<select id="filter-infographics"></select></label><div class="toolbar-actions"><button class="secondary" data-export="infographics">Ekspor infographics.json</button></div></div><div id="list-infographics" class="content-list"></div></section>
+
+    <section class="view" id="view-videos"><div class="section-head"><div><span class="eyebrow">VIDEO LIBRARY</span><h2>Video Pembelajaran</h2><p>Tambahkan video YouTube atau tautan video yang dapat diakses pengunjung.</p></div><button class="primary" id="add-videos">+ Tambah Video</button></div><div class="content-toolbar"><label>Filter topik<select id="filter-videos"></select></label><div class="toolbar-actions"><button class="secondary" data-export="videos">Ekspor videos.json</button></div></div><div id="list-videos" class="content-list"></div></section>
+
+    <section class="view" id="view-quizzes"><div class="section-head"><div><span class="eyebrow">ASSESSMENT CENTER</span><h2>Kuis & Latihan</h2><p>Kelola informasi kuis per topik. Editor soal lengkap akan dikembangkan pada tahap berikutnya.</p></div><button class="primary" id="add-quizzes">+ Tambah Kuis</button></div><div class="content-toolbar"><label>Filter topik<select id="filter-quizzes"></select></label><div class="toolbar-actions"><button class="secondary" data-export="quizzes">Ekspor quizzes.json</button></div></div><div id="list-quizzes" class="content-list"></div></section>
+  </main>
+</div>
+
+<dialog id="topic-dialog"><form id="topic-form" method="dialog"><div class="dialog-head"><div><span class="eyebrow">DATA TOPIK</span><h2 id="dialog-title">Tambah Topik</h2></div><button type="button" class="close" id="close-dialog">×</button></div><input type="hidden" id="topic-id"><label>Nama topik<input id="topic-title" required maxlength="100" placeholder="Contoh: Kalkulus Dasar"></label><label>Judul singkat<input id="topic-short" maxlength="60" placeholder="Contoh: Kalkulus"></label><label>Slug / ID URL<input id="topic-slug" required pattern="[a-z0-9]+(?:-[a-z0-9]+)*" placeholder="kalkulus-dasar"><small>Gunakan huruf kecil, angka, dan tanda hubung.</small></label><label>Deskripsi<textarea id="topic-description" rows="3" maxlength="240" placeholder="Deskripsi singkat topik..."></textarea></label><label>Halaman materi (opsional)<input id="topic-page" placeholder="misalnya: kalkulus.html"></label><div class="form-row"><label>Status<select id="topic-status"><option value="coming-soon">Segera hadir</option><option value="available">Tersedia</option></select></label><label class="check-label"><input type="checkbox" id="topic-material"> Materi tersedia</label></div><div class="dialog-actions"><button type="button" class="secondary" id="cancel-dialog">Batal</button><button class="primary" type="submit">Simpan Topik</button></div></form></dialog>
+
+<dialog id="content-dialog"><form id="content-form" method="dialog"><div class="dialog-head"><div><span class="eyebrow" id="content-eyebrow">CONTENT MANAGEMENT</span><h2 id="content-dialog-title">Tambah Konten</h2></div><button type="button" class="close" id="close-content-dialog">×</button></div><input type="hidden" id="content-id"><input type="hidden" id="content-type"><div id="content-fields"></div><div class="dialog-actions"><button type="button" class="secondary" id="cancel-content-dialog">Batal</button><button class="primary" type="submit">Simpan Konten</button></div></form></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../assets/supabase-config.js"></script>
+<script src="../assets/supabase-client.js"></script>
+<script src="admin.js"></script>
+</body></html>
