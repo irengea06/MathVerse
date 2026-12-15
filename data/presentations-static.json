@@ -1,0 +1,21 @@
+
+[
+  {
+    "id": "html-barisan-deret",
+    "topicSlug": "barisan-deret",
+    "title": "Presentasi Interaktif Barisan dan Deret",
+    "description": "Presentasi HTML interaktif tentang konsep barisan dan deret.",
+    "format": "HTML Interaktif",
+    "url": "barisan-deret.html",
+    "status": "published"
+  },
+  {
+    "id": "html-trigonometri",
+    "topicSlug": "trigonometri",
+    "title": "Presentasi Interaktif Trigonometri",
+    "description": "Presentasi HTML interaktif tentang trigonometri dan sistem koordinat.",
+    "format": "HTML Interaktif",
+    "url": "trigometri.html",
+    "status": "published"
+  }
+]
