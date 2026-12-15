@@ -13,14 +13,13 @@
 <div class="layout">
   <aside class="sidebar">
     <div class="logo">✦ <span>Math</span>Verse</div>
-    <div class="profile" onclick="document.getElementById('input-foto').click()" style="cursor:pointer;">
-      <img id="foto-profil" src="foto-irma.jpg" class="avatar-img" onerror="this.src='https://ui-avatars.com/api/?name=Irma&background=7C3AED&color=fff'">
-      <div><b>Irma Alfa Innes Gea</b><br><small>Tifa 1 • Matematika Dasar</small><br><small style="color:#A78BFA;">✎ Klik foto untuk ganti</small></div>
+    <div class="profile">
+      <img id="foto-profil" src="foto-irma.jpg" class="avatar-img" alt="Foto profil MathVerse"
+           onerror="this.src='https://ui-avatars.com/api/?name=Irma&background=7C3AED&color=fff'">
+      <div><b id="profil-nama">Irma Alfa Innes Gea</b><br><small id="profil-keterangan">Tifa 1 • Matematika Dasar</small></div>
       <span class="dot"></span>
     </div>
-    <input type="file" id="input-foto" accept="image/*" style="display:none;" onchange="gantiFoto(event)">
-
-    <button class="side-btn active" onclick="showPage('dashboard', this)">🏠 Dashboard</button>
+<button class="side-btn active" onclick="showPage('dashboard', this)">🏠 Dashboard</button>
     <button class="side-btn" onclick="showPage('daftar-topik', this)">📖 Materi Pembelajaran</button>
     <button class="side-btn" onclick="showPage('presentasi', this)">📊 PPT Interaktif</button>
     <button class="side-btn" onclick="toggleMenu('menu-kuis', this)">📝 Kuis <span>▸</span></button>
