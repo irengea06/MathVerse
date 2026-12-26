@@ -1,0 +1,915 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Perbandingan Trigonometri | MathVerse</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['\\(','\\)']],
+    displayMath: [['\\[','\\]']]
+  },
+  svg: { fontCache: 'global' }
+};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+
+<style>
+:root{
+  --bg:#080d1c;
+  --panel:#111a30;
+  --panel2:#0d172b;
+  --line:#293956;
+  --text:#eef4ff;
+  --muted:#a3b1cc;
+  --purple:#9b7bff;
+  --cyan:#22d3ee;
+  --green:#34d399;
+  --orange:#fb923c;
+  --red:#fb7185;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;color:var(--text);
+  font:15px/1.75 Inter,Segoe UI,Arial,sans-serif;
+  background:
+    radial-gradient(circle at 85% 0%,#39205f 0,transparent 32%),
+    radial-gradient(circle at 0% 70%,#0e3d55 0,transparent 30%),
+    var(--bg);
+}
+button,input,select{font:inherit}
+button{cursor:pointer}
+a{color:#c4b5fd;text-decoration:none}
+.shell{max-width:1250px;margin:auto;padding:22px}
+.top{
+  display:flex;justify-content:space-between;
+  align-items:center;gap:12px;margin-bottom:20px
+}
+.brand{font-weight:900;letter-spacing:.08em}
+.brand span{color:var(--cyan)}
+.pill{
+  border:1px solid var(--line);border-radius:99px;
+  padding:8px 14px;background:#101a30;color:var(--muted)
+}
+.hero{
+  border:1px solid #51417d;border-radius:28px;
+  padding:clamp(25px,5vw,45px);
+  background:linear-gradient(115deg,#21194c,#173b59 75%,#44274e);
+  position:relative;overflow:hidden;
+  box-shadow:0 24px 70px #0005
+}
+.hero:after{
+  content:"θ";position:absolute;right:7%;top:-75px;
+  font-size:280px;color:#ffffff0c;font-weight:900
+}
+.eyebrow{
+  font-size:12px;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--cyan);font-weight:900
+}
+.hero h1{font-size:clamp(32px,5vw,55px);line-height:1.1;margin:10px 0}
+.hero p{max-width:750px;color:#c8d4ec}
+.meta{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px}
+.meta span{
+  background:#ffffff12;border:1px solid #ffffff20;
+  border-radius:12px;padding:8px 12px;font-size:13px
+}
+.toolbar{
+  display:flex;justify-content:space-between;
+  align-items:center;gap:10px;margin:24px 0 13px
+}
+.toolbar h2{margin:0}
+.gridmenu{display:grid;grid-template-columns:repeat(5,1fr);gap:9px}
+.topic{
+  background:#111b30;border:1px solid var(--line);
+  border-radius:14px;color:var(--muted);
+  padding:12px 10px;text-align:left;min-height:78px;
+  transition:.2s
+}
+.topic strong{display:block;color:#dbeafe;font-size:13px}
+.topic small{font-size:11px}
+.topic.active,.topic:hover{
+  background:linear-gradient(140deg,#5133a6,#12475d);
+  border-color:#8b75df;color:white;transform:translateY(-2px)
+}
+.topic.enrichment{border-style:dashed}
+.workspace{
+  display:grid;grid-template-columns:minmax(0,1fr) 270px;
+  gap:16px;margin-top:17px;align-items:start
+}
+.lesson,.aside{
+  background:#0f192ddf;border:1px solid var(--line);
+  border-radius:22px;padding:clamp(18px,3vw,30px)
+}
+.lesson h2{font-size:clamp(25px,4vw,32px);margin:4px 0}
+.lesson h3{margin-bottom:7px}
+.lead{color:var(--muted);margin-top:0}
+.lesson p{color:#d3def2}
+.panel{
+  background:linear-gradient(145deg,#172541,#101a2e);
+  border:1px solid var(--line);border-radius:17px;
+  padding:18px;margin:16px 0
+}
+.formula{
+  background:#080f21;border:1px dashed #7765c8;
+  border-radius:13px;padding:18px;text-align:center;
+  font-size:clamp(18px,3vw,24px);
+  color:#c4b5fd;margin:15px 0;overflow-x:auto
+}
+.formula small{display:block;font-size:12px;color:var(--muted)}
+.cols{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.tile{
+  padding:15px;background:#0b1427;
+  border:1px solid var(--line);border-radius:14px
+}
+.tile b{color:var(--cyan)}
+.field{margin:12px 0}
+.field label{display:block;color:var(--muted);font-size:12px;margin-bottom:5px}
+.field input,.field select{
+  width:100%;padding:10px;background:#080f21;
+  color:white;border:1px solid var(--line);border-radius:10px
+}
+.field input[type=range]{padding:0;accent-color:var(--cyan)}
+.btn{
+  border:0;background:linear-gradient(110deg,#8b5cf6,#3978df);
+  color:white;font-weight:800;border-radius:11px;padding:10px 16px
+}
+.btn.alt{background:#1a2a47;border:1px solid var(--line)}
+.result{
+  padding:14px;background:#082630;border:1px solid #126078;
+  border-radius:12px;color:#a5f3fc;margin-top:12px;
+  overflow-wrap:anywhere
+}
+.note{
+  border-left:3px solid var(--cyan);
+  background:#102438;padding:13px 16px;
+  border-radius:0 12px 12px 0;margin:14px 0;color:#d5e9f5
+}
+.warning{border-left-color:var(--orange);background:#302319}
+.canvas-wrap{
+  background:#f8fafc;border-radius:14px;
+  padding:8px;margin:12px 0;overflow:hidden
+}
+canvas{width:100%;display:block}
+.aside h3{margin:0 0 10px}
+.aside p{color:var(--muted);font-size:13px}
+.check{padding:10px 0;border-bottom:1px solid var(--line);font-size:13px}
+.check span{color:var(--cyan);font-weight:800;margin-right:8px}
+.bar{height:6px;background:#263653;border-radius:9px;margin:12px 0;overflow:hidden}
+.bar span{
+  height:100%;display:block;
+  background:linear-gradient(90deg,var(--purple),var(--cyan));
+  width:10%;transition:.3s
+}
+.quizopt{
+  display:block;width:100%;text-align:left;margin:7px 0;
+  padding:12px;border-radius:11px;border:1px solid var(--line);
+  background:#0b1427;color:white
+}
+.quizopt:hover{border-color:var(--purple)}
+.quizopt.correct{background:#064e3b;border-color:var(--green)}
+.quizopt.wrong{background:#4c1728;border-color:var(--red)}
+table{width:100%;border-collapse:collapse;text-align:center}
+th,td{padding:12px;border-bottom:1px solid var(--line)}
+th{color:var(--cyan)}
+.footer{
+  display:flex;justify-content:space-between;
+  gap:8px;align-items:center;margin-top:20px;
+  color:var(--muted);font-size:12px
+}
+.hidden{display:none!important}
+.tag{
+  display:inline-block;border-radius:99px;padding:4px 10px;
+  font-size:11px;font-weight:800;margin-bottom:10px
+}
+.tag.core{background:#123c4a;color:#67e8f9}
+.tag.extra{background:#39294f;color:#d8b4fe}
+.mathline{overflow-x:auto;padding:8px 0}
+@media(max-width:900px){
+  .gridmenu{grid-template-columns:repeat(3,1fr)}
+  .workspace{grid-template-columns:1fr}
+  .aside{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  .aside h3{grid-column:1/-1}
+}
+@media(max-width:560px){
+  .shell{padding:12px}
+  .hero{padding:23px}
+  .gridmenu{grid-template-columns:repeat(2,1fr)}
+  .cols{grid-template-columns:1fr}
+  .aside{display:block}
+  .toolbar{align-items:flex-start;flex-direction:column}
+  .top{align-items:flex-start;flex-wrap:wrap}
+  .footer{flex-wrap:wrap}
+}
+</style>
+</head>
+
+<body>
+<main class="shell">
+
+<header class="top">
+  <div class="brand">MATH<span>VERSE</span> <span class="pill">INTERACTIVE CLASS</span></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <a class="pill" href="index.html">← Dashboard</a>
+    <button class="pill" onclick="full()">⛶ Fullscreen</button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="eyebrow">MATEMATIKA KELAS X · BAB 3</div>
+  <h1>Perbandingan<br>Trigonometri</h1>
+  <p>
+    Memahami hubungan antara sudut dan panjang sisi segitiga siku-siku.
+    Pelajari sinus, cosinus, tangen, sudut istimewa, dan penerapannya
+    melalui penjelasan serta eksperimen interaktif.
+  </p>
+  <div class="meta">
+    <span>✦ Materi inti buku Kelas X</span>
+    <span>⌁ Visualisasi dinamis</span>
+    <span>◎ Kalkulator interaktif</span>
+  </div>
+</section>
+
+<div class="toolbar">
+  <h2>Jelajahi materi</h2>
+  <span class="pill" id="progressText">Bagian 1 dari 10</span>
+</div>
+
+<nav class="gridmenu" id="menu">
+  <button class="topic active" data-n="1"><strong>01 · Konsep dasar</strong><small>Penamaan sisi</small></button>
+  <button class="topic" data-n="2"><strong>02 · Tangen</strong><small>Perbandingan tangen</small></button>
+  <button class="topic" data-n="3"><strong>03 · Kegunaan tangen</strong><small>Sudut dan tinggi</small></button>
+  <button class="topic" data-n="4"><strong>04 · Sinus</strong><small>Perbandingan sinus</small></button>
+  <button class="topic" data-n="5"><strong>05 · Cosinus</strong><small>Perbandingan cosinus</small></button>
+  <button class="topic" data-n="6"><strong>06 · Sudut istimewa</strong><small>Nilai khusus</small></button>
+  <button class="topic" data-n="7"><strong>07 · Pemanfaatan</strong><small>Masalah kontekstual</small></button>
+  <button class="topic enrichment" data-n="8"><strong>08 · Pengayaan</strong><small>Perbandingan lainnya</small></button>
+  <button class="topic enrichment" data-n="9"><strong>09 · Pengayaan</strong><small>Identitas trigonometri</small></button>
+  <button class="topic" data-n="10"><strong>10 · Evaluasi</strong><small>Latihan dan kuis</small></button>
+</nav>
+
+<div class="workspace">
+  <article class="lesson" id="lesson"></article>
+
+  <aside class="aside">
+    <h3>✦ Peta belajar</h3>
+    <div>
+      <div class="bar"><span id="progressBar"></span></div>
+      <p id="progressDesc">Mulai dari konsep dasar, lalu lanjutkan secara berurutan.</p>
+    </div>
+    <div>
+      <h3>Tips belajar</h3>
+      <p>Perhatikan posisi sudut terlebih dahulu. Setelah itu, tentukan sisi depan, samping, dan miring sebelum memilih perbandingan trigonometri.</p>
+    </div>
+    <div>
+      <h3>Kontrol presentasi</h3>
+      <div class="check"><span>← →</span> Pindah subtopik</div>
+      <div class="check"><span>F</span> Aktifkan fullscreen</div>
+      <div class="check"><span>1–9</span> Pilih bagian</div>
+    </div>
+  </aside>
+</div>
+
+<div class="footer">
+  <span>MathVerse · Perbandingan Trigonometri</span>
+  <div>
+    <button class="btn alt" onclick="go(-1)">← Sebelumnya</button>
+    <button class="btn" onclick="go(1)">Berikutnya →</button>
+  </div>
+</div>
+
+</main>
+
+<script>
+let active=1;
+let quizIndex=0;
+let score=0;
+let answered=false;
+
+const content=[
+
+{
+title:"Mengenal Perbandingan Trigonometri",
+type:"core",
+intro:"Trigonometri mempelajari hubungan antara sudut dan panjang sisi segitiga. Pada bab ini, kita berfokus pada segitiga siku-siku untuk memahami bagaimana suatu sudut berhubungan dengan perbandingan panjang sisi-sisinya.",
+body:`
+<h3>1. Segitiga siku-siku</h3>
+<p>Segitiga siku-siku adalah segitiga yang salah satu sudutnya berukuran 90°. Dua sisi yang membentuk sudut siku-siku disebut sisi siku-siku, sedangkan sisi yang berhadapan dengan sudut 90° disebut sisi miring atau hipotenusa.</p>
+<div class="note">Perbandingan trigonometri ditentukan berdasarkan sudut lancip yang sedang diperhatikan. Karena itu, penamaan sisi depan dan sisi samping dapat berubah ketika sudut acuannya berubah.</div>
+<h3>2. Mengenali tiga sisi</h3>
+<div class="cols">
+<div class="tile"><b>Sisi depan</b><p>Sisi yang berhadapan dengan sudut acuan.</p></div>
+<div class="tile"><b>Sisi samping</b><p>Sisi siku-siku yang berdekatan dengan sudut acuan, bukan sisi miring.</p></div>
+<div class="tile"><b>Sisi miring</b><p>Sisi terpanjang yang berhadapan dengan sudut 90°.</p></div>
+<div class="tile"><b>Sudut acuan</b><p>Sudut lancip yang digunakan untuk menentukan perbandingan sisi.</p></div>
+</div>
+<div class="panel">
+<h3>Visualisasi segitiga siku-siku</h3>
+<p>Geser panjang sisi depan dan samping. Perhatikan perubahan panjang sisi miring.</p>
+<div class="field"><label>Sisi depan: <b id="frontVal">3</b></label><input id="front" type="range" min="1" max="9" value="3" oninput="triangle()"></div>
+<div class="field"><label>Sisi samping: <b id="sideVal">4</b></label><input id="side" type="range" min="1" max="9" value="4" oninput="triangle()"></div>
+<div class="canvas-wrap"><canvas id="triCanvas" width="700" height="300"></canvas></div>
+<div class="result" id="triResult"></div>
+</div>
+<h3>3. Mengapa perbandingan sisi?</h3>
+<p>Dalam segitiga-segitiga siku-siku yang memiliki sudut lancip sama, bentuknya sebangun. Panjang sisinya dapat berbeda, tetapi perbandingan sisi-sisi yang bersesuaian tetap sama. Inilah dasar mengapa nilai perbandingan trigonometri bergantung pada besar sudut, bukan ukuran segitiganya.</p>
+`
+},
+
+{
+title:"Perbandingan Trigonometri Tangen",
+type:"core",
+intro:"Tangen menghubungkan panjang sisi depan dan sisi samping terhadap sudut acuan. Perbandingan ini sangat berguna ketika kita ingin membandingkan tinggi dengan jarak mendatar.",
+body:`
+<h3>1. Pengertian tangen</h3>
+<p>Misalkan terdapat sudut lancip \\(\\alpha\\) dalam segitiga siku-siku. Tangen sudut tersebut adalah perbandingan panjang sisi di depan sudut dengan panjang sisi di samping sudut.</p>
+<div class="formula">\\[\\tan\\alpha=\\frac{\\text{sisi depan}}{\\text{sisi samping}}\\]</div>
+<p>Jika sisi depan panjangnya 3 satuan dan sisi samping 4 satuan, maka:</p>
+<div class="formula">\\[\\tan\\alpha=\\frac{3}{4}=0{,}75\\]</div>
+<h3>2. Kalkulator tangen</h3>
+<div class="panel">
+<p>Masukkan panjang kedua sisi untuk mengetahui nilai tangennya.</p>
+<div class="cols">
+<div class="field"><label>Sisi depan</label><input id="tanFront" type="number" value="3" min="0.01"></div>
+<div class="field"><label>Sisi samping</label><input id="tanSide" type="number" value="4" min="0.01"></div>
+</div>
+<button class="btn" onclick="calculateTan()">Hitung tangen</button>
+<div class="result" id="tanResult">tan α = 3/4 = 0,75</div>
+</div>
+<h3>3. Memahami maknanya</h3>
+<p>Jika nilai tangen semakin besar, perbandingan sisi depan terhadap sisi samping juga semakin besar. Dalam konteks kemiringan, nilai tangen dapat menggambarkan seberapa tinggi suatu objek dibandingkan jarak mendatarnya.</p>
+<div class="note">Tangen tidak memiliki satuan karena merupakan hasil pembagian dua panjang yang menggunakan satuan sama.</div>
+`
+},
+
+{
+title:"Kegunaan Perbandingan Tangen",
+type:"core",
+intro:"Perbandingan tangen dapat digunakan untuk menentukan tinggi atau jarak yang sulit diukur secara langsung. Contohnya adalah memperkirakan tinggi gedung, pohon, atau tiang.",
+body:`
+<h3>1. Mengukur tinggi objek</h3>
+<p>Bayangkan seseorang berdiri pada jarak mendatar tertentu dari sebuah gedung. Orang tersebut mengamati puncak gedung dengan sudut elevasi tertentu.</p>
+<p>Jika tinggi mata pengamat diabaikan, hubungan antara tinggi gedung, jarak mendatar, dan sudut elevasi dapat dinyatakan menggunakan tangen.</p>
+<div class="formula">\\[\\tan\\alpha=\\frac{h}{d}\\]</div>
+<p>Dengan demikian:</p>
+<div class="formula">\\[h=d\\times\\tan\\alpha\\]</div>
+<h3>2. Kalkulator tinggi gedung</h3>
+<div class="panel">
+<div class="cols">
+<div class="field"><label>Jarak pengamat ke gedung (meter)</label><input id="buildingDistance" type="number" value="20" min="0.01"></div>
+<div class="field"><label>Sudut elevasi (derajat)</label><input id="buildingAngle" type="number" value="30" min="0.01" max="89.99"></div>
+</div>
+<button class="btn" onclick="building()">Hitung tinggi</button>
+<div class="result" id="buildingResult">Tinggi gedung akan ditampilkan di sini.</div>
+</div>
+<h3>3. Contoh soal</h3>
+<p>Jarak seseorang ke sebuah pohon adalah 12 meter. Sudut elevasi dari posisi pengamat ke puncak pohon adalah 45°. Berapakah tinggi pohon jika tinggi mata pengamat diabaikan?</p>
+<div class="formula">\\[h=12\\times\\tan45^\\circ=12\\times1=12\\text{ m}\\]</div>
+<div class="note">Jika tinggi mata pengamat tidak diabaikan, tinggi total objek perlu ditambahkan dengan tinggi mata pengamat dari permukaan tanah.</div>
+`
+},
+
+{
+title:"Perbandingan Trigonometri Sinus",
+type:"core",
+intro:"Sinus menghubungkan panjang sisi depan dengan sisi miring. Perbandingan ini dapat digunakan untuk menentukan tinggi suatu segitiga ketika panjang sisi miring dan sudutnya diketahui.",
+body:`
+<h3>1. Pengertian sinus</h3>
+<p>Sinus suatu sudut lancip adalah perbandingan panjang sisi di depan sudut dengan panjang sisi miring segitiga siku-siku.</p>
+<div class="formula">\\[\\sin\\alpha=\\frac{\\text{sisi depan}}{\\text{sisi miring}}\\]</div>
+<h3>2. Contoh perhitungan</h3>
+<p>Sebuah segitiga siku-siku mempunyai sisi depan 3 cm dan sisi miring 5 cm. Nilai sinus sudut acuannya adalah:</p>
+<div class="formula">\\[\\sin\\alpha=\\frac{3}{5}=0{,}6\\]</div>
+<h3>3. Kalkulator sinus</h3>
+<div class="panel">
+<div class="cols">
+<div class="field"><label>Sisi depan</label><input id="sinFront" type="number" value="3" min="0.01"></div>
+<div class="field"><label>Sisi miring</label><input id="sinHyp" type="number" value="5" min="0.01"></div>
+</div>
+<button class="btn" onclick="calculateSin()">Hitung sinus</button>
+<div class="result" id="sinResult">sin α = 3/5 = 0,6</div>
+</div>
+<h3>4. Penggunaan sinus</h3>
+<p>Sinus dapat digunakan untuk mencari tinggi atau komponen tegak suatu objek ketika panjang sisi miring dan sudut terhadap arah mendatar diketahui.</p>
+<div class="formula">\\[\\text{sisi depan}=\\text{sisi miring}\\times\\sin\\alpha\\]</div>
+`
+},
+
+{
+title:"Perbandingan Trigonometri Cosinus",
+type:"core",
+intro:"Cosinus menghubungkan panjang sisi samping dengan panjang sisi miring. Perbandingan ini membantu menentukan jarak mendatar suatu objek.",
+body:`
+<h3>1. Pengertian cosinus</h3>
+<p>Cosinus suatu sudut lancip adalah perbandingan panjang sisi samping dengan panjang sisi miring segitiga siku-siku.</p>
+<div class="formula">\\[\\cos\\alpha=\\frac{\\text{sisi samping}}{\\text{sisi miring}}\\]</div>
+<h3>2. Contoh perhitungan</h3>
+<p>Jika sisi samping segitiga adalah 4 cm dan sisi miringnya 5 cm, maka:</p>
+<div class="formula">\\[\\cos\\alpha=\\frac{4}{5}=0{,}8\\]</div>
+<h3>3. Kalkulator cosinus</h3>
+<div class="panel">
+<div class="cols">
+<div class="field"><label>Sisi samping</label><input id="cosSide" type="number" value="4" min="0.01"></div>
+<div class="field"><label>Sisi miring</label><input id="cosHyp" type="number" value="5" min="0.01"></div>
+</div>
+<button class="btn" onclick="calculateCos()">Hitung cosinus</button>
+<div class="result" id="cosResult">cos α = 4/5 = 0,8</div>
+</div>
+<h3>4. Penggunaan cosinus</h3>
+<p>Apabila panjang sisi miring dan sudut diketahui, panjang sisi samping dapat ditentukan dengan rumus:</p>
+<div class="formula">\\[\\text{sisi samping}=\\text{sisi miring}\\times\\cos\\alpha\\]</div>
+`
+},
+
+{
+title:"Sudut Istimewa Perbandingan Trigonometri",
+type:"core",
+intro:"Sudut istimewa adalah sudut-sudut yang memiliki nilai perbandingan trigonometri tertentu dan sering digunakan dalam penyelesaian soal.",
+body:`
+<h3>1. Tabel nilai sudut istimewa</h3>
+<p>Berikut nilai sinus, cosinus, dan tangen untuk beberapa sudut istimewa.</p>
+<div class="panel" style="overflow-x:auto">
+<table>
+<thead><tr><th>Sudut</th><th>Sinus</th><th>Cosinus</th><th>Tangen</th></tr></thead>
+<tbody>
+<tr><td>0°</td><td>0</td><td>1</td><td>0</td></tr>
+<tr><td>30°</td><td>\\(\\frac12\\)</td><td>\\(\\frac{\\sqrt3}{2}\\)</td><td>\\(\\frac{\\sqrt3}{3}\\)</td></tr>
+<tr><td>45°</td><td>\\(\\frac{\\sqrt2}{2}\\)</td><td>\\(\\frac{\\sqrt2}{2}\\)</td><td>1</td></tr>
+<tr><td>60°</td><td>\\(\\frac{\\sqrt3}{2}\\)</td><td>\\(\\frac12\\)</td><td>\\(\\sqrt3\\)</td></tr>
+<tr><td>90°</td><td>1</td><td>0</td><td>Tidak terdefinisi</td></tr>
+</tbody>
+</table>
+</div>
+<h3>2. Mengapa nilainya demikian?</h3>
+<p>Nilai sudut 30° dan 60° dapat dipahami melalui segitiga istimewa 30°–60°–90°. Sementara itu, nilai sudut 45° dapat dipahami melalui segitiga siku-siku sama kaki 45°–45°–90°.</p>
+<div class="formula">\\[30^\\circ:\\quad 1:\\sqrt3:2\\]</div>
+<div class="formula">\\[45^\\circ:\\quad 1:1:\\sqrt2\\]</div>
+<h3>3. Kalkulator sudut istimewa</h3>
+<div class="panel">
+<div class="field">
+<label>Pilih sudut</label>
+<select id="specialAngle">
+<option value="0">0°</option>
+<option value="30">30°</option>
+<option value="45" selected>45°</option>
+<option value="60">60°</option>
+<option value="90">90°</option>
+</select>
+</div>
+<button class="btn" onclick="special()">Tampilkan nilai</button>
+<div class="result" id="specialResult">Pilih sudut untuk melihat hasilnya.</div>
+</div>
+<div class="note">Perhatikan bahwa nilai tangen 90° tidak terdefinisi karena cos 90° = 0, sehingga pembagian dengan nol tidak dapat dilakukan.</div>
+`
+},
+
+{
+title:"Pemanfaatan Perbandingan Trigonometri",
+type:"core",
+intro:"Perbandingan trigonometri dapat digunakan untuk menyelesaikan berbagai masalah pengukuran tidak langsung, seperti tinggi bangunan, panjang tangga, jarak, dan kemiringan.",
+body:`
+<h3>1. Sudut elevasi</h3>
+<p>Sudut elevasi adalah sudut yang terbentuk antara garis horizontal pengamat dengan garis pandang ke arah objek yang berada lebih tinggi.</p>
+<h3>2. Sudut depresi</h3>
+<p>Sudut depresi adalah sudut yang terbentuk antara garis horizontal pengamat dengan garis pandang ke arah objek yang berada lebih rendah.</p>
+<div class="note">Dalam gambar atau soal, perhatikan posisi pengamat dan objek. Sudut elevasi dan depresi diukur dari garis horizontal, bukan dari garis vertikal.</div>
+<h3>3. Simulasi panjang tangga</h3>
+<p>Sebuah tangga disandarkan pada dinding. Panjang tangga menjadi sisi miring, tinggi yang dicapai menjadi sisi depan, dan jarak kaki tangga ke dinding menjadi sisi samping.</p>
+<div class="panel">
+<div class="cols">
+<div class="field"><label>Panjang tangga (meter)</label><input id="ladderLength" type="number" value="5" min="0.01"></div>
+<div class="field"><label>Sudut terhadap tanah (derajat)</label><input id="ladderAngle" type="number" value="60" min="0" max="90"></div>
+</div>
+<button class="btn" onclick="ladder()">Hitung tinggi dan jarak</button>
+<div class="result" id="ladderResult">Hasil perhitungan ditampilkan di sini.</div>
+</div>
+<h3>4. Contoh masalah kontekstual</h3>
+<p>Sebuah pesawat mainan bergerak dengan tali sepanjang 10 meter. Tali membentuk sudut 30° terhadap tanah. Jika tali dianggap lurus dan tegang, tinggi pesawat dari titik ikat di tanah adalah:</p>
+<div class="formula">\\[h=10\\times\\sin30^\\circ=10\\times\\frac12=5\\text{ m}\\]</div>
+<h3>5. Langkah menyelesaikan soal</h3>
+<ol>
+<li>Baca informasi yang diketahui dan yang ditanyakan.</li>
+<li>Gambarkan segitiga siku-siku jika sesuai.</li>
+<li>Tentukan sudut acuannya.</li>
+<li>Identifikasi sisi depan, samping, dan miring.</li>
+<li>Pilih perbandingan sinus, cosinus, atau tangen.</li>
+<li>Substitusikan nilai dan tuliskan satuannya.</li>
+</ol>
+`
+},
+
+{
+title:"Perbandingan Trigonometri Lainnya",
+type:"extra",
+intro:"Bagian ini merupakan materi pengayaan dari referensi trigonometri tambahan. Selain sinus, cosinus, dan tangen, terdapat tiga perbandingan kebalikan yang dikenal sebagai secan, cosecan, dan cotangen.",
+body:`
+<h3>1. Secan</h3>
+<p>Secan merupakan kebalikan dari cosinus.</p>
+<div class="formula">\\[\\sec\\alpha=\\frac{1}{\\cos\\alpha}=\\frac{\\text{sisi miring}}{\\text{sisi samping}}\\]</div>
+<h3>2. Cosecan</h3>
+<p>Cosecan merupakan kebalikan dari sinus.</p>
+<div class="formula">\\[\\csc\\alpha=\\frac{1}{\\sin\\alpha}=\\frac{\\text{sisi miring}}{\\text{sisi depan}}\\]</div>
+<h3>3. Cotangen</h3>
+<p>Cotangen merupakan kebalikan dari tangen.</p>
+<div class="formula">\\[\\cot\\alpha=\\frac{1}{\\tan\\alpha}=\\frac{\\text{sisi samping}}{\\text{sisi depan}}\\]</div>
+<h3>4. Kalkulator perbandingan</h3>
+<div class="panel">
+<div class="cols">
+<div class="field"><label>Sisi depan</label><input id="extraFront" type="number" value="3" min="0.01"></div>
+<div class="field"><label>Sisi samping</label><input id="extraSide" type="number" value="4" min="0.01"></div>
+</div>
+<button class="btn" onclick="extraRatios()">Hitung enam perbandingan</button>
+<div class="result" id="extraResult">Masukkan panjang sisi untuk melihat hasil.</div>
+</div>
+<div class="note">Pengayaan ini memperluas pemahaman tentang hubungan antarperbandingan trigonometri. Fokus materi inti bab tetap pada sinus, cosinus, tangen, sudut istimewa, dan pemanfaatannya.</div>
+`
+},
+
+{
+title:"Identitas Trigonometri Dasar",
+type:"extra",
+intro:"Bagian pengayaan ini memperkenalkan salah satu hubungan penting antara sinus dan cosinus. Identitas trigonometri merupakan persamaan yang berlaku untuk sudut-sudut pada domain yang sesuai.",
+body:`
+<h3>1. Identitas Pythagoras</h3>
+<p>Untuk sudut lancip dalam segitiga siku-siku, hubungan sinus dan cosinus dapat diturunkan dari teorema Pythagoras.</p>
+<div class="formula">\\[\\sin^2\\alpha+\\cos^2\\alpha=1\\]</div>
+<p>Identitas tersebut dapat digunakan untuk menentukan nilai sinus atau cosinus apabila nilai yang lain diketahui, dengan memperhatikan tanda sesuai kuadran jika membahas sudut yang lebih luas.</p>
+<h3>2. Kalkulator identitas</h3>
+<div class="panel">
+<div class="field"><label>Masukkan nilai sin α (−1 sampai 1)</label><input id="identitySin" type="number" min="-1" max="1" step="0.01" value="0.6"></div>
+<button class="btn" onclick="identity()">Hitung cosinus</button>
+<div class="result" id="identityResult">Hasil akan ditampilkan di sini.</div>
+</div>
+<h3>3. Contoh</h3>
+<p>Jika \\(\\sin\\alpha=0{,}6\\), maka:</p>
+<div class="formula">\\[\\cos^2\\alpha=1-(0{,}6)^2=0{,}64\\]</div>
+<div class="formula">\\[|\\cos\\alpha|=\\sqrt{0{,}64}=0{,}8\\]</div>
+<p>Nilai cosinus dapat bernilai positif atau negatif bergantung pada kuadran sudut. Untuk sudut lancip pada segitiga siku-siku, nilai cosinusnya positif.</p>
+`
+},
+
+{
+title:"Latihan dan Evaluasi",
+type:"core",
+intro:"Gunakan latihan berikut untuk menguji pemahaman tentang penamaan sisi, sinus, cosinus, tangen, dan penerapan perbandingan trigonometri.",
+body:`
+<h3>Rangkuman rumus</h3>
+<div class="formula">\\[\\sin\\alpha=\\frac{\\text{depan}}{\\text{miring}}\\]</div>
+<div class="formula">\\[\\cos\\alpha=\\frac{\\text{samping}}{\\text{miring}}\\]</div>
+<div class="formula">\\[\\tan\\alpha=\\frac{\\text{depan}}{\\text{samping}}\\]</div>
+<div class="panel">
+<h3>Kuis interaktif</h3>
+<div class="bar"><span id="quizBar"></span></div>
+<p id="quizCount">Soal 1 dari 5</p>
+<b id="quizQuestion"></b>
+<div id="quizOptions"></div>
+<div class="result" id="quizFeedback">Pilih jawabanmu.</div>
+<button class="btn hidden" id="quizNext" onclick="nextQuiz()">Soal berikutnya →</button>
+<button class="btn alt" onclick="resetQuiz()">Ulangi kuis</button>
+</div>
+`
+}
+
+];
+
+const questions=[
+{
+q:"Pada segitiga siku-siku, sisi miring adalah ...",
+o:["Sisi di depan sudut 90°","Sisi yang berdekatan dengan sudut acuan","Sisi yang selalu paling pendek","Sisi yang membentuk sudut lancip"],
+a:0,e:"Sisi miring atau hipotenusa adalah sisi yang berhadapan dengan sudut siku-siku."
+},
+{
+q:"Perbandingan yang menyatakan sisi depan dibagi sisi samping adalah ...",
+o:["Sinus","Cosinus","Tangen","Cosecan"],
+a:2,e:"Tangen didefinisikan sebagai sisi depan dibagi sisi samping."
+},
+{
+q:"Nilai sin 30° adalah ...",
+o:["0","1/2","√2/2","1"],
+a:1,e:"Nilai sinus 30° adalah 1/2."
+},
+{
+q:"Jika sisi samping 4 cm dan sisi miring 5 cm, nilai cosinus adalah ...",
+o:["3/5","4/5","5/4","5/3"],
+a:1,e:"Cosinus adalah sisi samping dibagi sisi miring, yaitu 4/5."
+},
+{
+q:"Seseorang berdiri 10 meter dari tiang. Sudut elevasinya 45°. Jika tinggi mata diabaikan, tinggi tiang adalah ...",
+o:["5 meter","10 meter","15 meter","20 meter"],
+a:1,e:"tan 45° = h/10 = 1, sehingga h = 10 meter."
+}
+];
+
+function typeset(){
+  if(window.MathJax && window.MathJax.typesetPromise){
+    window.MathJax.typesetPromise().catch(err=>console.log(err));
+  }
+}
+
+function render(){
+  const d=content[active-1];
+  document.querySelectorAll(".topic").forEach((b,i)=>{
+    b.classList.toggle("active",i===active-1);
+  });
+
+  document.getElementById("progressText").textContent=`Bagian ${active} dari 10`;
+  document.getElementById("progressBar").style.width=`${active*10}%`;
+  document.getElementById("progressDesc").textContent=
+    `Kamu sedang mempelajari bagian ${active}: ${d.title}.`;
+
+  const tag=d.type==="extra"
+    ?'<span class="tag extra">MATERI PENGAYAAN</span>'
+    :'<span class="tag core">MATERI INTI</span>';
+
+  document.getElementById("lesson").innerHTML=`
+    <div class="eyebrow">BAGIAN ${String(active).padStart(2,"0")} / 10</div>
+    ${tag}
+    <h2>${d.title}</h2>
+    <p class="lead">${d.intro}</p>
+    ${d.body}
+    <div class="footer"><span>MathVerse · Explore & understand</span><span>${active}/10</span></div>
+  `;
+
+  typeset();
+
+  if(active===1)triangle();
+  if(active===10)resetQuiz();
+}
+
+function open(n){
+  active=Math.max(1,Math.min(10,n));
+  render();
+  document.querySelector(".workspace").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function go(d){open(active+d)}
+function full(){
+  if(!document.fullscreenElement)document.documentElement.requestFullscreen?.();
+  else document.exitFullscreen?.();
+}
+
+document.querySelectorAll(".topic").forEach(b=>{
+  b.onclick=()=>open(+b.dataset.n);
+});
+
+function num(id){
+  return Number(document.getElementById(id)?.value);
+}
+function fmt(x){
+  return Number(x).toLocaleString("id-ID",{maximumFractionDigits:4});
+}
+
+function triangle(){
+  const f=num("front")||3;
+  const s=num("side")||4;
+  const canvas=document.getElementById("triCanvas");
+  if(!canvas)return;
+
+  document.getElementById("frontVal").textContent=f;
+  document.getElementById("sideVal").textContent=s;
+
+  const h=Math.hypot(f,s);
+  const ctx=canvas.getContext("2d");
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+
+  const scale=Math.min(25,180/Math.max(f,s));
+  const x0=90,y0=230;
+  const x1=x0+s*scale,y1=y0-f*scale;
+
+  ctx.fillStyle="#dbeafe";
+  ctx.beginPath();
+  ctx.moveTo(x0,y0);
+  ctx.lineTo(x1,y0);
+  ctx.lineTo(x1,y1);
+  ctx.closePath();
+  ctx.fill();
+
+  ctx.strokeStyle="#6d28d9";
+  ctx.lineWidth=4;
+  ctx.stroke();
+
+  ctx.fillStyle="#0f172a";
+  ctx.font="bold 17px Arial";
+  ctx.fillText("Samping: "+s,x0+10,y0+28);
+  ctx.fillText("Depan: "+f,x1+12,(y0+y1)/2);
+  ctx.fillText("Miring: "+fmt(h),(x0+x1)/2,y1-12);
+
+  document.getElementById("triResult").innerHTML=
+    `Sisi miring = ${fmt(h)}<br>
+     sin α = ${fmt(f/h)}<br>
+     cos α = ${fmt(s/h)}<br>
+     tan α = ${fmt(f/s)}`;
+}
+
+function calculateTan(){
+  const f=num("tanFront"),s=num("tanSide");
+  if(f<=0||s<=0){
+    document.getElementById("tanResult").textContent="Masukkan panjang sisi positif.";
+    return;
+  }
+  document.getElementById("tanResult").textContent=
+    `tan α = ${f}/${s} = ${fmt(f/s)}`;
+}
+
+function calculateSin(){
+  const f=num("sinFront"),h=num("sinHyp");
+  if(f<=0||h<=0||f>h){
+    document.getElementById("sinResult").textContent=
+      "Pastikan sisi depan positif dan tidak lebih panjang dari sisi miring.";
+    return;
+  }
+  document.getElementById("sinResult").textContent=
+    `sin α = ${f}/${h} = ${fmt(f/h)}`;
+}
+
+function calculateCos(){
+  const s=num("cosSide"),h=num("cosHyp");
+  if(s<=0||h<=0||s>h){
+    document.getElementById("cosResult").textContent=
+      "Pastikan sisi samping positif dan tidak lebih panjang dari sisi miring.";
+    return;
+  }
+  document.getElementById("cosResult").textContent=
+    `cos α = ${s}/${h} = ${fmt(s/h)}`;
+}
+
+function building(){
+  const d=num("buildingDistance");
+  const a=num("buildingAngle");
+  if(d<=0||a<=0||a>=90){
+    document.getElementById("buildingResult").textContent=
+      "Masukkan jarak positif dan sudut antara 0° dan 90°.";
+    return;
+  }
+  const h=d*Math.tan(a*Math.PI/180);
+  document.getElementById("buildingResult").innerHTML=
+    `h = d × tan α<br>
+     h = ${d} × tan ${a}°<br>
+     <b>Tinggi = ${fmt(h)} meter</b>`;
+}
+
+function special(){
+  const a=num("specialAngle");
+  const r=a*Math.PI/180;
+  const sin=Math.sin(r),cos=Math.cos(r);
+  const tan=Math.abs(cos)<1e-10?"tidak terdefinisi":fmt(Math.tan(r));
+
+  const exact={
+    0:["0","1","0"],
+    30:["1/2","√3/2","√3/3"],
+    45:["√2/2","√2/2","1"],
+    60:["√3/2","1/2","√3"],
+    90:["1","0","tidak terdefinisi"]
+  }[a];
+
+  document.getElementById("specialResult").innerHTML=
+    `Sudut: ${a}°<br>
+     sin ${a}° = ${exact[0]} (≈ ${fmt(sin)})<br>
+     cos ${a}° = ${exact[1]} (≈ ${fmt(cos)})<br>
+     tan ${a}° = ${exact[2]}`;
+}
+
+function ladder(){
+  const l=num("ladderLength");
+  const a=num("ladderAngle");
+  if(l<=0||a<0||a>90){
+    document.getElementById("ladderResult").textContent=
+      "Masukkan panjang positif dan sudut antara 0° sampai 90°.";
+    return;
+  }
+  const rad=a*Math.PI/180;
+  const h=l*Math.sin(rad);
+  const d=l*Math.cos(rad);
+  document.getElementById("ladderResult").innerHTML=
+    `Tinggi = ${l} × sin ${a}° = ${fmt(h)} meter<br>
+     Jarak = ${l} × cos ${a}° = ${fmt(d)} meter`;
+}
+
+function extraRatios(){
+  const f=num("extraFront"),s=num("extraSide");
+  if(f<=0||s<=0){
+    document.getElementById("extraResult").textContent=
+      "Masukkan kedua panjang sisi dengan nilai positif.";
+    return;
+  }
+  const h=Math.hypot(f,s);
+  document.getElementById("extraResult").innerHTML=
+    `Sisi miring = ${fmt(h)}<br>
+     sin α = ${fmt(f/h)}<br>
+     cos α = ${fmt(s/h)}<br>
+     tan α = ${fmt(f/s)}<br>
+     sec α = ${fmt(h/s)}<br>
+     csc α = ${fmt(h/f)}<br>
+     cot α = ${fmt(s/f)}`;
+}
+
+function identity(){
+  const s=num("identitySin");
+  if(!Number.isFinite(s)||Math.abs(s)>1){
+    document.getElementById("identityResult").textContent=
+      "Nilai sinus harus berada antara −1 dan 1.";
+    return;
+  }
+  const c=Math.sqrt(1-s*s);
+  document.getElementById("identityResult").innerHTML=
+    `cos² α = 1 − (${s})² = ${fmt(1-s*s)}<br>
+     |cos α| = √${fmt(1-s*s)} = ${fmt(c)}<br>
+     <small>Untuk sudut lancip, cos α bernilai positif.</small>`;
+}
+
+function resetQuiz(){
+  quizIndex=0;
+  score=0;
+  answered=false;
+  if(document.getElementById("quizQuestion"))loadQuiz();
+}
+
+function loadQuiz(){
+  const q=questions[quizIndex];
+  answered=false;
+
+  document.getElementById("quizCount").textContent=
+    `Soal ${quizIndex+1} dari ${questions.length}`;
+  document.getElementById("quizBar").style.width=
+    `${quizIndex/questions.length*100}%`;
+  document.getElementById("quizQuestion").textContent=q.q;
+  document.getElementById("quizFeedback").textContent="Pilih jawabanmu.";
+  document.getElementById("quizNext").classList.add("hidden");
+
+  const area=document.getElementById("quizOptions");
+  area.innerHTML="";
+
+  q.o.forEach((option,i)=>{
+    const button=document.createElement("button");
+    button.className="quizopt";
+    button.textContent=String.fromCharCode(65+i)+". "+option;
+    button.onclick=()=>answer(i,button);
+    area.appendChild(button);
+  });
+}
+
+function answer(index,button){
+  if(answered)return;
+  answered=true;
+
+  const q=questions[quizIndex];
+  document.querySelectorAll(".quizopt").forEach((b,i)=>{
+    b.disabled=true;
+    if(i===q.a)b.classList.add("correct");
+  });
+
+  if(index===q.a){
+    score++;
+    button.classList.add("correct");
+  }else{
+    button.classList.add("wrong");
+  }
+
+  document.getElementById("quizFeedback").textContent=
+    (index===q.a?"Tepat! ":"Belum tepat. ")+q.e;
+
+  document.getElementById("quizBar").style.width=
+    `${(quizIndex+1)/questions.length*100}%`;
+
+  document.getElementById("quizNext").textContent=
+    quizIndex===questions.length-1
+    ?`Lihat skor ${score}/${questions.length}`
+    :"Soal berikutnya →";
+
+  document.getElementById("quizNext").classList.remove("hidden");
+}
+
+function nextQuiz(){
+  if(quizIndex<questions.length-1){
+    quizIndex++;
+    loadQuiz();
+  }else{
+    document.getElementById("quizQuestion").textContent=
+      `Kuis selesai · Skor ${score}/${questions.length}`;
+    document.getElementById("quizOptions").innerHTML="";
+    document.getElementById("quizFeedback").textContent=
+      score===questions.length
+      ?"Sempurna! Semua jawaban benar."
+      :"Terima kasih sudah mencoba. Pelajari kembali pembahasannya dan ulangi kuis.";
+    document.getElementById("quizNext").classList.add("hidden");
+  }
+}
+
+document.addEventListener("keydown",e=>{
+  if(e.target.matches("input,select,textarea"))return;
+  if(e.key==="ArrowRight")go(1);
+  if(e.key==="ArrowLeft")go(-1);
+  if(e.key.toLowerCase()==="f")full();
+  if(/^[1-9]$/.test(e.key))open(+e.key);
+});
+
+render();
+</script>
+</body>
+</html>

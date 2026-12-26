@@ -1,0 +1,964 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Barisan dan Deret | MathVerse</title>
+
+<!-- MathJax: rendering rumus matematika -->
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['\\(', '\\)']],
+    displayMath: [['\\[', '\\]']]
+  },
+  svg: { fontCache: 'global' }
+};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+
+<style>
+:root{
+  --bg:#080d1c;--panel:#111a30;--panel2:#172440;
+  --line:#263653;--text:#eef4ff;--muted:#9eacc8;
+  --a:#8b5cf6;--b:#22d3ee;--good:#34d399;--bad:#fb7185;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:radial-gradient(circle at 80% 0%,#25205a 0,transparent 32%),
+  radial-gradient(circle at 0% 60%,#103b55 0,transparent 28%),var(--bg);
+  color:var(--text);font:15px/1.65 Inter,Segoe UI,Arial,sans-serif
+}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.shell{max-width:1180px;margin:auto;padding:24px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:24px}
+.brand{font-weight:900;letter-spacing:.08em}
+.brand span{color:var(--b)}
+.pill,.top a{
+  border:1px solid var(--line);border-radius:999px;
+  padding:8px 14px;color:var(--muted);text-decoration:none;font-size:13px
+}
+.hero{
+  padding:34px;border:1px solid #38446b;border-radius:28px;
+  background:linear-gradient(120deg,#211b50dd,#12354ddd);
+  box-shadow:0 20px 70px #0005;position:relative;overflow:hidden
+}
+.hero:after{
+  content:"∑";position:absolute;right:7%;top:-45px;
+  font-size:220px;color:#ffffff0b;font-weight:900
+}
+.eyebrow{color:var(--b);font-size:12px;font-weight:800;letter-spacing:.18em;text-transform:uppercase}
+.hero h1{font-size:clamp(32px,5vw,54px);line-height:1.08;margin:10px 0}
+.hero p{max-width:690px;color:#c2cce3}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.stats span{background:#ffffff12;border:1px solid #ffffff20;padding:8px 12px;border-radius:12px;font-size:13px}
+.layout{display:grid;grid-template-columns:250px 1fr;gap:18px;margin-top:20px}
+.side,.content{background:#0e172bdc;border:1px solid var(--line);border-radius:22px;padding:16px}
+.side h3{margin:4px 8px 12px;font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.12em}
+.nav{display:flex;flex-direction:column;gap:7px}
+.nav button{
+  border:1px solid transparent;background:transparent;color:var(--muted);
+  text-align:left;padding:11px 12px;border-radius:12px
+}
+.nav button.active,.nav button:hover{
+  background:linear-gradient(90deg,#7546d833,#22d3ee12);
+  border-color:#6655a7;color:white
+}
+.nav button small{display:block;color:#8292b2;font-size:11px}
+.content{min-height:590px;padding:clamp(18px,3vw,32px)}
+.section{display:none;animation:in .3s ease}
+.section.active{display:block}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+h2{font-size:clamp(24px,3vw,32px);margin:0 0 8px}
+h3{margin-top:0}
+.lead{color:var(--muted);margin-top:0}
+.card{
+  background:linear-gradient(145deg,#172541,#111b30);
+  border:1px solid var(--line);border-radius:18px;padding:18px;margin:16px 0
+}
+.formula{
+  font-size:clamp(17px,2.5vw,23px);font-weight:700;text-align:center;
+  color:#c4b5fd;padding:18px;background:#080f21;
+  border:1px dashed #7462c8;border-radius:14px;margin:14px 0;
+  overflow-x:auto
+}
+.formula small{display:block;font-size:12px;font-weight:500;color:var(--muted);margin-top:8px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.mini{background:#0b1427;border:1px solid var(--line);padding:15px;border-radius:15px}
+.mini b{color:var(--b)}
+.step{padding:10px 12px;border-left:2px solid var(--a);margin:8px 0;background:#ffffff08;border-radius:0 10px 10px 0}
+.step b{color:#c4b5fd}
+.controls{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.field label{display:block;color:var(--muted);font-size:12px;margin-bottom:5px}
+.field input,.field select{
+  width:100%;background:#080f21;border:1px solid var(--line);
+  border-radius:10px;padding:11px;color:white;outline:none
+}
+.btn{
+  border:0;border-radius:12px;padding:11px 16px;
+  background:linear-gradient(110deg,var(--a),#536cf5);
+  color:white;font-weight:800
+}
+.btn.secondary{background:#1b2b48;border:1px solid var(--line)}
+.result{
+  margin-top:14px;padding:14px;border-radius:12px;
+  background:#0a2430;border:1px solid #176079;color:#a5f3fc;min-height:48px
+}
+.quiz-option{
+  display:block;width:100%;text-align:left;background:#0b1427;color:var(--text);
+  border:1px solid var(--line);border-radius:12px;padding:12px;margin:8px 0
+}
+.quiz-option:hover{border-color:var(--b)}
+.quiz-option.correct{background:#064e3b;border-color:var(--good)}
+.quiz-option.wrong{background:#4c1728;border-color:var(--bad)}
+.progress{height:7px;background:#263653;border-radius:99px;overflow:hidden;margin:14px 0}
+.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--a),var(--b));transition:.3s}
+.foot{display:flex;justify-content:space-between;gap:10px;margin-top:20px;align-items:center;color:var(--muted);font-size:12px}
+.top-actions{display:flex;gap:8px}
+.hide{display:none!important}
+.note{font-size:12px;color:var(--muted);line-height:1.7}
+table{width:100%;border-collapse:collapse;font-size:13px;margin:14px 0}
+th,td{padding:10px;border-bottom:1px solid var(--line);text-align:center}
+th{color:var(--b)}
+td{color:var(--muted)}
+@media(max-width:800px){
+  .layout{grid-template-columns:1fr}
+  .nav{display:grid;grid-template-columns:repeat(2,1fr)}
+  .side{padding:12px}.content{min-height:0}.hero{padding:25px}
+  .controls{grid-template-columns:1fr 1fr}
+}
+@media(max-width:480px){
+  .shell{padding:13px}.grid,.controls{grid-template-columns:1fr}
+  .top{align-items:flex-start}.top-actions{flex-direction:column}
+  .nav{grid-template-columns:1fr 1fr}
+  .hero:after{font-size:140px;right:-5%}
+}
+</style>
+</head>
+
+<body>
+<main class="shell">
+
+<header class="top">
+  <div class="brand">MATH<span>VERSE</span> <span class="pill">LEARNING STUDIO</span></div>
+  <div class="top-actions">
+    <a href="index.html">← Dashboard</a>
+    <button class="pill" onclick="toggleFull()">⛶ Presentasi</button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="eyebrow">TOPIK 01 · MATEMATIKA KELAS XII</div>
+  <h1>Barisan dan<br>Deret Bilangan</h1>
+  <p>Pelajari pola bilangan, barisan aritmetika dan geometri, deret, hingga penerapannya dalam permasalahan bunga tunggal.</p>
+  <div class="stats">
+    <span>✦ 9 modul belajar</span>
+    <span>⌁ Kalkulator interaktif</span>
+    <span>◎ Kuis evaluasi</span>
+    <span>∑ MathJax</span>
+  </div>
+</section>
+
+<div class="layout">
+
+<aside class="side">
+  <h3>Materi pembelajaran</h3>
+  <nav class="nav" id="nav">
+    <button class="active" data-id="intro">01 <small>Konsep dasar</small>Barisan dan Deret</button>
+    <button data-id="arit">02 <small>Beda tetap</small>Barisan Aritmetika</button>
+    <button data-id="geo">03 <small>Rasio tetap</small>Barisan Geometri</button>
+    <button data-id="deret">04 <small>Penjumlahan suku</small>Konsep Deret</button>
+    <button data-id="sumarit">05 <small>Jumlah n suku</small>Deret Aritmetika</button>
+    <button data-id="sumgeo">06 <small>Jumlah n suku</small>Deret Geometri</button>
+    <button data-id="infinite">07 <small>Deret konvergen</small>Geometri Tak Hingga</button>
+    <button data-id="bunga">08 <small>Penerapan</small>Bunga Tunggal</button>
+    <button data-id="lab">09 <small>Eksperimen</small>Lab Interaktif</button>
+  </nav>
+</aside>
+
+<article class="content">
+
+<!-- MODUL 1 -->
+<section class="section active" id="intro">
+  <div class="eyebrow">01 / FUNDAMENTAL</div>
+  <h2>Mengenal Barisan dan Deret</h2>
+  <p class="lead">Barisan dan deret berkaitan dengan pola bilangan, tetapi keduanya memiliki pengertian yang berbeda.</p>
+
+  <div class="grid">
+    <div class="card">
+      <h3>Barisan</h3>
+      <p>Barisan adalah susunan bilangan yang mengikuti aturan atau pola tertentu. Setiap bilangan dalam barisan disebut suku.</p>
+      <div class="formula">\[2,\ 4,\ 6,\ 8,\ 10,\ldots\]</div>
+      <small class="lead">Fokus: menentukan nilai suku pada posisi tertentu.</small>
+    </div>
+    <div class="card">
+      <h3>Deret</h3>
+      <p>Deret merupakan penjumlahan suku-suku dari suatu barisan.</p>
+      <div class="formula">\[2+4+6+8+10+\cdots\]</div>
+      <small class="lead">Fokus: menentukan jumlah beberapa suku.</small>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Contoh pola bilangan</h3>
+    <p>Perhatikan barisan berikut:</p>
+    <div class="formula">\[5,\ 8,\ 11,\ 14,\ 17,\ldots\]</div>
+    <p>Setiap suku bertambah 3. Selisih tetap tersebut disebut <b>beda</b>.</p>
+    <div class="formula">
+      \[
+      8-5=3,\quad 11-8=3,\quad 14-11=3
+      \]
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Tujuan pembelajaran</h3>
+    <p>Setelah mempelajari materi, kamu diharapkan mampu:</p>
+    <ul>
+      <li>Membedakan barisan dan deret.</li>
+      <li>Menentukan suku ke-\(n\) barisan aritmetika dan geometri.</li>
+      <li>Menghitung jumlah \(n\) suku pertama suatu deret.</li>
+      <li>Memahami deret geometri tak hingga.</li>
+      <li>Menerapkan konsep barisan dan deret pada bunga tunggal.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- MODUL 2 -->
+<section class="section" id="arit">
+  <div class="eyebrow">02 / BARISAN ARITMETIKA</div>
+  <h2>Barisan Aritmetika</h2>
+  <p class="lead">Barisan aritmetika adalah barisan yang memiliki selisih antara dua suku berurutan yang selalu tetap. Selisih tersebut disebut beda dan dilambangkan dengan \(b\).</p>
+
+  <div class="formula">
+    \[
+    b=U_n-U_{n-1}
+    \]
+    \[
+    \boxed{U_n=a+(n-1)b}
+    \]
+    <small>\(a\) = suku pertama, \(b\) = beda, \(n\) = nomor suku, \(U_n\) = suku ke-\(n\).</small>
+  </div>
+
+  <div class="card">
+    <h3>Contoh soal</h3>
+    <p>Diketahui barisan \(3,7,11,15,\ldots\). Tentukan suku ke-10.</p>
+    <div class="step"><b>Langkah 1 — Identifikasi:</b> \(a=3\), \(b=7-3=4\), dan \(n=10\).</div>
+    <div class="step"><b>Langkah 2 — Gunakan rumus:</b>
+      \[
+      U_n=a+(n-1)b
+      \]
+    </div>
+    <div class="step"><b>Langkah 3 — Substitusi:</b>
+      \[
+      U_{10}=3+(10-1)(4)
+      \]
+    </div>
+    <div class="step"><b>Langkah 4 — Hitung:</b>
+      \[
+      U_{10}=3+36=39
+      \]
+    </div>
+    <div class="result">Jadi, suku ke-10 adalah <b>39</b>.</div>
+  </div>
+
+  <div class="callout">
+    <h3>Catatan penting</h3>
+    <p>Jika \(b\) positif, suku bertambah. Jika \(b\) negatif, suku berkurang. Jika \(b=0\), semua suku bernilai sama.</p>
+  </div>
+</section>
+
+<!-- MODUL 3 -->
+<section class="section" id="geo">
+  <div class="eyebrow">03 / BARISAN GEOMETRI</div>
+  <h2>Barisan Geometri</h2>
+  <p class="lead">Barisan geometri adalah barisan yang memiliki perbandingan atau rasio antara dua suku berurutan yang selalu tetap. Rasio dilambangkan dengan \(r\).</p>
+
+  <div class="formula">
+    \[
+    r=\frac{U_n}{U_{n-1}}
+    \]
+    \[
+    \boxed{U_n=a\cdot r^{n-1}}
+    \]
+    <small>\(a\) = suku pertama, \(r\) = rasio, \(n\) = nomor suku.</small>
+  </div>
+
+  <div class="card">
+    <h3>Contoh soal</h3>
+    <p>Diketahui barisan \(2,6,18,54,\ldots\). Tentukan suku ke-7.</p>
+    <div class="step"><b>Langkah 1 — Identifikasi:</b> \(a=2\), \(r=\frac{6}{2}=3\), dan \(n=7\).</div>
+    <div class="step"><b>Langkah 2 — Gunakan rumus:</b>
+      \[
+      U_n=a\cdot r^{n-1}
+      \]
+    </div>
+    <div class="step"><b>Langkah 3 — Substitusi:</b>
+      \[
+      U_7=2\cdot 3^{7-1}
+      \]
+    </div>
+    <div class="step"><b>Langkah 4 — Hitung:</b>
+      \[
+      U_7=2\cdot 3^6=2\cdot729=1.458
+      \]
+    </div>
+    <div class="result">Jadi, suku ke-7 adalah <b>1.458</b>.</div>
+  </div>
+
+  <div class="callout">
+    <h3>Memahami rasio</h3>
+    <p>Rasio dapat bernilai positif atau negatif. Perubahan besar atau kecilnya suku juga bergantung pada nilai awal dan tanda rasio, bukan hanya apakah rasio lebih besar atau lebih kecil dari satu.</p>
+  </div>
+</section>
+
+<!-- MODUL 4 -->
+<section class="section" id="deret">
+  <div class="eyebrow">04 / KONSEP DERET</div>
+  <h2>Dari Barisan Menjadi Deret</h2>
+  <p class="lead">Deret terbentuk ketika suku-suku suatu barisan dijumlahkan.</p>
+
+  <div class="grid">
+    <div class="mini">
+      <b>Barisan</b>
+      <div class="formula">\[3,\ 6,\ 9,\ 12\]</div>
+    </div>
+    <div class="mini">
+      <b>Deret</b>
+      <div class="formula">\[3+6+9+12=30\]</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Notasi yang harus dibedakan</h3>
+    <div class="formula">
+      \[
+      U_n=\text{suku ke-}n
+      \]
+      \[
+      S_n=\text{jumlah }n\text{ suku pertama}
+      \]
+    </div>
+    <p>\(U_n\) menunjukkan satu nilai suku pada posisi tertentu, sedangkan \(S_n\) menunjukkan hasil penjumlahan mulai dari suku pertama hingga suku ke-\(n\).</p>
+  </div>
+
+  <div class="card">
+    <h3>Contoh perbedaan</h3>
+    <p>Diberikan barisan \(2,4,6,8,10,\ldots\).</p>
+    <div class="formula">
+      \[
+      U_4=8
+      \]
+      \[
+      S_4=2+4+6+8=20
+      \]
+    </div>
+    <div class="result">Suku ke-4 adalah 8, sedangkan jumlah empat suku pertama adalah 20.</div>
+  </div>
+</section>
+
+<!-- MODUL 5 -->
+<section class="section" id="sumarit">
+  <div class="eyebrow">05 / DERET ARITMETIKA</div>
+  <h2>Deret Aritmetika</h2>
+  <p class="lead">Deret aritmetika merupakan penjumlahan suku-suku dari barisan aritmetika.</p>
+
+  <div class="formula">
+    \[
+    \boxed{S_n=\frac{n}{2}(a+U_n)}
+    \]
+    atau
+    \[
+    \boxed{S_n=\frac{n}{2}\left(2a+(n-1)b\right)}
+    \]
+    <small>\(S_n\) = jumlah \(n\) suku pertama, \(a\) = suku pertama, \(b\) = beda.</small>
+  </div>
+
+  <div class="card">
+    <h3>Contoh soal</h3>
+    <p>Hitung jumlah 10 suku pertama dari deret:</p>
+    <div class="formula">\[3+7+11+15+\cdots\]</div>
+    <div class="step"><b>Diketahui:</b> \(a=3\), \(b=4\), dan \(n=10\).</div>
+    <div class="step"><b>Substitusi:</b>
+      \[
+      S_{10}=\frac{10}{2}\left(2(3)+(10-1)(4)\right)
+      \]
+    </div>
+    <div class="step"><b>Hitung:</b>
+      \[
+      S_{10}=5(6+36)
+      \]
+      \[
+      S_{10}=5(42)=210
+      \]
+    </div>
+    <div class="result">Jadi, jumlah 10 suku pertama adalah <b>210</b>.</div>
+  </div>
+
+  <div class="callout">
+    <h3>Alternatif penggunaan rumus</h3>
+    <p>Jika suku terakhir \(U_n\) sudah diketahui, gunakan rumus \(S_n=\frac{n}{2}(a+U_n)\). Jika yang diketahui adalah beda \(b\), gunakan bentuk kedua.</p>
+  </div>
+</section>
+
+<!-- MODUL 6 -->
+<section class="section" id="sumgeo">
+  <div class="eyebrow">06 / DERET GEOMETRI</div>
+  <h2>Deret Geometri</h2>
+  <p class="lead">Deret geometri merupakan penjumlahan suku-suku dari barisan geometri.</p>
+
+  <div class="formula">
+    \[
+    \boxed{S_n=a\frac{r^n-1}{r-1}}
+    \quad \text{untuk }r\ne1
+    \]
+    Bentuk setara:
+    \[
+    \boxed{S_n=a\frac{1-r^n}{1-r}}
+    \quad \text{untuk }r\ne1
+    \]
+    <small>Jika \(r=1\), maka \(S_n=na\).</small>
+  </div>
+
+  <div class="card">
+    <h3>Contoh soal</h3>
+    <p>Hitung jumlah empat suku pertama dari deret:</p>
+    <div class="formula">\[2+4+8+16+\cdots\]</div>
+    <div class="step"><b>Diketahui:</b> \(a=2\), \(r=2\), dan \(n=4\).</div>
+    <div class="step"><b>Gunakan rumus:</b>
+      \[
+      S_4=2\left(\frac{2^4-1}{2-1}\right)
+      \]
+    </div>
+    <div class="step"><b>Hitung:</b>
+      \[
+      S_4=2\left(\frac{16-1}{1}\right)
+      \]
+      \[
+      S_4=2(15)=30
+      \]
+    </div>
+    <div class="result">Jadi, jumlah empat suku pertama adalah <b>30</b>.</div>
+  </div>
+
+  <div class="card">
+    <h3>Kasus khusus: rasio satu</h3>
+    <p>Jika rasio \(r=1\), setiap suku sama dengan suku pertama. Oleh karena itu, jumlah \(n\) suku pertama adalah:</p>
+    <div class="formula">\[S_n=na\]</div>
+  </div>
+</section>
+
+<!-- MODUL 7 -->
+<section class="section" id="infinite">
+  <div class="eyebrow">07 / DERET GEOMETRI TAK HINGGA</div>
+  <h2>Deret Geometri Tak Hingga</h2>
+  <p class="lead">Deret geometri tak hingga adalah deret geometri yang jumlah sukunya tidak terbatas. Namun, deret tersebut hanya memiliki jumlah hingga apabila memenuhi syarat tertentu.</p>
+
+  <div class="formula">
+    \[
+    \boxed{S_\infty=\frac{a}{1-r}}
+    \]
+    \[
+    \boxed{|r|<1}
+    \]
+    <small>Rumus berlaku jika deret geometri konvergen, yaitu nilai mutlak rasionya kurang dari satu.</small>
+  </div>
+
+  <div class="card">
+    <h3>Mengapa ada syarat \(|r|<1\)?</h3>
+    <p>Jika nilai mutlak rasio kurang dari satu, nilai suku-suku berikutnya semakin mendekati nol. Jumlah parsialnya mendekati suatu nilai tertentu.</p>
+    <p>Jika \(|r|\geq1\), deret geometri pada umumnya tidak memiliki jumlah tak hingga yang konvergen.</p>
+  </div>
+
+  <div class="card">
+    <h3>Contoh soal</h3>
+    <p>Tentukan jumlah tak hingga deret berikut:</p>
+    <div class="formula">\[6+3+1{,}5+0{,}75+\cdots\]</div>
+    <div class="step"><b>Langkah 1:</b>
+      \[
+      a=6,\qquad r=\frac{3}{6}=\frac12
+      \]
+    </div>
+    <div class="step"><b>Langkah 2 — Periksa syarat:</b>
+      \[
+      |r|=\left|\frac12\right|<1
+      \]
+      Deret memenuhi syarat konvergen.
+    </div>
+    <div class="step"><b>Langkah 3 — Substitusi:</b>
+      \[
+      S_\infty=\frac{6}{1-\frac12}
+      \]
+    </div>
+    <div class="step"><b>Langkah 4 — Hitung:</b>
+      \[
+      S_\infty=\frac{6}{\frac12}=12
+      \]
+    </div>
+    <div class="result">Jadi, jumlah tak hingga deret tersebut adalah <b>12</b>.</div>
+  </div>
+
+  <div class="callout">
+    <h3>Contoh penerapan</h3>
+    <p>Konsep deret geometri tak hingga dapat digunakan untuk memodelkan total jarak pantulan bola, dengan asumsi tinggi pantulan selalu merupakan persentase tetap dari tinggi sebelumnya dan rasionya kurang dari satu.</p>
+  </div>
+</section>
+
+<!-- MODUL 8 -->
+<section class="section" id="bunga">
+  <div class="eyebrow">08 / PENERAPAN MATEMATIKA</div>
+  <h2>Bunga Tunggal</h2>
+  <p class="lead">Bunga tunggal adalah bunga yang dihitung berdasarkan modal awal, bukan berdasarkan modal yang telah ditambahkan bunga pada periode sebelumnya.</p>
+
+  <div class="formula">
+    \[
+    \boxed{B=M\times p\times n}
+    \]
+    \[
+    \boxed{M_{\text{akhir}}=M+B}
+    \]
+    <small>\(B\) = besar bunga, \(M\) = modal awal, \(p\) = suku bunga per periode dalam bentuk desimal, \(n\) = banyak periode.</small>
+  </div>
+
+  <div class="card">
+    <h3>Contoh soal</h3>
+    <p>Seseorang menyimpan uang sebesar Rp2.000.000,00 dengan bunga tunggal 5% per tahun selama 4 tahun. Tentukan bunga dan modal akhirnya.</p>
+    <div class="step"><b>Diketahui:</b>
+      \[
+      M=2.000.000,\quad p=0{,}05,\quad n=4
+      \]
+    </div>
+    <div class="step"><b>Hitung bunga:</b>
+      \[
+      B=2.000.000\times0{,}05\times4
+      \]
+      \[
+      B=400.000
+      \]
+    </div>
+    <div class="step"><b>Hitung modal akhir:</b>
+      \[
+      M_{\text{akhir}}=2.000.000+400.000
+      \]
+      \[
+      M_{\text{akhir}}=2.400.000
+      \]
+    </div>
+    <div class="result">Bunga yang diperoleh Rp400.000,00 dan modal akhir Rp2.400.000,00.</div>
+  </div>
+
+  <div class="callout">
+    <h3>Perhatikan satuan periode</h3>
+    <p>Jika suku bunga dinyatakan per tahun, lama waktu harus dinyatakan dalam tahun. Jika waktu dalam bulan, suku bunga perlu diubah menjadi suku bunga per bulan atau waktunya dikonversi ke tahun.</p>
+  </div>
+</section>
+
+<!-- MODUL 9 -->
+<section class="section" id="lab">
+  <div class="eyebrow">09 / PRAKTIK</div>
+  <h2>Lab Interaktif</h2>
+  <p class="lead">Ubah parameter untuk melihat bagaimana suku dan jumlah deret berubah. Pilih jenis perhitungan yang ingin dilakukan.</p>
+
+  <div class="card">
+    <div class="controls">
+      <div class="field">
+        <label>Jenis pola</label>
+        <select id="kind" onchange="calc()">
+          <option value="a">Aritmetika</option>
+          <option value="g">Geometri</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Suku pertama (a)</label>
+        <input id="a" type="number" value="3">
+      </div>
+      <div class="field">
+        <label>Beda / rasio (b / r)</label>
+        <input id="d" type="number" value="4" step="any">
+      </div>
+      <div class="field">
+        <label>Nomor suku (n)</label>
+        <input id="n" type="number" min="1" value="10">
+      </div>
+    </div>
+    <button class="btn" style="margin-top:14px" onclick="calc()">Hitung hasil</button>
+    <div class="result" id="calcResult" aria-live="polite">Masukkan nilai untuk memulai.</div>
+  </div>
+
+  <div class="card">
+    <h3>Kalkulator deret geometri tak hingga</h3>
+    <p>Masukkan suku pertama dan rasio. Kalkulator akan memeriksa apakah deret konvergen.</p>
+    <div class="controls">
+      <div class="field">
+        <label>Suku pertama (a)</label>
+        <input id="infA" type="number" value="6" step="any">
+      </div>
+      <div class="field">
+        <label>Rasio (r)</label>
+        <input id="infR" type="number" value="0.5" step="any">
+      </div>
+    </div>
+    <button class="btn" onclick="infiniteCalc()">Hitung jumlah tak hingga</button>
+    <div class="result" id="infiniteResult">Hasil akan ditampilkan di sini.</div>
+  </div>
+
+  <div class="card">
+    <h3>Kalkulator bunga tunggal</h3>
+    <div class="controls">
+      <div class="field">
+        <label>Modal awal (Rp)</label>
+        <input id="capital" type="number" min="0" value="2000000">
+      </div>
+      <div class="field">
+        <label>Bunga per tahun (%)</label>
+        <input id="rate" type="number" min="0" step="any" value="5">
+      </div>
+      <div class="field">
+        <label>Lama penyimpanan (tahun)</label>
+        <input id="period" type="number" min="0" step="any" value="4">
+      </div>
+    </div>
+    <button class="btn" onclick="interestCalc()">Hitung bunga</button>
+    <div class="result" id="interestResult">Hasil akan ditampilkan di sini.</div>
+  </div>
+
+  <div class="card">
+    <h3>Uji pemahaman · 5 soal</h3>
+    <div class="progress"><span id="qbar"></span></div>
+    <p id="qcount" class="lead">Soal 1 dari 5</p>
+    <h3 id="question"></h3>
+    <div id="options"></div>
+    <div class="result" id="feedback">Pilih jawaban yang menurutmu benar.</div>
+    <button class="btn secondary hide" id="next" onclick="nextQ()">Soal berikutnya →</button>
+    <button class="btn secondary" id="restart" onclick="restartQ()">Ulangi kuis</button>
+  </div>
+</section>
+
+<div class="card">
+  <h3>Referensi utama</h3>
+  <p class="note">
+    Materi diselaraskan dengan Bab 1 buku <i>Matematika untuk SMA/MA/SMK/MAK Kelas XII Edisi Revisi</i>,
+    Mohammad Tohir, Ahmad Choirul Anam, Ibnu Taufiq, dan Tista Imam Riyadi,
+    Kementerian Pendidikan Dasar dan Menengah, 2025.
+  </p>
+  <p class="note">
+    Cakupan: barisan aritmetika, barisan geometri, deret aritmetika,
+    deret geometri, deret geometri tak hingga, dan bunga tunggal.
+  </p>
+  <a class="note" href="https://static.sc.cloudapp.web.id/content/pdf/bukuteks/kurikulum21/Matematika_BS_KLS_XII_Rev.pdf" target="_blank" rel="noopener">
+    Buka buku sumber PDF ↗
+  </a>
+</div>
+
+<div class="foot">
+  <span id="position">Modul 1 dari 9</span>
+  <div>
+    <button class="btn secondary" onclick="move(-1)">← Sebelumnya</button>
+    <button class="btn" onclick="move(1)">Berikutnya →</button>
+  </div>
+</div>
+
+</article>
+</div>
+</main>
+
+<script>
+const ids=[
+  'intro','arit','geo','deret','sumarit',
+  'sumgeo','infinite','bunga','lab'
+];
+
+let current=0;
+
+function openSection(i){
+  current=Math.max(0,Math.min(ids.length-1,i));
+
+  document.querySelectorAll('.section').forEach(x=>
+    x.classList.toggle('active',x.id===ids[current])
+  );
+
+  document.querySelectorAll('.nav button').forEach((x,j)=>
+    x.classList.toggle('active',j===current)
+  );
+
+  document.getElementById('position').textContent=
+    `Modul ${current+1} dari ${ids.length}`;
+
+  document.querySelector('.content').scrollIntoView({
+    behavior:'smooth',block:'start'
+  });
+
+  if(window.MathJax){
+    MathJax.typesetPromise([
+      document.getElementById(ids[current])
+    ]);
+  }
+}
+
+document.querySelectorAll('.nav button').forEach((b,i)=>
+  b.addEventListener('click',()=>openSection(i))
+);
+
+function move(d){openSection(current+d)}
+
+function toggleFull(){
+  if(!document.fullscreenElement){
+    document.documentElement.requestFullscreen?.();
+  }else{
+    document.exitFullscreen?.();
+  }
+}
+
+function fmt(x){
+  if(!Number.isFinite(x)) return 'Tidak terdefinisi';
+  return Number(x.toPrecision(9)).toLocaleString('id-ID');
+}
+
+/* Kalkulator barisan dan deret berhingga */
+function calc(){
+  const a=Number(document.getElementById('a').value);
+  const d=Number(document.getElementById('d').value);
+  const n=Number(document.getElementById('n').value);
+  const isGeo=document.getElementById('kind').value==='g';
+  const el=document.getElementById('calcResult');
+
+  if(
+    !Number.isFinite(a)||
+    !Number.isFinite(d)||
+    !Number.isInteger(n)||
+    n<1
+  ){
+    el.textContent='Periksa input. Nilai n harus bilangan bulat positif.';
+    return;
+  }
+
+  let u,s;
+
+  if(isGeo){
+    u=a*Math.pow(d,n-1);
+
+    if(d===1){
+      s=a*n;
+    }else{
+      s=a*(Math.pow(d,n)-1)/(d-1);
+    }
+  }else{
+    u=a+(n-1)*d;
+    s=n/2*(2*a+(n-1)*d);
+  }
+
+  if(!Number.isFinite(u)||!Number.isFinite(s)){
+    el.textContent='Hasil terlalu besar untuk ditampilkan secara numerik.';
+    return;
+  }
+
+  el.innerHTML=
+    `Suku ke-${n}: <b>${fmt(u)}</b><br>
+     Jumlah ${n} suku pertama: <b>${fmt(s)}</b>`;
+}
+
+/* Kalkulator deret geometri tak hingga */
+function infiniteCalc(){
+  const a=Number(document.getElementById('infA').value);
+  const r=Number(document.getElementById('infR').value);
+  const el=document.getElementById('infiniteResult');
+
+  if(!Number.isFinite(a)||!Number.isFinite(r)){
+    el.textContent='Masukkan nilai yang valid.';
+    return;
+  }
+
+  if(Math.abs(r)>=1){
+    el.innerHTML=
+      `Deret tidak memenuhi syarat konvergensi karena
+      \\(|r|=${fmt(Math.abs(r))}\\geq1\\).<br>
+      Rumus jumlah tak hingga tidak dapat digunakan.`;
+    if(window.MathJax) MathJax.typesetPromise([el]);
+    return;
+  }
+
+  const s=a/(1-r);
+
+  el.innerHTML=
+    `\\(S_\\infty=\\frac{a}{1-r}\\)<br>
+     \\(S_\\infty=\\frac{${fmt(a)}}{1-(${fmt(r)})}\\)<br>
+     Hasil: <b>${fmt(s)}</b>`;
+
+  if(window.MathJax) MathJax.typesetPromise([el]);
+}
+
+/* Kalkulator bunga tunggal */
+function interestCalc(){
+  const m=Number(document.getElementById('capital').value);
+  const p=Number(document.getElementById('rate').value);
+  const n=Number(document.getElementById('period').value);
+  const el=document.getElementById('interestResult');
+
+  if(
+    !Number.isFinite(m)||
+    !Number.isFinite(p)||
+    !Number.isFinite(n)||
+    m<0||p<0||n<0
+  ){
+    el.textContent='Masukkan nilai modal, bunga, dan periode yang valid.';
+    return;
+  }
+
+  const b=m*(p/100)*n;
+  const akhir=m+b;
+
+  el.innerHTML=
+    `Bunga tunggal: <b>${rupiah(b)}</b><br>
+     Modal akhir: <b>${rupiah(akhir)}</b>`;
+}
+
+function rupiah(value){
+  return new Intl.NumberFormat('id-ID',{
+    style:'currency',
+    currency:'IDR',
+    maximumFractionDigits:2
+  }).format(value);
+}
+
+/* Kuis */
+const questions=[
+  {
+    q:'Barisan 3, 7, 11, 15, ... memiliki beda sebesar ...',
+    o:['2','3','4','7'],
+    a:2,
+    e:'Beda diperoleh dari 7 − 3 = 4.'
+  },
+  {
+    q:'Suku ke-5 dari barisan geometri 2, 6, 18, 54, ... adalah ...',
+    o:['108','162','324','486'],
+    a:1,
+    e:'a = 2 dan r = 3. Maka U₅ = 2 × 3⁴ = 162.'
+  },
+  {
+    q:'Jumlah 4 suku pertama dari 2 + 4 + 8 + 16 + ... adalah ...',
+    o:['24','28','30','32'],
+    a:2,
+    e:'Jumlahnya adalah 2 + 4 + 8 + 16 = 30.'
+  },
+  {
+    q:'Deret geometri tak hingga memiliki jumlah hingga jika ...',
+    o:['r > 1','r = 1','|r| < 1','|r| > 1'],
+    a:2,
+    e:'Deret geometri tak hingga konvergen jika nilai mutlak rasionya kurang dari satu.'
+  },
+  {
+    q:'Modal Rp1.000.000 mendapat bunga tunggal 5% per tahun selama 2 tahun. Besar bunganya adalah ...',
+    o:['Rp50.000','Rp100.000','Rp150.000','Rp200.000'],
+    a:1,
+    e:'B = 1.000.000 × 0,05 × 2 = Rp100.000.'
+  }
+];
+
+let qi=0,score=0,locked=false;
+
+function loadQ(){
+  const q=questions[qi];
+  locked=false;
+
+  document.getElementById('qcount').textContent=
+    `Soal ${qi+1} dari ${questions.length}`;
+
+  document.getElementById('qbar').style.width=
+    `${qi/questions.length*100}%`;
+
+  document.getElementById('question').textContent=q.q;
+  document.getElementById('feedback').textContent=
+    'Pilih jawaban yang menurutmu benar.';
+
+  document.getElementById('next').classList.add('hide');
+
+  document.getElementById('options').innerHTML='';
+
+  q.o.forEach((v,i)=>{
+    const b=document.createElement('button');
+    b.className='quiz-option';
+    b.textContent=String.fromCharCode(65+i)+'. '+v;
+    b.onclick=()=>answer(i,b);
+    document.getElementById('options').append(b);
+  });
+}
+
+function answer(i,b){
+  if(locked)return;
+  locked=true;
+
+  const q=questions[qi];
+
+  document.querySelectorAll('.quiz-option').forEach((x,j)=>{
+    x.disabled=true;
+    if(j===q.a)x.classList.add('correct');
+  });
+
+  if(i===q.a){
+    score++;
+    b.classList.add('correct');
+  }else{
+    b.classList.add('wrong');
+  }
+
+  document.getElementById('feedback').textContent=
+    (i===q.a?'Benar! ':'Belum tepat. ')+q.e;
+
+  document.getElementById('qbar').style.width=
+    `${(qi+1)/questions.length*100}%`;
+
+  document.getElementById('next').textContent=
+    qi===questions.length-1?
+    `Lihat hasil · ${score}/${questions.length}`:
+    'Soal berikutnya →';
+
+  document.getElementById('next').classList.remove('hide');
+}
+
+function nextQ(){
+  if(qi<questions.length-1){
+    qi++;
+    loadQ();
+  }else{
+    document.getElementById('question').textContent=
+      `Kuis selesai! Skor kamu ${score} dari ${questions.length}.`;
+
+    document.getElementById('options').innerHTML='';
+
+    document.getElementById('feedback').textContent=
+      score===questions.length?
+      'Luar biasa! Semua jawaban benar.':
+      'Terus berlatih dan pelajari kembali bagian yang belum dipahami.';
+
+    document.getElementById('next').classList.add('hide');
+  }
+}
+
+function restartQ(){
+  qi=0;
+  score=0;
+  loadQ();
+}
+
+['a','d','n'].forEach(id=>
+  document.getElementById(id).addEventListener('input',calc)
+);
+
+calc();
+infiniteCalc();
+interestCalc();
+loadQ();
+openSection(0);
+
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight')move(1);
+  if(e.key==='ArrowLeft')move(-1);
+  if(e.key.toLowerCase()==='f')toggleFull();
+});
+</script>
+
+</body>
+</html>

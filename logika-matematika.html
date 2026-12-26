@@ -1,0 +1,1479 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MathVerse | Logika Matematika</title>
+
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['\\(','\\)']],
+    displayMath: [['\\[','\\]']]
+  },
+  options: {
+    skipHtmlTags: ['script','noscript','style','textarea','pre']
+  }
+};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+<style>
+:root{
+  --bg:#080d1b;
+  --panel:#111a30;
+  --panel2:#182541;
+  --purple:#a18bff;
+  --blue:#55d4f5;
+  --green:#55d6a3;
+  --red:#ff8297;
+  --text:#edf1ff;
+  --muted:#a6b2cb;
+  --border:rgba(255,255,255,.10);
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  min-height:100vh;
+  color:var(--text);
+  font-family:Arial,sans-serif;
+  background:
+    radial-gradient(circle at 80% 0%,#20265a 0,transparent 35%),
+    var(--bg);
+}
+header{
+  height:68px;
+  padding:0 5%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  position:sticky;
+  top:0;
+  z-index:20;
+  background:rgba(8,13,27,.94);
+  border-bottom:1px solid var(--border);
+  backdrop-filter:blur(15px);
+}
+.logo{
+  font-size:20px;
+  font-weight:900;
+  letter-spacing:1px;
+}
+.logo span{color:var(--purple)}
+.header-info{color:var(--muted);font-size:12px}
+#slideCount{font-size:13px;color:var(--blue)}
+.layout{
+  display:grid;
+  grid-template-columns:260px minmax(0,1fr);
+  min-height:calc(100vh - 68px);
+}
+aside{
+  padding:24px 15px;
+  background:rgba(9,16,34,.75);
+  border-right:1px solid var(--border);
+}
+.aside-title{
+  font-size:10px;
+  letter-spacing:2px;
+  color:var(--muted);
+  margin:8px 10px 17px;
+}
+.nav-item{
+  display:block;
+  width:100%;
+  text-align:left;
+  border:1px solid transparent;
+  background:transparent;
+  color:var(--muted);
+  border-radius:9px;
+  padding:11px 12px;
+  margin:4px 0;
+  font-size:12px;
+  cursor:pointer;
+  line-height:1.5;
+}
+.nav-item:hover,.nav-item.active{
+  color:white;
+  background:rgba(161,139,255,.13);
+  border-color:rgba(161,139,255,.3);
+}
+main{
+  width:100%;
+  max-width:1250px;
+  padding:35px 5%;
+  margin:auto;
+}
+.topline{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  color:var(--muted);
+  font-size:11px;
+  letter-spacing:1px;
+  margin-bottom:15px;
+}
+.progress{
+  width:100%;
+  height:5px;
+  border-radius:20px;
+  background:#26314a;
+  overflow:hidden;
+  margin-bottom:32px;
+}
+.progress div{
+  width:0;
+  height:100%;
+  background:linear-gradient(90deg,var(--purple),var(--blue));
+  transition:width .3s;
+}
+.slide{
+  display:none;
+  animation:appear .3s ease;
+}
+.slide.active{display:block}
+@keyframes appear{
+  from{opacity:0;transform:translateY(10px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.eyebrow{
+  color:var(--blue);
+  font-size:11px;
+  letter-spacing:3px;
+  font-weight:bold;
+  margin-bottom:15px;
+}
+h1{
+  font-size:clamp(38px,6vw,72px);
+  line-height:1.08;
+  margin:10px 0 20px;
+}
+h1 span{color:var(--purple)}
+h2{
+  font-size:clamp(25px,4vw,37px);
+  margin:10px 0 20px;
+}
+h3{color:#c8bdff;font-size:18px}
+p,li{
+  color:var(--muted);
+  line-height:1.8;
+  font-size:15px;
+}
+strong{color:white}
+.hero{
+  min-height:470px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  padding:45px 0;
+}
+.hero p{max-width:720px;font-size:17px}
+.tag{
+  display:inline-block;
+  border:1px solid var(--border);
+  border-radius:30px;
+  padding:8px 13px;
+  color:var(--blue);
+  font-size:11px;
+  margin:5px 5px 5px 0;
+}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:15px;
+  margin:20px 0;
+}
+.card{
+  padding:21px;
+  border:1px solid var(--border);
+  border-radius:15px;
+  background:linear-gradient(145deg,var(--panel2),var(--panel));
+}
+.card p{margin-bottom:0}
+.formula{
+  background:#090f20;
+  border:1px solid rgba(161,139,255,.25);
+  border-radius:13px;
+  padding:20px;
+  margin:18px 0;
+  overflow-x:auto;
+  text-align:center;
+}
+.example{
+  padding:18px 21px;
+  margin:20px 0;
+  border-left:3px solid var(--blue);
+  border-radius:0 12px 12px 0;
+  background:rgba(85,212,245,.07);
+}
+.note{
+  background:rgba(161,139,255,.1);
+  border:1px solid rgba(161,139,255,.24);
+  padding:15px;
+  border-radius:11px;
+  color:#dcd5ff;
+  line-height:1.8;
+  margin:18px 0;
+}
+.step{
+  padding:12px 0;
+  border-bottom:1px solid var(--border);
+}
+.step:last-child{border:0}
+table{
+  width:100%;
+  border-collapse:collapse;
+  margin:16px 0;
+  min-width:300px;
+}
+.table-wrap{overflow-x:auto}
+td,th{
+  padding:12px;
+  border:1px solid var(--border);
+  text-align:center;
+  color:var(--muted);
+}
+th{background:#1a2744;color:var(--blue)}
+.controls{
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  margin-top:38px;
+  padding-top:20px;
+  border-top:1px solid var(--border);
+}
+button.action{
+  padding:12px 19px;
+  border:0;
+  border-radius:10px;
+  cursor:pointer;
+  font-weight:bold;
+  background:linear-gradient(100deg,var(--purple),var(--blue));
+  color:#091020;
+}
+button.secondary{
+  color:white;
+  background:var(--panel2);
+  border:1px solid var(--border);
+}
+button:disabled{opacity:.35;cursor:not-allowed}
+select{
+  background:#0a1224;
+  color:white;
+  border:1px solid var(--border);
+  border-radius:9px;
+  padding:11px;
+  width:100%;
+  margin:8px 0;
+}
+.interactive-box{
+  background:linear-gradient(145deg,#17233e,#10192d);
+  border:1px solid rgba(85,212,245,.25);
+  border-radius:15px;
+  padding:20px;
+  margin:20px 0;
+}
+.quiz-option{
+  display:block;
+  width:100%;
+  text-align:left;
+  background:#101a30;
+  color:white;
+  border:1px solid var(--border);
+  padding:14px;
+  border-radius:10px;
+  margin:9px 0;
+  cursor:pointer;
+}
+.quiz-option:hover{border-color:var(--purple)}
+.quiz-option.correct{
+  border-color:var(--green);
+  background:rgba(85,214,163,.1);
+}
+.quiz-option.wrong{
+  border-color:var(--red);
+  background:rgba(255,130,151,.1);
+}
+#feedback{
+  display:none;
+  padding:15px;
+  border-radius:10px;
+  line-height:1.7;
+  margin-top:14px;
+}
+.result-pill{
+  display:inline-block;
+  padding:5px 10px;
+  border-radius:20px;
+  background:rgba(85,214,163,.12);
+  color:var(--green);
+  font-size:12px;
+}
+footer{
+  padding:25px;
+  text-align:center;
+  color:#71809e;
+  font-size:11px;
+}
+@media(max-width:850px){
+  .layout{grid-template-columns:1fr}
+  aside{
+    display:flex;
+    overflow-x:auto;
+    gap:5px;
+    border-right:0;
+    border-bottom:1px solid var(--border);
+    padding:10px;
+  }
+  .aside-title{display:none}
+  .nav-item{width:auto;white-space:nowrap;margin:0}
+  main{padding:25px 18px}
+  .grid{grid-template-columns:1fr}
+  .header-info{display:none}
+}
+@media print{
+  header,aside,.controls,.progress{display:none!important}
+  .layout{display:block}
+  .slide{display:block!important;page-break-after:always}
+  body{background:white;color:#111}
+  p,li{color:#333}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">MATH<span>VERSE</span></div>
+  <div class="header-info">LOGIKA MATEMATIKA • INTERACTIVE LEARNING</div>
+  <div id="slideCount">01 / 14</div>
+</header>
+
+<div class="layout">
+
+<aside>
+  <div class="aside-title">DAFTAR PEMBAHASAN</div>
+  <div id="navigation"></div>
+</aside>
+
+<main>
+  <div class="topline">
+    <span id="sectionName">PEMBUKAAN</span>
+    <span id="progressText">7% selesai</span>
+  </div>
+  <div class="progress"><div id="progressBar"></div></div>
+
+  <!-- SLIDE 1 -->
+  <section class="slide active" data-title="Pembukaan">
+    <div class="hero">
+      <div class="eyebrow">MATEMATIKA • LOGIKA DAN PENALARAN</div>
+      <h1>Berpikir Logis,<br><span>Bernalar Matematis.</span></h1>
+      <p>
+        Logika matematika membantu kita menentukan apakah suatu
+        pernyataan benar atau salah, menyusun argumen secara
+        sistematis, dan menarik kesimpulan berdasarkan aturan
+        penalaran yang tepat.
+      </p>
+      <div>
+        <span class="tag">Proposisi</span>
+        <span class="tag">Tabel Kebenaran</span>
+        <span class="tag">Operasi Logika</span>
+        <span class="tag">Penalaran</span>
+      </div>
+      <p><strong>MATHVERSE — Interactive Learning Experience</strong></p>
+    </div>
+  </section>
+
+  <!-- SLIDE 2 -->
+  <section class="slide" data-title="Tujuan Pembelajaran">
+    <div class="eyebrow">01 • ORIENTASI PEMBELAJARAN</div>
+    <h2>Apa yang Akan Dipelajari?</h2>
+    <p>Setelah mempelajari materi ini, peserta didik diharapkan mampu:</p>
+    <div class="grid">
+      <div class="card">
+        <h3>01. Mengidentifikasi</h3>
+        <p>Membedakan pernyataan, bukan pernyataan, dan kalimat terbuka.</p>
+      </div>
+      <div class="card">
+        <h3>02. Menentukan</h3>
+        <p>Menentukan nilai kebenaran suatu pernyataan dan negasinya.</p>
+      </div>
+      <div class="card">
+        <h3>03. Mengoperasikan</h3>
+        <p>Menyusun pernyataan majemuk dengan operator logika.</p>
+      </div>
+      <div class="card">
+        <h3>04. Menganalisis</h3>
+        <p>Membuat tabel kebenaran dan menganalisis hubungan logis.</p>
+      </div>
+      <div class="card">
+        <h3>05. Membuktikan</h3>
+        <p>Mengidentifikasi tautologi, kontradiksi, dan ekuivalensi.</p>
+      </div>
+      <div class="card">
+        <h3>06. Menerapkan</h3>
+        <p>Menggunakan prinsip logika untuk menyusun kesimpulan.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 3 -->
+  <section class="slide" data-title="Pengertian Logika">
+    <div class="eyebrow">02 • KONSEP DASAR</div>
+    <h2>Pengertian Logika Matematika</h2>
+    <p>
+      Logika matematika merupakan cabang matematika yang mempelajari
+      prinsip-prinsip penalaran berdasarkan pernyataan, nilai
+      kebenaran, hubungan antarkalimat, serta aturan untuk menarik
+      kesimpulan secara sistematis.
+    </p>
+    <div class="grid">
+      <div class="card">
+        <h3>Logika</h3>
+        <p>
+          Membantu menilai apakah suatu alasan dan kesimpulan
+          memiliki hubungan yang tepat.
+        </p>
+      </div>
+      <div class="card">
+        <h3>Matematika</h3>
+        <p>
+          Menggunakan simbol, aturan, dan struktur formal untuk
+          menyatakan hubungan secara tepat.
+        </p>
+      </div>
+    </div>
+    <div class="formula">
+      \[
+      \text{Premis} \longrightarrow
+      \text{Aturan Penalaran} \longrightarrow
+      \text{Kesimpulan}
+      \]
+    </div>
+    <div class="note">
+      Logika tidak hanya membahas benar atau salahnya kalimat,
+      tetapi juga bagaimana suatu kesimpulan dapat diturunkan
+      secara sah dari premis-premisnya.
+    </div>
+  </section>
+
+  <!-- SLIDE 4 -->
+  <section class="slide" data-title="Pernyataan">
+    <div class="eyebrow">03 • PROPOSISI</div>
+    <h2>Pernyataan dan Kalimat Terbuka</h2>
+    <p>
+      Pernyataan atau proposisi adalah kalimat deklaratif yang
+      mempunyai tepat satu nilai kebenaran, yaitu benar atau salah.
+    </p>
+    <div class="grid">
+      <div class="card">
+        <h3>Pernyataan benar</h3>
+        <p>Contoh: 2 adalah bilangan genap.</p>
+        <span class="result-pill">Benar (B)</span>
+      </div>
+      <div class="card">
+        <h3>Pernyataan salah</h3>
+        <p>Contoh: 5 adalah bilangan genap.</p>
+        <span style="color:var(--red)">Salah (S)</span>
+      </div>
+      <div class="card">
+        <h3>Pertanyaan</h3>
+        <p>Contoh: Apakah 2 bilangan prima?</p>
+        <p>Bukan pernyataan karena tidak menyatakan sesuatu yang dapat dinilai benar atau salah.</p>
+      </div>
+      <div class="card">
+        <h3>Perintah</h3>
+        <p>Contoh: Hitunglah nilai 5 + 3!</p>
+        <p>Bukan pernyataan karena merupakan kalimat perintah.</p>
+      </div>
+    </div>
+    <h3>Kalimat terbuka</h3>
+    <p>
+      Kalimat terbuka mengandung variabel sehingga nilai
+      kebenarannya belum dapat ditentukan sebelum variabel
+      tersebut diberi nilai atau domainnya ditetapkan.
+    </p>
+    <div class="formula">
+      \[
+      x+2=5
+      \]
+    </div>
+    <p>
+      Jika \(x=3\), kalimat tersebut benar. Jika \(x=1\),
+      kalimat tersebut salah.
+    </p>
+  </section>
+
+  <!-- SLIDE 5 -->
+  <section class="slide" data-title="Nilai Kebenaran">
+    <div class="eyebrow">04 • NILAI KEBENARAN</div>
+    <h2>Nilai Kebenaran dan Simbol</h2>
+    <p>
+      Setiap proposisi mempunyai nilai kebenaran. Dalam modul
+      Universitas Terbuka digunakan simbol B untuk benar dan
+      S untuk salah.
+    </p>
+    <div class="formula">
+      \[
+      \tau(p)\in\{B,S\}
+      \]
+    </div>
+    <div class="grid">
+      <div class="card">
+        <h3>B — Benar</h3>
+        <p>Proposisi sesuai dengan fakta atau ketentuan yang berlaku.</p>
+        \[
+        7>3
+        \]
+      </div>
+      <div class="card">
+        <h3>S — Salah</h3>
+        <p>Proposisi tidak sesuai dengan fakta atau ketentuan.</p>
+        \[
+        4<2
+        \]
+      </div>
+    </div>
+    <div class="note">
+      Simbol B dan S adalah notasi nilai kebenaran.
+      Dalam beberapa buku internasional, nilai yang sama
+      ditulis T (True) dan F (False).
+    </div>
+  </section>
+
+  <!-- SLIDE 6 -->
+  <section class="slide" data-title="Negasi">
+    <div class="eyebrow">05 • OPERASI LOGIKA</div>
+    <h2>Negasi atau Ingkaran</h2>
+    <p>
+      Negasi adalah pernyataan yang menyangkal atau mengingkari
+      suatu proposisi. Negasi dari p ditulis \(\neg p\).
+      Jika p benar, negasinya salah, dan sebaliknya.
+    </p>
+    <div class="formula">
+      \[
+      \begin{array}{c|c}
+      p&\neg p\\ \hline
+      B&S\\
+      S&B
+      \end{array}
+      \]
+    </div>
+    <div class="example">
+      <strong>Contoh:</strong>
+      <p>
+        \(p\): 8 adalah bilangan genap.
+      </p>
+      <p>
+        \(\neg p\): 8 bukan bilangan genap.
+      </p>
+      <p>
+        Karena p benar, maka \(\neg p\) salah.
+      </p>
+    </div>
+    <div class="note">
+      Negasi bukan sekadar mengganti satu kata dengan kata
+      yang berlawanan. Negasi harus menghasilkan pernyataan
+      yang memiliki nilai kebenaran kebalikan dari pernyataan asal.
+    </div>
+  </section>
+
+  <!-- SLIDE 7 -->
+  <section class="slide" data-title="Pernyataan Majemuk">
+    <div class="eyebrow">06 • PERNYATAAN MAJEMUK</div>
+    <h2>Mengenal Pernyataan Majemuk</h2>
+    <p>
+      Pernyataan majemuk adalah pernyataan yang dibentuk
+      dengan menggabungkan dua atau lebih pernyataan tunggal
+      menggunakan kata hubung logika.
+    </p>
+    <div class="formula">
+      \[
+      p,\ q \longrightarrow
+      \text{Operator Logika}
+      \longrightarrow
+      \text{Pernyataan Majemuk}
+      \]
+    </div>
+    <table>
+      <tr><th>Operator</th><th>Simbol</th><th>Cara Membaca</th></tr>
+      <tr><td>Negasi</td><td>\(\neg p\)</td><td>Tidak p</td></tr>
+      <tr><td>Konjungsi</td><td>\(p\land q\)</td><td>p dan q</td></tr>
+      <tr><td>Disjungsi</td><td>\(p\lor q\)</td><td>p atau q</td></tr>
+      <tr><td>Implikasi</td><td>\(p\to q\)</td><td>Jika p maka q</td></tr>
+      <tr><td>Biimplikasi</td><td>\(p\leftrightarrow q\)</td><td>p jika dan hanya jika q</td></tr>
+    </table>
+    <div class="note">
+      Nilai kebenaran pernyataan majemuk ditentukan berdasarkan
+      nilai kebenaran pernyataan penyusunnya dan operator
+      logika yang digunakan.
+    </div>
+  </section>
+
+  <!-- SLIDE 8 -->
+  <section class="slide" data-title="Konjungsi dan Disjungsi">
+    <div class="eyebrow">07 • OPERASI LOGIKA</div>
+    <h2>Konjungsi dan Disjungsi</h2>
+    <div class="card">
+      <h3>A. Konjungsi — DAN</h3>
+      <p>
+        Konjungsi menggabungkan dua proposisi menggunakan kata
+        "dan". Konjungsi bernilai benar hanya jika kedua
+        proposisi penyusunnya benar.
+      </p>
+      <div class="formula">
+        \[
+        p\land q
+        \]
+      </div>
+      <div class="table-wrap">
+        <table>
+          <tr><th>p</th><th>q</th><th>\(p\land q\)</th></tr>
+          <tr><td>B</td><td>B</td><td>B</td></tr>
+          <tr><td>B</td><td>S</td><td>S</td></tr>
+          <tr><td>S</td><td>B</td><td>S</td></tr>
+          <tr><td>S</td><td>S</td><td>S</td></tr>
+        </table>
+      </div>
+    </div>
+    <div class="card">
+      <h3>B. Disjungsi — ATAU</h3>
+      <p>
+        Disjungsi menggabungkan dua proposisi menggunakan kata
+        "atau". Dalam logika proposisional standar, disjungsi
+        inklusif bernilai benar jika sekurang-kurangnya satu
+        proposisi benar.
+      </p>
+      <div class="formula">
+        \[
+        p\lor q
+        \]
+      </div>
+      <div class="table-wrap">
+        <table>
+          <tr><th>p</th><th>q</th><th>\(p\lor q\)</th></tr>
+          <tr><td>B</td><td>B</td><td>B</td></tr>
+          <tr><td>B</td><td>S</td><td>B</td></tr>
+          <tr><td>S</td><td>B</td><td>B</td></tr>
+          <tr><td>S</td><td>S</td><td>S</td></tr>
+        </table>
+      </div>
+    </div>
+    <div class="note">
+      Perhatikan: dalam disjungsi inklusif, kedua pernyataan
+      boleh sama-sama benar. Hal ini berbeda dari penggunaan
+      kata "atau" eksklusif dalam beberapa konteks bahasa sehari-hari.
+    </div>
+  </section>
+
+  <!-- SLIDE 9 -->
+  <section class="slide" data-title="Implikasi">
+    <div class="eyebrow">08 • OPERASI LOGIKA</div>
+    <h2>Implikasi</h2>
+    <p>
+      Implikasi adalah pernyataan majemuk berbentuk
+      "jika p maka q". p disebut anteseden atau hipotesis,
+      sedangkan q disebut konsekuen atau kesimpulan.
+    </p>
+    <div class="formula">
+      \[
+      p\to q
+      \]
+    </div>
+    <div class="table-wrap">
+      <table>
+        <tr><th>p</th><th>q</th><th>\(p\to q\)</th></tr>
+        <tr><td>B</td><td>B</td><td>B</td></tr>
+        <tr><td>B</td><td>S</td><td>S</td></tr>
+        <tr><td>S</td><td>B</td><td>B</td></tr>
+        <tr><td>S</td><td>S</td><td>B</td></tr>
+      </table>
+    </div>
+    <div class="example">
+      <strong>Contoh:</strong>
+      <p>
+        p: Suatu bilangan merupakan kelipatan 4.
+      </p>
+      <p>
+        q: Bilangan tersebut merupakan bilangan genap.
+      </p>
+      <p>
+        Implikasi: Jika suatu bilangan merupakan kelipatan 4,
+        maka bilangan tersebut genap.
+      </p>
+      <p>
+        Implikasi ini benar karena setiap kelipatan 4
+        merupakan bilangan genap.
+      </p>
+    </div>
+    <div class="note">
+      Implikasi hanya salah ketika anteseden benar dan
+      konsekuen salah. Jika anteseden salah, implikasi
+      dalam logika klasik bernilai benar.
+    </div>
+  </section>
+
+  <!-- SLIDE 10 -->
+  <section class="slide" data-title="Biimplikasi">
+    <div class="eyebrow">09 • OPERASI LOGIKA</div>
+    <h2>Biimplikasi</h2>
+    <p>
+      Biimplikasi adalah pernyataan majemuk yang menyatakan
+      hubungan dua arah. Dibaca "p jika dan hanya jika q".
+      Biimplikasi bernilai benar ketika kedua proposisi
+      mempunyai nilai kebenaran yang sama.
+    </p>
+    <div class="formula">
+      \[
+      p\leftrightarrow q
+      \]
+    </div>
+    <div class="table-wrap">
+      <table>
+        <tr><th>p</th><th>q</th><th>\(p\leftrightarrow q\)</th></tr>
+        <tr><td>B</td><td>B</td><td>B</td></tr>
+        <tr><td>B</td><td>S</td><td>S</td></tr>
+        <tr><td>S</td><td>B</td><td>S</td></tr>
+        <tr><td>S</td><td>S</td><td>B</td></tr>
+      </table>
+    </div>
+    <div class="formula">
+      \[
+      p\leftrightarrow q
+      \equiv
+      (p\to q)\land(q\to p)
+      \]
+    </div>
+    <div class="note">
+      Biimplikasi menuntut kedua arah implikasi benar:
+      p mengakibatkan q, dan q mengakibatkan p.
+    </div>
+  </section>
+
+  <!-- SLIDE 11 -->
+  <section class="slide" data-title="Tabel Kebenaran">
+    <div class="eyebrow">10 • ANALISIS LOGIKA</div>
+    <h2>Tabel Kebenaran</h2>
+    <p>
+      Tabel kebenaran adalah tabel yang menunjukkan nilai
+      kebenaran suatu proposisi majemuk untuk seluruh
+      kemungkinan nilai kebenaran proposisi penyusunnya.
+    </p>
+    <div class="formula">
+      \[
+      \text{Jumlah kombinasi}=2^n
+      \]
+    </div>
+    <p>
+      n adalah banyaknya proposisi tunggal yang berbeda.
+    </p>
+    <table>
+      <tr><th>Banyak proposisi</th><th>Jumlah kombinasi</th></tr>
+      <tr><td>1</td><td>\(2^1=2\)</td></tr>
+      <tr><td>2</td><td>\(2^2=4\)</td></tr>
+      <tr><td>3</td><td>\(2^3=8\)</td></tr>
+      <tr><td>4</td><td>\(2^4=16\)</td></tr>
+    </table>
+    <div class="example">
+      <strong>Contoh:</strong>
+      Tentukan nilai kebenaran dari \(\neg p\land q\).
+      <div class="table-wrap">
+        <table>
+          <tr><th>p</th><th>q</th><th>\(\neg p\)</th><th>\(\neg p\land q\)</th></tr>
+          <tr><td>B</td><td>B</td><td>S</td><td>S</td></tr>
+          <tr><td>B</td><td>S</td><td>S</td><td>S</td></tr>
+          <tr><td>S</td><td>B</td><td>B</td><td>B</td></tr>
+          <tr><td>S</td><td>S</td><td>B</td><td>S</td></tr>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 12 -->
+  <section class="slide" data-title="Eksplorasi Tabel">
+    <div class="eyebrow">11 • LABORATORIUM INTERAKTIF</div>
+    <h2>Eksplorasi Tabel Kebenaran</h2>
+    <p>
+      Pilih operator logika untuk melihat bagaimana nilai
+      kebenaran hasil berubah pada setiap kombinasi p dan q.
+    </p>
+    <div class="interactive-box">
+      <label for="operator"><strong>Pilih operator:</strong></label>
+      <select id="operator" onchange="updateTruthTable()">
+        <option value="and">Konjungsi (p ∧ q)</option>
+        <option value="or">Disjungsi (p ∨ q)</option>
+        <option value="imp">Implikasi (p → q)</option>
+        <option value="iff">Biimplikasi (p ↔ q)</option>
+      </select>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>p</th><th>q</th><th id="operatorHead">p ∧ q</th></tr>
+          </thead>
+          <tbody id="truthBody"></tbody>
+        </table>
+      </div>
+      <div class="note" id="operatorExplanation">
+        Konjungsi benar jika kedua pernyataan benar.
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 13 -->
+  <section class="slide" data-title="Tautologi dan Ekuivalensi">
+    <div class="eyebrow">12 • SIFAT PERNYATAAN</div>
+    <h2>Tautologi, Kontradiksi, dan Ekuivalensi</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Tautologi</h3>
+        <p>
+          Proposisi majemuk yang selalu benar untuk
+          seluruh kemungkinan nilai kebenaran.
+        </p>
+        \[
+        p\lor\neg p
+        \]
+      </div>
+      <div class="card">
+        <h3>Kontradiksi</h3>
+        <p>
+          Proposisi majemuk yang selalu salah untuk
+          seluruh kemungkinan nilai kebenaran.
+        </p>
+        \[
+        p\land\neg p
+        \]
+      </div>
+      <div class="card">
+        <h3>Kontingensi</h3>
+        <p>
+          Proposisi majemuk yang pada sebagian kemungkinan
+          benar dan pada kemungkinan lainnya salah.
+        </p>
+        \[
+        p\land q
+        \]
+      </div>
+      <div class="card">
+        <h3>Ekuivalensi Logika</h3>
+        <p>
+          Dua proposisi ekuivalen jika mempunyai nilai
+          kebenaran yang sama pada semua kemungkinan.
+        </p>
+        \[
+        P\equiv Q
+        \]
+      </div>
+    </div>
+    <div class="note">
+      Untuk memeriksa ekuivalensi, bandingkan kolom hasil
+      kedua proposisi dalam tabel kebenaran. Jika seluruh
+      baris sama, keduanya ekuivalen.
+    </div>
+  </section>
+
+  <!-- SLIDE 14 -->
+  <section class="slide" data-title="Hukum Logika">
+    <div class="eyebrow">13 • HUKUM-HUKUM LOGIKA</div>
+    <h2>Hukum Ekuivalensi dan De Morgan</h2>
+    <p>
+      Hukum ekuivalensi membantu menyederhanakan pernyataan
+      majemuk tanpa mengubah nilai kebenarannya.
+    </p>
+    <div class="card">
+      <h3>Hukum Negasi Ganda</h3>
+      \[
+      \neg(\neg p)\equiv p
+      \]
+      <h3>Hukum Komutatif</h3>
+      \[
+      p\land q\equiv q\land p
+      \]
+      \[
+      p\lor q\equiv q\lor p
+      \]
+      <h3>Hukum Asosiatif</h3>
+      \[
+      (p\land q)\land r\equiv p\land(q\land r)
+      \]
+      <h3>Hukum Distributif</h3>
+      \[
+      p\land(q\lor r)
+      \equiv(p\land q)\lor(p\land r)
+      \]
+    </div>
+    <div class="card">
+      <h3>Hukum De Morgan</h3>
+      \[
+      \neg(p\land q)\equiv\neg p\lor\neg q
+      \]
+      \[
+      \neg(p\lor q)\equiv\neg p\land\neg q
+      \]
+    </div>
+    <div class="example">
+      <strong>Contoh penerapan:</strong>
+      <p>
+        Negasi dari "Hari ini hujan dan udara dingin"
+        adalah:
+      </p>
+      \[
+      \neg(p\land q)\equiv\neg p\lor\neg q
+      \]
+      <p>
+        "Hari ini tidak hujan atau udara tidak dingin."
+      </p>
+    </div>
+  </section>
+
+  <!-- SLIDE 15 -->
+  <section class="slide" data-title="Konvers Invers Kontraposisi">
+    <div class="eyebrow">14 • BENTUK IMPLIKASI</div>
+    <h2>Konvers, Invers, dan Kontraposisi</h2>
+    <p>
+      Dari implikasi \(p\to q\), dapat dibentuk tiga
+      pernyataan lain dengan menukar atau menegasikan
+      anteseden dan konsekuennya.
+    </p>
+    <table>
+      <tr><th>Bentuk</th><th>Notasi</th></tr>
+      <tr><td>Implikasi</td><td>\(p\to q\)</td></tr>
+      <tr><td>Konvers</td><td>\(q\to p\)</td></tr>
+      <tr><td>Invers</td><td>\(\neg p\to\neg q\)</td></tr>
+      <tr><td>Kontraposisi</td><td>\(\neg q\to\neg p\)</td></tr>
+    </table>
+    <div class="note">
+      Implikasi ekuivalen dengan kontraposisinya.
+      Konvers ekuivalen dengan inversnya.
+    </div>
+    <div class="formula">
+      \[
+      (p\to q)\equiv(\neg q\to\neg p)
+      \]
+      \[
+      (q\to p)\equiv(\neg p\to\neg q)
+      \]
+    </div>
+    <div class="example">
+      <strong>Contoh:</strong>
+      <p>
+        Implikasi: Jika suatu bilangan habis dibagi 4,
+        maka bilangan tersebut genap.
+      </p>
+      <p>
+        Konvers: Jika suatu bilangan genap, maka bilangan
+        tersebut habis dibagi 4.
+      </p>
+      <p>
+        Invers: Jika suatu bilangan tidak habis dibagi 4,
+        maka bilangan tersebut tidak genap.
+      </p>
+      <p>
+        Kontraposisi: Jika suatu bilangan tidak genap,
+        maka bilangan tersebut tidak habis dibagi 4.
+      </p>
+      <p>
+        Contoh ini menunjukkan bahwa konvers dan invers
+        tidak selalu benar, sedangkan implikasi dan
+        kontraposisinya memiliki nilai kebenaran yang sama.
+      </p>
+    </div>
+  </section>
+
+  <!-- SLIDE 16 -->
+  <section class="slide" data-title="Penalaran">
+    <div class="eyebrow">15 • PENALARAN LOGIS</div>
+    <h2>Penalaran dan Penarikan Kesimpulan</h2>
+    <p>
+      Penalaran merupakan proses memperoleh kesimpulan
+      berdasarkan satu atau beberapa premis.
+      Kesimpulan yang sah harus mengikuti aturan inferensi.
+    </p>
+    <div class="card">
+      <h3>Modus Ponens</h3>
+      <p>Diketahui:</p>
+      \[
+      p\to q,\quad p
+      \]
+      <p>Kesimpulan:</p>
+      \[
+      \therefore q
+      \]
+      <p>
+        Jika p mengakibatkan q, dan p benar, maka q benar.
+      </p>
+    </div>
+    <div class="card">
+      <h3>Modus Tollens</h3>
+      <p>Diketahui:</p>
+      \[
+      p\to q,\quad \neg q
+      \]
+      <p>Kesimpulan:</p>
+      \[
+      \therefore\neg p
+      \]
+      <p>
+        Jika p mengakibatkan q, tetapi q salah, maka p
+        tidak mungkin benar.
+      </p>
+    </div>
+    <div class="example">
+      <strong>Contoh Modus Ponens:</strong>
+      <p>Premis 1: Jika bilangan habis dibagi 2, maka bilangan itu genap.</p>
+      <p>Premis 2: 10 habis dibagi 2.</p>
+      <p>Kesimpulan: 10 adalah bilangan genap.</p>
+    </div>
+  </section>
+
+  <!-- SLIDE 17 -->
+  <section class="slide" data-title="Penerapan">
+    <div class="eyebrow">16 • APLIKASI LOGIKA</div>
+    <h2>Logika dalam Kehidupan dan Teknologi</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Pengambilan Keputusan</h3>
+        <p>
+          Membantu menyusun kondisi dan menentukan tindakan
+          berdasarkan informasi yang tersedia.
+        </p>
+      </div>
+      <div class="card">
+        <h3>Pemrograman Komputer</h3>
+        <p>
+          Operator AND, OR, dan NOT digunakan dalam
+          percabangan serta pemeriksaan kondisi.
+        </p>
+      </div>
+      <div class="card">
+        <h3>Basis Data</h3>
+        <p>
+          Kondisi logika membantu menyaring data sesuai
+          beberapa kriteria.
+        </p>
+      </div>
+      <div class="card">
+        <h3>Penalaran Ilmiah</h3>
+        <p>
+          Membantu memeriksa hubungan antara asumsi,
+          bukti, dan kesimpulan.
+        </p>
+      </div>
+    </div>
+    <div class="example">
+      <strong>Contoh kondisi dalam pemrograman:</strong>
+      <p>
+        Seorang pengguna dapat masuk jika nama pengguna
+        dan kata sandi sesuai.
+      </p>
+      \[
+      \text{Masuk}=p\land q
+      \]
+      <p>
+        p: Nama pengguna sesuai.<br>
+        q: Kata sandi sesuai.
+      </p>
+      <p>
+        Kedua kondisi harus benar agar proses masuk
+        dapat dilanjutkan.
+      </p>
+    </div>
+  </section>
+
+  <!-- SLIDE 18 -->
+  <section class="slide" data-title="Latihan Interaktif">
+    <div class="eyebrow">17 • UJI PEMAHAMAN</div>
+    <h2>Latihan Interaktif</h2>
+    <p>
+      Jawablah pertanyaan berikut. Setiap jawaban akan
+      memperoleh umpan balik dan pembahasan.
+    </p>
+    <div class="interactive-box" id="quizCard">
+      <div class="topline">
+        <span id="questionNumber">SOAL 1</span>
+        <span>LOGIKA MATEMATIKA</span>
+      </div>
+      <h3 id="question"></h3>
+      <div id="options"></div>
+      <div id="feedback"></div>
+      <button class="action" id="nextQuestion"
+        onclick="nextQuiz()" style="display:none">
+        Soal berikutnya →
+      </button>
+    </div>
+    <div class="note">
+      Skor sementara:
+      <strong id="score">0</strong> /
+      <strong id="total">8</strong>
+    </div>
+  </section>
+
+  <!-- SLIDE 19 -->
+  <section class="slide" data-title="Kesimpulan">
+    <div class="eyebrow">18 • RANGKUMAN</div>
+    <h2>Kesimpulan Pembelajaran</h2>
+    <div class="card">
+      <ul>
+        <li>Proposisi adalah kalimat deklaratif yang memiliki nilai kebenaran.</li>
+        <li>Negasi membalik nilai kebenaran suatu proposisi.</li>
+        <li>Konjungsi benar jika kedua proposisi benar.</li>
+        <li>Disjungsi inklusif benar jika sekurang-kurangnya satu proposisi benar.</li>
+        <li>Implikasi hanya salah ketika anteseden benar dan konsekuen salah.</li>
+        <li>Biimplikasi benar ketika kedua proposisi mempunyai nilai yang sama.</li>
+        <li>Tabel kebenaran memeriksa seluruh kemungkinan nilai proposisi.</li>
+        <li>Hukum ekuivalensi membantu menyederhanakan pernyataan logis.</li>
+        <li>Aturan inferensi membantu menarik kesimpulan secara sah.</li>
+      </ul>
+    </div>
+    <div class="formula">
+      \[
+      \text{Logika}=
+      \text{Ketepatan Pernyataan}
+      +\text{Konsistensi Penalaran}
+      \]
+    </div>
+  </section>
+
+  <!-- SLIDE 20 -->
+  <section class="slide" data-title="Penutup">
+    <div class="hero">
+      <div class="eyebrow">MATHVERSE • END OF PRESENTATION</div>
+      <h1>Think Clearly.<br><span>Reason Logically.</span></h1>
+      <p>
+        Logika matematika mengajarkan kita untuk tidak hanya
+        menerima suatu kesimpulan, tetapi juga memahami
+        alasan dan aturan yang mendasarinya.
+      </p>
+      <div class="tag">Pahami</div>
+      <div class="tag">Analisis</div>
+      <div class="tag">Buktikan</div>
+      <p><strong>Terus belajar dan eksplorasi bersama MathVerse.</strong></p>
+    </div>
+  </section>
+
+  <div class="controls">
+    <button class="action secondary" id="prev"
+      onclick="changeSlide(-1)">← Sebelumnya</button>
+    <button class="action" id="next"
+      onclick="changeSlide(1)">Berikutnya →</button>
+  </div>
+</main>
+</div>
+
+<footer>
+  MATHVERSE • MEDIA PEMBELAJARAN MATEMATIKA INTERAKTIF
+</footer>
+
+<script>
+/* ===========================
+   NAVIGASI PRESENTASI
+=========================== */
+
+const slides=[...document.querySelectorAll('.slide')];
+const navigation=document.getElementById('navigation');
+let current=0;
+
+slides.forEach((slide,index)=>{
+  const button=document.createElement('button');
+  button.className='nav-item'+(index===0?' active':'');
+  button.textContent=
+    String(index+1).padStart(2,'0')+' — '+slide.dataset.title;
+  button.onclick=()=>goTo(index);
+  navigation.appendChild(button);
+});
+
+function goTo(index){
+  if(index<0||index>=slides.length)return;
+
+  current=index;
+
+  slides.forEach((slide,i)=>{
+    slide.classList.toggle('active',i===current);
+  });
+
+  [...navigation.children].forEach((button,i)=>{
+    button.classList.toggle('active',i===current);
+  });
+
+  document.getElementById('slideCount').textContent=
+    String(current+1).padStart(2,'0')+' / '+
+    String(slides.length).padStart(2,'0');
+
+  document.getElementById('sectionName').textContent=
+    slides[current].dataset.title.toUpperCase();
+
+  const progress=(current+1)/slides.length*100;
+
+  document.getElementById('progressBar').style.width=progress+'%';
+  document.getElementById('progressText').textContent=
+    Math.round(progress)+'% selesai';
+
+  document.getElementById('prev').disabled=current===0;
+  document.getElementById('next').disabled=current===slides.length-1;
+
+  if(window.MathJax?.typesetPromise){
+    MathJax.typesetPromise([slides[current]]);
+  }
+}
+
+function changeSlide(step){
+  goTo(current+step);
+}
+
+document.addEventListener('keydown',event=>{
+  if(event.key==='ArrowRight')changeSlide(1);
+  if(event.key==='ArrowLeft')changeSlide(-1);
+});
+
+/* ===========================
+   EKSPLORASI TABEL KEBENARAN
+=========================== */
+
+const truthRows=[
+  {p:'B',q:'B',pv:true,qv:true},
+  {p:'B',q:'S',pv:true,qv:false},
+  {p:'S',q:'B',pv:false,qv:true},
+  {p:'S',q:'S',pv:false,qv:false}
+];
+
+const operators={
+  and:{
+    title:'p ∧ q',
+    explanation:'Konjungsi bernilai benar hanya jika p dan q keduanya benar.',
+    calculate:(p,q)=>p&&q
+  },
+  or:{
+    title:'p ∨ q',
+    explanation:'Disjungsi inklusif bernilai benar jika sekurang-kurangnya satu proposisi benar.',
+    calculate:(p,q)=>p||q
+  },
+  imp:{
+    title:'p → q',
+    explanation:'Implikasi hanya salah ketika p benar dan q salah.',
+    calculate:(p,q)=>(!p)||q
+  },
+  iff:{
+    title:'p ↔ q',
+    explanation:'Biimplikasi bernilai benar jika p dan q memiliki nilai kebenaran yang sama.',
+    calculate:(p,q)=>p===q
+  }
+};
+
+function updateTruthTable(){
+  const selected=document.getElementById('operator').value;
+  const operator=operators[selected];
+
+  document.getElementById('operatorHead').textContent=operator.title;
+  document.getElementById('operatorExplanation').textContent=operator.explanation;
+
+  document.getElementById('truthBody').innerHTML=
+    truthRows.map(row=>{
+      const result=operator.calculate(row.pv,row.qv)?'B':'S';
+      return `<tr>
+        <td>${row.p}</td>
+        <td>${row.q}</td>
+        <td><strong>${result}</strong></td>
+      </tr>`;
+    }).join('');
+}
+
+/* ===========================
+   KUIS INTERAKTIF
+=========================== */
+
+const questions=[
+  {
+    q:'Manakah yang merupakan pernyataan?',
+    o:[
+      'Tolong tutup pintu!',
+      'Apakah 7 bilangan prima?',
+      '9 adalah bilangan ganjil.',
+      'Berapakah nilai x?'
+    ],
+    a:2,
+    e:'"9 adalah bilangan ganjil" merupakan kalimat deklaratif yang mempunyai nilai kebenaran, yaitu benar.'
+  },
+  {
+    q:'Jika p benar, nilai kebenaran dari ¬p adalah ...',
+    o:['Benar','Salah','Tidak dapat ditentukan','Benar dan salah sekaligus'],
+    a:1,
+    e:'Negasi membalik nilai kebenaran. Jika p benar, maka ¬p salah.'
+  },
+  {
+    q:'Konjungsi p ∧ q bernilai benar ketika ...',
+    o:[
+      'p benar dan q salah',
+      'p salah dan q benar',
+      'p dan q keduanya benar',
+      'p dan q keduanya salah'
+    ],
+    a:2,
+    e:'Konjungsi hanya benar jika kedua proposisi penyusunnya benar.'
+  },
+  {
+    q:'Disjungsi inklusif p ∨ q bernilai salah ketika ...',
+    o:[
+      'p dan q keduanya benar',
+      'p benar dan q salah',
+      'p salah dan q benar',
+      'p dan q keduanya salah'
+    ],
+    a:3,
+    e:'Disjungsi inklusif hanya salah jika kedua proposisi salah.'
+  },
+  {
+    q:'Implikasi p → q bernilai salah ketika ...',
+    o:[
+      'p benar dan q benar',
+      'p benar dan q salah',
+      'p salah dan q benar',
+      'p salah dan q salah'
+    ],
+    a:1,
+    e:'Implikasi hanya salah ketika anteseden benar dan konsekuen salah.'
+  },
+  {
+    q:'Biimplikasi p ↔ q bernilai benar ketika ...',
+    o:[
+      'Nilai p dan q berbeda',
+      'p benar saja',
+      'p dan q memiliki nilai yang sama',
+      'q salah saja'
+    ],
+    a:2,
+    e:'Biimplikasi benar jika kedua proposisi sama-sama benar atau sama-sama salah.'
+  },
+  {
+    q:'Berapakah jumlah baris tabel kebenaran untuk tiga proposisi tunggal?',
+    o:['3','6','8','9'],
+    a:2,
+    e:'Jumlah kombinasi untuk n proposisi adalah 2^n. Untuk tiga proposisi, 2³ = 8.'
+  },
+  {
+    q:'Bentuk kontraposisi dari p → q adalah ...',
+    o:[
+      'q → p',
+      '¬p → ¬q',
+      '¬q → ¬p',
+      'p ↔ q'
+    ],
+    a:2,
+    e:'Kontraposisi diperoleh dengan menegasikan dan menukar posisi konsekuen serta anteseden: ¬q → ¬p.'
+  }
+];
+
+let questionIndex=0;
+let score=0;
+let answered=false;
+
+document.getElementById('total').textContent=questions.length;
+
+function showQuiz(){
+  const question=questions[questionIndex];
+  answered=false;
+
+  document.getElementById('questionNumber').textContent=
+    'SOAL '+(questionIndex+1)+' DARI '+questions.length;
+
+  document.getElementById('question').textContent=question.q;
+
+  document.getElementById('options').innerHTML=
+    question.o.map((option,index)=>
+      `<button class="quiz-option" onclick="answerQuiz(${index},this)">
+        ${String.fromCharCode(65+index)}. ${option}
+      </button>`
+    ).join('');
+
+  document.getElementById('feedback').style.display='none';
+  document.getElementById('nextQuestion').style.display='none';
+}
+
+function answerQuiz(index,button){
+  if(answered)return;
+  answered=true;
+
+  const question=questions[questionIndex];
+  const options=[...document.querySelectorAll('.quiz-option')];
+  const correct=index===question.a;
+
+  options[question.a].classList.add('correct');
+
+  if(!correct){
+    button.classList.add('wrong');
+  }else{
+    score++;
+  }
+
+  const feedback=document.getElementById('feedback');
+  feedback.style.background=correct?
+    'rgba(85,214,163,.12)':
+    'rgba(255,130,151,.12)';
+
+  feedback.innerHTML=
+    `<strong>${correct?'Jawaban benar!':'Jawaban belum tepat.'}</strong><br>`+
+    question.e;
+
+  feedback.style.display='block';
+
+  document.getElementById('score').textContent=score;
+
+  const next=document.getElementById('nextQuestion');
+  next.style.display='inline-block';
+  next.textContent=questionIndex===questions.length-1?
+    'Lihat hasil akhir':'Soal berikutnya →';
+}
+
+function nextQuiz(){
+  if(questionIndex<questions.length-1){
+    questionIndex++;
+    showQuiz();
+  }else{
+    document.getElementById('quizCard').innerHTML=`
+      <h2>Kuis selesai!</h2>
+      <h3>Skor kamu: ${score} / ${questions.length}</h3>
+      <p>
+        ${score===questions.length?
+          'Luar biasa! Seluruh jawabanmu benar.':
+          score>=6?
+          'Bagus! Kamu sudah memahami sebagian besar materi.':
+          'Tetap semangat! Pelajari kembali pembahasan dan coba lagi.'}
+      </p>
+      <button class="action" onclick="restartQuiz()">Ulangi kuis</button>
+    `;
+  }
+}
+
+function restartQuiz(){
+  questionIndex=0;
+  score=0;
+
+  document.getElementById('score').textContent='0';
+
+  document.getElementById('quizCard').innerHTML=`
+    <div class="topline">
+      <span id="questionNumber"></span>
+      <span>LOGIKA MATEMATIKA</span>
+    </div>
+    <h3 id="question"></h3>
+    <div id="options"></div>
+    <div id="feedback"></div>
+    <button class="action" id="nextQuestion"
+      onclick="nextQuiz()" style="display:none">
+      Soal berikutnya →
+    </button>
+  `;
+
+  showQuiz();
+}
+
+/* ===========================
+   INISIALISASI
+=========================== */
+
+goTo(0);
+updateTruthTable();
+showQuiz();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,24 @@
+MATHVERSE — PENTING: SINKRONISASI KONTEN PENGUNJUNG KE ADMIN
+
+Mengapa Admin sebelumnya kosong?
+- Halaman pengunjung memiliki 20 rumus bawaan langsung di assets/mathverse-tools-v3.js. Data itu bukan baris di formula_bank, jadi Admin tidak dapat mengeditnya.
+- Referensi pada beberapa halaman materi/PPT tertanam langsung dalam HTML, bukan disimpan di references_library.
+- advanced-admin.js sebelumnya berhenti merender kartu alat ketika tabel math_tool_configs belum ada/aksesnya gagal.
+
+Perbaikan pada revisi ini:
+- Daftar 9 kalkulator dan 6 fungsi grafik tetap dirender meskipun database belum tersinkron.
+- Admin Referensi menampilkan 9 sumber yang sebelumnya tertanam pada halaman pengunjung sebagai daftar migrasi sementara.
+- Admin Bank Rumus menjelaskan sumber data lama dan langkah migrasi; tidak menampilkan data palsu sebagai data tersimpan.
+- SQL migrasi menambahkan 9 referensi lama dan konfigurasi default alat dengan ON CONFLICT DO NOTHING.
+
+LANGKAH WAJIB
+1. Backup database Supabase.
+2. Pastikan SQL Tahap 4A (formula_bank) dan SQL Tahap 5 (math_tool_configs + references_library) sudah dijalankan.
+3. Jalankan SQL-MIGRASI-KONTEN-PENGUNJUNG.sql di Supabase SQL Editor.
+4. Reload Admin dengan Ctrl+F5. Buka Bank Rumus dan Referensi.
+5. Untuk mengubah rumus, pastikan migrasi formula 20 rumus Tahap 4A telah dijalankan. File SQL ini tidak membuat ulang schema formula_bank karena schema itu berasal dari Tahap 4A.
+
+CATATAN JUJUR
+- Revisi ini memperbaiki render Admin dan menyiapkan migrasi referensi yang dapat diidentifikasi dari HTML.
+- Rumus 20 item tetap membutuhkan seed Tahap 4A yang sesuai skema database. Tidak ada akses langsung ke database Supabase dari proses pembuatan ZIP ini, sehingga migrasi belum dijalankan atas nama pengguna.
+- Perubahan konfigurasi alat tersimpan di math_tool_configs, tetapi mesin pengunjung tetap memakai fungsi hitung aman bawaan; konfigurasi JSON bebas tidak mengeksekusi kode.

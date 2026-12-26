@@ -1,0 +1,21 @@
+MATHVERSE — REVISI TAHAP 2
+
+Fokus: penyempurnaan pengalaman dashboard pengunjung dan katalog kuis.
+
+Perubahan:
+1. Dashboard pengunjung memiliki grid pintasan ke fitur utama MathVerse.
+2. Pintasan menggunakan fungsi showPage yang sudah ada; tidak membuat duplikasi navigasi.
+3. Katalog kuis mendukung pencarian, filter topik, filter tingkat kesulitan, dan jumlah hasil.
+4. Kartu kuis menampilkan metadata jumlah soal bila tersedia pada record konten.
+5. Katalog tetap hanya menampilkan kuis berstatus published dan memiliki URL.
+6. Data kuis tetap bersumber dari daftar konten Supabase/data yang sudah ada; tidak menambahkan data contoh atau mengubah skema database.
+
+Pemasangan:
+- Backup folder proyek aktif.
+- Ekstrak ZIP ini.
+- Salin isi folder mathverse-irma-test ke folder proyek aktif dengan mempertahankan struktur.
+- Jangan mengganti assets/supabase-config.js dengan konfigurasi proyek lain.
+- Jalankan melalui XAMPP (http://localhost/...), bukan file://.
+
+Catatan pengujian:
+Pemeriksaan sintaks JavaScript dan struktur HTML dilakukan secara lokal. Integrasi Supabase, login, dan perilaku upload tetap perlu diuji di browser menggunakan proyek pemilik.

@@ -1,0 +1,26 @@
+REVISI TAUTAN PRESENTASI HTML - MATHVERSE
+
+Perubahan:
+1. Tautan presentasi relatif yang dibuka dari halaman Admin sekarang diarahkan dari folder utama website (satu tingkat di atas folder /admin/).
+2. Tautan lama yang salah ketik trigometri.html otomatis dinormalisasi menjadi trigonometri.html saat dibuka dari Admin maupun halaman pengunjung.
+3. data/presentations-static.json diperbaiki agar memakai nama file trigonometri.html.
+4. Tidak ada tabel, record database, konfigurasi Supabase, atau kebijakan RLS yang dihapus/diubah.
+
+PENTING:
+- Simpan file presentasi HTML di folder utama website yang sama dengan index.html, misalnya:
+  /mathverse-irma-test/index.html
+  /mathverse-irma-test/barisan-deret.html
+  /mathverse-irma-test/trigonometri.html
+  /mathverse-irma-test/admin/index.html
+- Untuk konten presentasi di Supabase, isi kolom Path file HTML / URL presentasi dengan path relatif dari folder utama website, misalnya:
+  barisan-deret.html
+  trigonometri.html
+  atau URL HTTPS penuh jika file di-host di lokasi lain.
+- Jangan isi dengan alamat lokal komputer seperti file:///C:/xampp/...
+- Untuk pengujian melalui XAMPP, akses melalui http://localhost/... bukan membuka file HTML dengan skema file://.
+- Pastikan file HTML presentasi ikut diunggah saat website dipublikasikan. Kode ini memperbaiki resolusi tautan, bukan meng-host file secara otomatis.
+
+Berkas yang diubah:
+- admin/admin.js
+- assets/script.js
+- data/presentations-static.json

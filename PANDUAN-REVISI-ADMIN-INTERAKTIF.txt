@@ -1,0 +1,23 @@
+REVISI ADMIN INTERAKTIF MATHVERSE
+=================================
+
+Isi revisi pada paket ini:
+1. Halaman Kalkulator & Lab Grafik kini menampilkan ringkasan jumlah kalkulator/fungsi aktif dan daftar kategori bawaan (9 kalkulator + 6 fungsi grafik).
+2. Form Atur pada setiap kategori kini memuat editor Konfigurasi Lanjutan (JSON) yang disimpan ke kolom math_tool_configs.config_data. Validasi memastikan nilainya berupa objek JSON.
+3. Kuis kini memiliki editor visual untuk menambah/menghapus soal, mengisi pertanyaan, empat pilihan jawaban, memilih kunci, dan menulis pembahasan. Soal disimpan dalam properti questions di content_data melalui mekanisme konten yang sudah ada.
+4. Tampilan kartu dan editor dibuat lebih responsif.
+
+CARA MEMASANG
+- Ekstrak ZIP.
+- Salin isi folder mathverse-irma-test ke folder proyek lokal yang sedang dipakai, dengan opsi merge/replace.
+- Jangan menghapus atau mengganti assets/supabase-config.js milik proyek aktif. File itu berisi konfigurasi koneksi Supabase milikmu.
+- Login melalui admin/login.html.
+- Buka Kalkulator & Lab Grafik untuk melihat 9 + 6 kategori. Tekan Atur untuk mengubah judul, deskripsi, status, dan config_data.
+- Buka Kuis > Tambah/Edit Kuis untuk menggunakan editor soal.
+
+CATATAN PENTING
+- Revisi ini tidak menjalankan SQL dan tidak mengubah RLS.
+- Tabel math_tool_configs tetap perlu tersedia sesuai SQL Tahap 5.
+- config_data disimpan di database, tetapi mesin kalkulator/grafik yang tampil di halaman pengunjung tetap memakai fungsi bawaan yang diizinkan. Editor ini belum membuat algoritma kalkulator baru atau menggambar fungsi arbitrer.
+- Editor kuis menyimpan struktur questions: [{question, options:[A,B,C,D], answer:0-3, explanation}]. Halaman kuis pengunjung yang lama mungkin masih menggunakan HTML/format soal statis; integrasi renderer pengunjung untuk membaca struktur ini belum diverifikasi pada semua halaman.
+- Belum dilakukan pengujian browser langsung dengan akun Supabase. Pemeriksaan yang dilakukan: sintaks JavaScript (node --check) dan integritas arsip ZIP.

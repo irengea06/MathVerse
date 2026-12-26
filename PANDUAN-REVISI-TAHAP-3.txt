@@ -1,0 +1,28 @@
+MATHVERSE — REVISI TAHAP 3
+Fokus: Kalkulator Matematika, Lab Grafik, dan Bank Rumus.
+
+PERUBAHAN
+1. Kalkulator mencakup trigonometri, suku dan jumlah deret aritmetika,
+   suku dan jumlah deret geometri, persamaan kuadrat, lingkaran, segitiga,
+   serta statistika deskriptif (mean, median, min, max).
+2. Kalkulator menampilkan rumus/langkah ringkas dan menyimpan riwayat
+   pada perangkat pengunjung (localStorage, maksimum 8 entri).
+3. Lab Grafik mendukung fungsi linear, kuadrat, sinus, kosinus,
+   eksponensial, dan logaritma; parameter dapat diubah dengan slider.
+4. Bank Rumus memuat 20 rumus inti dengan kategori, pencarian,
+   penjelasan, contoh, dan tombol salin.
+5. Konfigurasi Supabase dan skema database tidak diubah.
+
+PEMASANGAN
+- Backup folder MathVerse yang saat ini berjalan.
+- Ekstrak ZIP ini.
+- Salin isi folder mathverse-irma-test ke folder proyek lokal.
+- Jangan menimpa assets/supabase-config.js dengan file konfigurasi lain.
+- Jalankan melalui XAMPP (http://localhost/...), bukan file://.
+
+CATATAN
+- Riwayat kalkulator disimpan lokal di browser/perangkat, bukan cloud.
+- Bank rumus pada tahap ini merupakan katalog bawaan file JavaScript;
+  pengelolaan rumus melalui Admin/Supabase direncanakan pada tahap lanjutan.
+- Grafik menggunakan canvas bawaan browser; tidak memerlukan library eksternal.
+- Uji di browser nyata tetap diperlukan, terutama pada perangkat mobile.

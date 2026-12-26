@@ -1,0 +1,24 @@
+PANDUAN ALUR DRAFT DAN PUBLIKASI MATHVERSE
+
+1. Buka Admin melalui XAMPP:
+   http://localhost/mathverse-irma-admin-v1/mathverse-irma/admin/
+
+2. Buka menu Materi & Media, PPT Interaktif, Infografis, Video, atau Kuis.
+
+3. Tambahkan konten lalu klik Simpan Konten. Konten baru otomatis berstatus Draft.
+
+4. Periksa konten. Untuk materi, gunakan tombol Pratinjau dan pastikan rumus, gambar, serta tabel tampil benar.
+
+5. Pada kartu konten, klik Publikasikan. Konfirmasi akan muncul dan status berubah menjadi Dipublikasikan.
+
+6. Untuk membatalkan publikasi, klik Tarik publikasi. Konten kembali menjadi Draft.
+
+7. Jika mengedit konten yang sudah dipublikasikan, perubahan disimpan kembali sebagai Draft. Periksa lalu publikasikan lagi.
+
+PENTING: Versi ini masih berjalan dalam mode lokal tanpa backend.
+- Draft dan status publikasi disimpan di localStorage browser Admin.
+- Tombol Publikasikan menandai status konten di Admin; belum otomatis mengubah file JSON di folder data dan belum otomatis memperbarui halaman pengunjung.
+- Untuk memindahkan data, gunakan tombol Ekspor JSON pada masing-masing menu, lalu ganti file JSON yang sesuai di folder data project.
+- Agar dosen dapat melihat perubahan melalui link dari perangkat lain, MathVerse perlu dipublikasikan ke hosting dan dihubungkan ke backend/database atau alur deployment data yang sesuai.
+
+Jangan menghapus folder data atau file JSON yang sudah ada. Selalu buat backup sebelum mengganti file.

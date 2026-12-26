@@ -1,0 +1,62 @@
+MATHVERSE — TAHAP 5: PUSAT MANAJEMEN KONTEN
+================================================
+
+PAKET INI BERDASARKAN ZIP TAHAP 3 DAN MEMPERTAHANKAN STRUKTUR PROYEK ASLI.
+Tidak mengganti assets/supabase-config.js, kredensial, autentikasi, tabel lama,
+atau file presentasi/kuis/materi yang sudah ada.
+
+FITUR ADMIN
+-----------
+1. Materi, PPT, Infografis, Video, Kuis, Topik, dan Profil Website:
+   memakai modul Admin dan tabel contents/topics yang telah ada.
+2. Bank Rumus:
+   CRUD formula_bank (tabel ini sudah dibuat pada Tahap 4A), status draft/published,
+   topik, subbab, LaTeX, variabel JSON, contoh, urutan, dan tautan materi.
+3. Kalkulator & Lab Grafik:
+   menu konfigurasi untuk mengaktifkan/menonaktifkan kategori bawaan serta mengubah
+   label dan deskripsi konfigurasi. Mesin hitung dan mesin grafik aman yang sudah
+   ada tetap dipakai; Admin tidak menjalankan JavaScript bebas.
+4. Referensi:
+   CRUD buku/modul/jurnal/PDF/website, penulis, tahun, topik, URL, deskripsi,
+   urutan, draft/published. Pengunjung hanya melihat referensi published.
+
+LANGKAH PEMASANGAN
+------------------
+1. Buat cadangan folder proyek MathVerse saat ini.
+2. Ekstrak ZIP ini. Salin isi folder
+   MathVerse-Revisi-Tahap-3/mathverse-irma-test/ ke folder proyek lokal.
+3. Jangan menimpa assets/supabase-config.js dengan konfigurasi contoh. Pertahankan
+   file konfigurasi milik Anda yang berisi URL dan anon/publishable key.
+4. Buka Supabase Dashboard > SQL Editor. Jalankan satu kali file:
+   SQL-TAHAP-5-MANAJEMEN-LENGKAP.sql
+   SQL ini hanya menambah math_tool_configs dan references_library beserta RLS.
+   Jangan jalankan ulang jika sudah sukses.
+5. Tabel formula_bank dari Tahap 4A tidak perlu dibuat ulang.
+6. Buka halaman Admin dan login. Coba buat satu konfigurasi atau referensi berstatus
+   draft terlebih dahulu, lalu publikasikan untuk memeriksa halaman pengunjung.
+
+CATATAN PENTING / BATASAN VERSI INI
+-----------------------------------
+- Admin mengelola metadata konten kuis melalui modul yang sudah ada. Editor soal
+  dan bank jawaban per-butir belum dirombak pada paket ini; halaman kuis mandiri
+  yang sudah ada tetap dipertahankan.
+- Kalkulator dan Lab Grafik menggunakan mesin fungsi yang telah disediakan di kode.
+  Pengaturan Admin mengaktifkan/menonaktifkan kategori/preset dan menampilkan
+  labelnya; Admin belum dapat membuat algoritma kalkulator atau fungsi grafik baru
+  dari teks bebas. Penambahan algoritma baru tetap memerlukan perubahan kode aman.
+- File HTML PPT harus sudah ada di hosting/repository; Admin mengelola metadata/link,
+  bukan mengunggah dan menjalankan kode HTML secara langsung.
+- Relasi rumus ke materi disimpan melalui material_content_id dan topic_slug.
+  Tombol materi terkait menggunakan halaman topik yang dikenal pada proyek ini.
+  Jika topik baru dibuat, pastikan file halaman topiknya juga tersedia dan tambahkan
+  pemetaan rute pada assets/mathverse-tools-v3.js bila nama filenya berbeda.
+- Ranking tetap memakai implementasi lama. Pengelolaan moderasi/periode ranking
+  belum ditambahkan karena struktur tabel hasil kuis/ranking tidak tersedia dalam
+  skema yang diaudit; jangan membuat asumsi atau mengubah RLS ranking tanpa audit.
+
+PENGUJIAN YANG DILAKUKAN SAAT PEMBUATAN
+--------------------------------------
+- Pemeriksaan sintaks JavaScript dengan node --check untuk seluruh JS proyek.
+- Pemeriksaan arsip ZIP dan struktur file.
+- Belum dilakukan pengujian browser nyata, transaksi Supabase, upload Storage,
+  maupun uji multi-akun. Lakukan uji lokal setelah menjalankan SQL migrasi.

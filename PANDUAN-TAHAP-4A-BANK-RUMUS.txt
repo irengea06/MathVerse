@@ -1,0 +1,32 @@
+MATHVERSE - REVISI TAHAP 4A: BANK RUMUS
+
+ISI REVISI
+1. Admin memiliki menu Bank Rumus.
+2. Admin dapat menambah, mengedit, menghapus, mencari, dan memfilter rumus.
+3. Data rumus disimpan pada tabel Supabase public.formula_bank.
+4. Form mendukung topik, subbab, judul, LaTeX, penjelasan, variabel (JSON array), contoh, materi terkait, urutan, dan status.
+5. Preview LaTeX menggunakan MathJax.
+6. Halaman pengunjung mengambil rumus berstatus published dari Supabase.
+7. Jika tabel tidak dapat diakses atau belum berisi rumus published, halaman pengunjung tetap memakai 20 rumus bawaan Stage 3 sebagai cadangan.
+8. Kalkulator dan Lab Grafik tidak diubah.
+
+CARA MEMASANG
+1. Buat salinan/backup folder MathVerse yang sekarang.
+2. Ekstrak paket ini.
+3. Salin isi folder mathverse-irma-test ke folder proyek MathVerse, timpa file yang sama.
+4. Jangan timpa assets/supabase-config.js dengan konfigurasi dari perangkat lain. Paket mempertahankan file konfigurasi dari ZIP sumber, tetapi gunakan konfigurasi milik proyekmu sendiri.
+5. Pastikan SQL pembuatan tabel formula_bank Tahap 4A yang sebelumnya sudah berhasil dijalankan tetap ada. Tidak perlu menjalankan ulang SQL jika tabel dan kebijakannya sudah berhasil dibuat.
+6. Buka Admin, pilih Bank Rumus, tambahkan rumus, lalu publikasikan.
+7. Buka halaman pengunjung dan menu Bank Rumus. Hanya rumus published dari Supabase yang ditampilkan jika tersedia.
+
+FORMAT VARIABEL JSON
+[
+  {"symbol":"a","meaning":"suku pertama"},
+  {"symbol":"d","meaning":"beda antar suku"},
+  {"symbol":"n","meaning":"nomor suku"}
+]
+
+CATATAN PENGUJIAN
+- Pemeriksaan sintaks JavaScript (node --check) dilakukan pada admin.js, formula-bank-admin.js, dan mathverse-tools-v3.js.
+- Struktur HTML diperiksa dengan parser HTML.
+- Belum dilakukan pengujian browser langsung, login Admin, atau transaksi Supabase pada akun pengguna. Lakukan pengujian setelah memasang paket.

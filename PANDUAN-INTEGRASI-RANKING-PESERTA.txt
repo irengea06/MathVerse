@@ -1,0 +1,17 @@
+PANDUAN INTEGRASI RANKING PESERTA MATHVERSE
+
+1. Buka Supabase Dashboard > SQL Editor.
+2. Jalankan seluruh isi file SQL-RANKING-PESERTA-SUPABASE.sql satu kali.
+3. Pastikan tabel public.profiles memiliki kolom id, role, display_name dan akun peserta memiliki role viewer.
+4. Upload seluruh folder MathVerse hasil pembaruan ke hosting yang sama; jangan hanya mengunggah file HTML.
+5. Login melalui menu Masuk / Daftar Peserta. Selesaikan salah satu kuis. Hasil peserta yang login akan dikirim ke Supabase.
+6. Buka menu Ranking untuk melihat papan peringkat bersama.
+
+SISTEM POIN
+Setiap jawaban benar bernilai 10 poin. Total poin peserta adalah penjumlahan poin seluruh percobaan kuis yang tersimpan. Mengulang kuis akan menambahkan percobaan baru dan poin baru.
+
+CATATAN KEAMANAN DAN VALIDITAS
+- Browser mengirim jumlah jawaban benar setelah kuis selesai. Database mengikat hasil ke user_id dari sesi login, memeriksa role viewer, dan menghitung poin sebagai correct_answers x 10.
+- Karena kunci jawaban saat ini berada di HTML/JavaScript yang dikirim ke browser, sistem ini belum anti-kecurangan sepenuhnya. Untuk ranking kompetitif yang tahan manipulasi, validasi jawaban harus dipindahkan ke backend (misalnya Edge Function) dan kunci jawaban tidak boleh dikirim ke browser.
+- Ranking menampilkan nama tampilan dan agregat poin peserta; tidak menampilkan email.
+- Jangan pernah memasukkan service_role key ke file JavaScript/HTML. Gunakan publishable/anon key saja.

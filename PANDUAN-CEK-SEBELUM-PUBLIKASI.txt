@@ -1,0 +1,14 @@
+CHECKLIST UJI MATHVERSE TAHAP 5
+
+[ ] Cadangkan proyek lama.
+[ ] Pastikan assets/supabase-config.js tetap milik Anda.
+[ ] Jalankan SQL-TAHAP-5-MANAJEMEN-LENGKAP.sql satu kali.
+[ ] Login Admin berhasil.
+[ ] Bank Rumus: tambah draft, edit, publikasikan, dan cek di halaman pengunjung.
+[ ] Bank Rumus: pilih topik dan materi terkait; cek tombol Pelajari Materi Terkait.
+[ ] Kalkulator: nonaktifkan satu kategori lalu cek pilihan di pengunjung.
+[ ] Lab Grafik: nonaktifkan satu preset lalu cek pilihan di pengunjung.
+[ ] Referensi: tambah draft, publikasikan, edit, hapus, dan cek pencarian pengunjung.
+[ ] Materi/PPT/Infografis/Video/Kuis yang sudah ada masih tampil sesuai status.
+[ ] Cek console browser (F12) untuk error.
+[ ] Jika semua lolos, commit/push ke GitHub Pages.

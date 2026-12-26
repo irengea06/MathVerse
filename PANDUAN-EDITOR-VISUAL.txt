@@ -1,0 +1,37 @@
+MATHVERSE ADMIN — EDITOR VISUAL MATERI
+======================================
+
+FITUR BARU
+- Editor visual (WYSIWYG) untuk materi pembelajaran.
+- Format paragraf, judul, subjudul, tebal, miring, garis bawah.
+- Daftar bullet dan nomor.
+- Sisipkan tautan dan gambar menggunakan URL HTTP/HTTPS.
+- Sisipkan tabel sederhana.
+- Sisipkan rumus menggunakan sintaks LaTeX, misalnya \(U_n = a + (n-1)b\).
+- Pratinjau materi. Rumus akan dirender jika MathJax CDN dapat diakses.
+- Metadata subbab dan status Draft / Siap dipublikasikan.
+- Edit konten tersimpan tetap didukung.
+
+CARA MEMASANG
+1. Cadangkan folder project yang sekarang.
+2. Ekstrak ZIP ini.
+3. Salin folder mathverse-irma ke dalam C:\xampp\htdocs\mathverse-irma-admin-v1\
+   dan izinkan penggantian file jika diminta.
+4. Pastikan folder data yang sudah berisi topics.json tetap ikut ada. Paket ini menyertakan
+   data project saat ZIP dibuat, termasuk tujuh topik yang sudah terdaftar.
+5. Buka http://localhost/mathverse-irma-admin-v1/mathverse-irma/admin/
+6. Tekan Ctrl+F5, pilih Materi & Media, lalu klik Tambah Materi.
+
+PENYIMPANAN DAN BATASAN SAAT INI
+- Draft materi disimpan pada localStorage browser yang digunakan.
+- Ekspor materials.json tetap tersedia untuk menyalin data ke folder data secara manual.
+- Tombol status "Siap dipublikasikan" hanya menandai kesiapan konten; belum menerbitkan
+  materi ke halaman pengunjung.
+- Halaman pengunjung belum mengonsumsi materials.json secara dinamis. Integrasi tersebut
+  dan backend/database online merupakan tahap pengembangan berikutnya.
+- Pemuat rumus MathJax memakai CDN, sehingga pratinjau rumus memerlukan koneksi internet.
+- Gambar yang dimasukkan memakai URL publik; file gambar lokal belum diunggah otomatis.
+
+CATATAN
+Paket ini mempertahankan struktur HTML, CSS, JavaScript Vanilla, data JSON, dan menu Admin
+MathVerse yang telah ada. Jangan mencampur folder project ini dengan versi update-v2 lama.

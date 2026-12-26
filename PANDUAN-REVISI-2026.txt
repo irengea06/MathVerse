@@ -1,0 +1,35 @@
+MATHVERSE — REVISI AWAL 2026
+
+Isi paket:
+- index.html: halaman pengunjung dengan menu Materi Pembelajaran terpisah dihapus dari navigasi utama.
+- assets/mathverse-upgrade.js: tambahan interaksi kalkulator matematika, Lab Grafik, Bank Rumus, katalog kuis, ranking lokal, referensi awal, dan modal profil.
+- assets/style.css: gaya komponen tambahan dan responsif.
+- admin/index.html: menu Materi & Media di sidebar dan kartu pintas Materi di dashboard dihilangkan; modul lama tetap disimpan agar data/fungsi lama tidak hilang.
+- Seluruh file presentasi, kuis, aset, dan konfigurasi Supabase dari ZIP awal dipertahankan.
+
+CATATAN PENTING:
+1. Paket ini adalah tahap revisi antarmuka dan interaksi pengunjung, BUKAN rilis final seluruh sistem.
+2. Ranking saat ini hanya lokal pada perangkat/browser. Integrasi ranking bersama memerlukan tabel hasil kuis dan kebijakan akses Supabase.
+3. Bank Rumus dan Referensi saat ini menggunakan data awal di file JavaScript. Tahap berikutnya perlu dibuat CRUD Admin dan tabel Supabase agar dapat dikelola tanpa mengubah kode.
+4. Pengelolaan kalkulator dan Lab Grafik melalui konfigurasi Admin juga belum diimplementasikan pada tahap ini.
+5. Menu Admin untuk PPT, Kuis, Infografis, Video, dan Profil Website yang sudah ada dipertahankan. Menu Materi & Media disembunyikan dari navigasi, tetapi kode dan data modul lamanya tidak dihapus demi keamanan.
+6. Tidak ada perubahan pada assets/supabase-config.js, assets/supabase-client.js, atau skema database Supabase.
+7. Jangan unggah paket ini sebagai versi final GitHub Pages sebelum tahap integrasi Admin/database dan pengujian selesai.
+
+Cara uji lokal:
+- Ekstrak folder proyek ke htdocs XAMPP.
+- Buka melalui http://localhost/nama-folder/ (bukan file://).
+- Uji menu, kalkulator, grafik, pencarian rumus/referensi, modal profil, dan tautan kuis.
+
+
+PEMBETULAN TAHAP 2 (18-12-2026)
+- Navigasi pengunjung hanya menampilkan satu menu PPT Interaktif. Menu asli pada index.html dipertahankan; skrip upgrade tidak lagi menyisipkan menu PPT kedua.
+- Menu Kuis lama diarahkan menjadi satu menu Kuis & Latihan dan submenu lama dihapus.
+- File konfigurasi Supabase tetap dipertahankan.
+
+
+PEMBETULAN TAHAP 3 (18-12-2026)
+- Katalog Kuis pengunjung sekarang dirender ulang setelah pemuatan data asinkron selesai. Ini memperbaiki kondisi ketika daftar kuis kosong karena tampilan katalog diperiksa sebelum data Supabase selesai dimuat.
+- Menu Kelola Topik di Admin tetap dipertahankan. Menu ini bukan menu Materi untuk pengunjung; fungsinya mengelola kategori/topik yang dipakai untuk mengelompokkan kuis, PPT, video, infografis, dan konten lainnya.
+- Buka proyek melalui XAMPP/localhost, bukan dengan membuka index.html langsung (file://), agar fetch file JSON dan jalur relatif berjalan benar.
+- Untuk memverifikasi publikasi kuis: pastikan statusnya Dipublikasikan, URL/path kuis benar-benar tersedia pada folder website, lalu buka halaman pengunjung melalui localhost dan muat ulang.

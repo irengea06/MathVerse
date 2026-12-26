@@ -1,0 +1,37 @@
+MATHVERSE — VERSI PENGEMBANGAN AWAL
+
+1. Simpan/ekstrak folder mathverse-irma ke C:\xampp\htdocs\mathverse-irma (boleh gunakan nama folder berbeda, tetapi jangan memindahkan isi folder satu per satu).
+2. Buka XAMPP Control Panel, jalankan Apache.
+3. Buka browser: http://localhost/mathverse-irma/
+4. Jangan membuka index.html dengan klik dua kali (file://), karena daftar topik dibaca menggunakan fetch() dari JSON.
+
+YANG BERUBAH:
+- Daftar topik di sidebar dan kartu dashboard sekarang dibaca dari data/topics.json.
+- Enam topik awal sudah dimasukkan.
+- Topik 1 dan 2 mengarah ke halaman HTML yang sudah ada.
+- Topik 3–6 memiliki halaman placeholder sampai materinya siap.
+- Menu Video Pembelajaran sudah ditambahkan; data awal ada di data/videos.json (masih kosong).
+- Jumlah topik pada dashboard dihitung dari JSON, bukan angka hard-code.
+
+MENAMBAH TOPIK:
+Tambahkan objek baru ke data/topics.json dengan id unik, slug, title, shortTitle, description, page, status, hasMaterial, hasQuiz. Setelah itu refresh browser. Jika halaman belum dibuat, gunakan page: null dan status: coming-soon.
+
+PENTING UNTUK UPDATE DOSEN:
+Versi ini masih berjalan lokal di XAMPP. Perubahan di komputer kamu belum dapat dilihat dosen dari link publik. Nanti kita siapkan hosting dan penyimpanan online/CMS dengan akses Admin, lalu dosen akan memakai satu URL publik yang tetap.
+
+Backup project asli sebelum mengganti folder lama. Versi ini merupakan fondasi awal, belum termasuk Admin Panel online, autentikasi, database, dan sistem publish.
+
+
+PEMBARUAN V2:
+- Dashboard tidak lagi menampilkan kartu daftar topik.
+- Semua topik hanya ditampilkan melalui menu Materi Pembelajaran.
+- Menu Infografis dan halaman galeri sudah ditambahkan.
+- Tambahkan konten melalui data/infographics.json. Petunjuk ada di data/README-infografis.txt.
+
+
+ADMIN PANEL (PROTOTIPE LOKAL)
+- Buka: http://localhost/mathverse-irma/admin/
+- Saat ini Admin dapat mengelola daftar topik sebagai draft pada browser yang digunakan.
+- Klik Ekspor JSON, lalu ganti file data/topics.json dengan hasil ekspor untuk memperbarui katalog website lokal.
+- Draft localStorage tidak otomatis terlihat oleh pengunjung atau perangkat lain.
+- Jangan publikasikan halaman admin tanpa autentikasi server-side. Login aman, database online, upload file, dan tombol Publish akan dibuat pada tahap backend.
