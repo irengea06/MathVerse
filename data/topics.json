@@ -1,0 +1,79 @@
+[
+  {
+    "id": 1,
+    "slug": "barisan-deret",
+    "title": "Barisan dan Deret",
+    "shortTitle": "Barisan & Deret",
+    "description": "Mengenal pola bilangan, barisan aritmetika, geometri, dan deret.",
+    "page": "barisan-deret.html",
+    "status": "available",
+    "hasMaterial": true,
+    "hasQuiz": false
+  },
+  {
+    "id": 2,
+    "slug": "trigonometri",
+    "title": "Trigonometri dan Sistem Koordinat",
+    "shortTitle": "Trigonometri & Sistem Koordinat",
+    "description": "Mempelajari sudut, perbandingan trigonometri, identitas, dan koordinat.",
+    "page": "trigonometri.html",
+    "status": "available",
+    "hasMaterial": true,
+    "hasQuiz": false
+  },
+  {
+    "id": 3,
+    "slug": "matriks",
+    "title": "Matriks",
+    "shortTitle": "Matriks",
+    "description": "Ruang topik sudah disiapkan. Materi dapat ditambahkan kemudian.",
+    "page": null,
+    "status": "coming-soon",
+    "hasMaterial": false,
+    "hasQuiz": false
+  },
+  {
+    "id": 4,
+    "slug": "logika-matematika",
+    "title": "Logika Matematika",
+    "shortTitle": "Logika Matematika",
+    "description": "Ruang topik sudah disiapkan. Materi dapat ditambahkan kemudian.",
+    "page": null,
+    "status": "coming-soon",
+    "hasMaterial": false,
+    "hasQuiz": false
+  },
+  {
+    "id": 5,
+    "slug": "matematika-dalam-ti",
+    "title": "Matematika dalam Teknologi Informasi",
+    "shortTitle": "Matematika dalam TI",
+    "description": "Ruang topik sudah disiapkan. Materi dapat ditambahkan kemudian.",
+    "page": null,
+    "status": "coming-soon",
+    "hasMaterial": false,
+    "hasQuiz": false
+  },
+  {
+    "id": 6,
+    "slug": "aplikasi-matematika",
+    "title": "Aplikasi Matematika",
+    "shortTitle": "Aplikasi Matematika",
+    "description": "Ruang topik sudah disiapkan. Materi dapat ditambahkan kemudian.",
+    "page": null,
+    "status": "coming-soon",
+    "hasMaterial": false,
+    "hasQuiz": false
+  },
+  {
+    "id": 7,
+    "slug": "kalkulus-dasar",
+    "title": "Kalkulus Dasar",
+    "shortTitle": "Kalkulus",
+    "description": "Mempelajari konsep dasar limit, turunan, dan integral.",
+    "page": null,
+    "status": "coming-soon",
+    "hasMaterial": false,
+    "hasQuiz": false
+  }
+]
