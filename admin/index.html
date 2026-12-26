@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MathVerse Admin</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="admin.css">
+  <script>window.MathJax={tex:{inlineMath:[["\\(","\\)"],["$","$"]],displayMath:[["\\[","\\]"]]},chtml:{matchFontHeight:false}};</script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body class="auth-pending">
+<div class="admin-layout">
+  <aside class="sidebar">
+    <a class="brand" href="../index.html"><span>✦</span> MathVerse <small>ADMIN</small></a>
+    <div class="admin-user"><div class="avatar">A</div><div><b>Administrator</b><small>Pengelola konten</small></div></div>
+    <p class="nav-label">PENGELOLAAN</p>
+    <button class="nav-item active" data-view="overview">▦ <span>Ringkasan</span></button>
+    <button class="nav-item" data-view="topics">▤ <span>Kelola Topik</span></button>
+    
+    <button class="nav-item" data-view="presentations">▧ <span>PPT Interaktif</span></button>
+    <button class="nav-item" data-view="infographics">▧ <span>Infografis</span></button>
+    <button class="nav-item" data-view="videos">▶ <span>Video</span></button>
+    <button class="nav-item" data-view="quizzes">☷ <span>Kuis</span></button>
+    <button class="nav-item" data-view="formulas">∑ <span>Bank Rumus</span></button>
+    <button class="nav-item" data-view="tools">⚙ <span>Kalkulator & Lab Grafik</span></button>
+    <button class="nav-item" data-view="references">📚 <span>Referensi</span></button>
+    <button class="nav-item" data-view="profile">◉ <span>Profil Website</span></button>
+    <div class="sidebar-bottom"><a href="../index.html">← Kembali ke MathVerse</a></div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><div><span class="eyebrow">CONTENT MANAGEMENT</span><h1>Admin Panel</h1></div><a class="public-link" href="../index.html" target="_blank" rel="noopener">Lihat Website ↗</a></header>
+    <div class="notice"><b>Terhubung ke Supabase</b><span>Draft dan konten yang dipublikasikan disimpan ke database cloud. Hanya konten berstatus dipublikasikan yang tampil di halaman pengunjung.</span><button class="secondary" id="logout-button" type="button">Keluar</button></div>
+
+    <section class="view active" id="view-overview">
+      <div class="welcome"><div><span class="eyebrow">MATHVERSE WORKSPACE</span><h2>Kelola pengalaman belajar.</h2><p>Atur topik dan seluruh media pembelajaran MathVerse dari satu tempat.</p><button class="primary" id="go-content">+ Kelola Konten</button></div><div class="orb">✦</div></div>
+      <div class="stats"><article><span>Total topik</span><b id="stat-topics">—</b></article><article><span>Materi & media</span><b id="stat-content">—</b></article><article><span>Draft lokal</span><b id="stat-draft">Tidak</b></article></div>
+      <div class="panel"><div class="panel-head"><div><h3>Topik terbaru</h3><p>Daftar topik yang terdaftar di MathVerse.</p></div><button class="secondary" id="view-all">Lihat semua</button></div><div id="recent-list" class="recent-list"></div></div>
+      <div class="panel quick-panel"><div class="panel-head"><div><h3>Kelola konten</h3><p>Pilih jenis konten yang ingin ditambahkan.</p></div></div><div class="quick-grid">
+        
+        <button data-open-module="presentations"><b>📽️ PPT Interaktif</b><small>Link presentasi atau file</small></button>
+        <button data-open-module="infographics"><b>🖼️ Infografis</b><small>Gambar dan file infografis</small></button>
+        <button data-open-module="videos"><b>🎬 Video</b><small>YouTube atau video pembelajaran</small></button>
+        <button data-open-module="quizzes"><b>📝 Kuis</b><small>Bank soal per topik</small></button>
+      </div></div>
+    </section>
+
+    <section class="view" id="view-topics">
+      <div class="section-head"><div><span class="eyebrow">KATALOG PEMBELAJARAN</span><h2>Kelola Topik</h2><p>Tambah, ubah, atau hapus topik. Tidak ada batas jumlah topik dari sisi antarmuka.</p></div><button class="primary" id="add-topic">+ Tambah Topik</button></div>
+      <div class="toolbar"><input type="search" id="search-topic" placeholder="Cari topik..."><div class="toolbar-actions"><button class="secondary" id="import-json">Impor JSON</button><button class="secondary" id="export-json">Ekspor JSON</button><button class="ghost" id="reset-draft">Buang draft topik</button><input type="file" id="json-file" accept=".json,application/json" hidden></div></div>
+      <div class="table-wrap"><table><thead><tr><th>Topik</th><th>Status</th><th>Materi</th><th>Aksi</th></tr></thead><tbody id="topic-table"></tbody></table></div>
+      <p class="helper">Ekspor akan mengunduh <code>topics.json</code>. Salin hasilnya ke folder <code>data</code> untuk memperbarui daftar topik di website.</p>
+    </section>
+
+    <section class="view" id="view-materials"><div class="section-head"><div><span class="eyebrow">CONTENT LIBRARY</span><h2>Materi Pembelajaran</h2><p>Kelola materi dan subbab untuk setiap topik.</p></div><button class="primary" id="add-materials">+ Tambah Materi</button></div><div class="content-toolbar"><label>Filter topik<select id="filter-materials"></select></label><div class="toolbar-actions"><button class="secondary" data-export="materials">Ekspor materials.json</button></div></div><div id="list-materials" class="content-list"></div></section>
+
+    <section class="view" id="view-presentations"><div class="section-head"><div><span class="eyebrow">PRESENTATION LIBRARY</span><h2>PPT Interaktif</h2><p>Simpan tautan presentasi, PDF, atau file presentasi yang akan ditampilkan untuk setiap topik.</p></div><button class="primary" id="add-presentations">+ Tambah PPT</button></div><div class="content-toolbar"><label>Filter topik<select id="filter-presentations"></select></label><div class="toolbar-actions"><button class="secondary" data-export="presentations">Ekspor presentations.json</button></div></div><div id="list-presentations" class="content-list"></div></section>
+
+    <section class="view" id="view-infographics"><div class="section-head"><div><span class="eyebrow">VISUAL LEARNING</span><h2>Infografis</h2><p>Kelola gambar infografis dan file unduhan berdasarkan topik.</p></div><button class="primary" id="add-infographics">+ Tambah Infografis</button></div><div class="content-toolbar"><label>Filter topik<select id="filter-infographics"></select></label><div class="toolbar-actions"><button class="secondary" data-export="infographics">Ekspor infographics.json</button></div></div><div id="list-infographics" class="content-list"></div></section>
+
+    <section class="view" id="view-videos"><div class="section-head"><div><span class="eyebrow">VIDEO LIBRARY</span><h2>Video Pembelajaran</h2><p>Tambahkan video YouTube atau tautan video yang dapat diakses pengunjung.</p></div><button class="primary" id="add-videos">+ Tambah Video</button></div><div class="content-toolbar"><label>Filter topik<select id="filter-videos"></select></label><div class="toolbar-actions"><button class="secondary" data-export="videos">Ekspor videos.json</button></div></div><div id="list-videos" class="content-list"></div></section>
+
+    <section class="view" id="view-quizzes"><div class="section-head"><div><span class="eyebrow">ASSESSMENT CENTER</span><h2>Kuis & Latihan</h2><p>Buat dan kelola soal pilihan ganda, kunci jawaban, serta pembahasan langsung dari Admin.</p></div><button class="primary" id="add-quizzes">+ Tambah Kuis</button></div><div class="content-toolbar"><label>Filter topik<select id="filter-quizzes"></select></label><div class="toolbar-actions"><button class="secondary" data-export="quizzes">Ekspor quizzes.json</button></div></div><div id="list-quizzes" class="content-list"></div></section>
+    <section class="view" id="view-formulas">
+      <div class="section-head"><div><span class="eyebrow">FORMULA LIBRARY</span><h2>Bank Rumus</h2><p>Kelola rumus, keterangan, variabel, contoh, dan publikasi untuk halaman pengunjung.</p></div><button class="primary" id="formula-add">+ Tambah Rumus</button></div>
+      <div class="formula-admin-toolbar"><input type="search" id="formula-admin-search" placeholder="Cari judul, rumus, atau subbab..."><select id="formula-admin-topic"><option value="">Semua topik</option></select><select id="formula-admin-status"><option value="">Semua status</option><option value="draft">Draft</option><option value="published">Dipublikasikan</option></select></div>
+      <div id="formula-admin-list" class="content-list"><div class="empty-content">Memuat Bank Rumus...</div></div>
+      <p class="helper">Rumus yang berstatus Dipublikasikan akan tampil di halaman pengunjung. Perubahan draft tidak terlihat oleh pengunjung.</p>
+    </section>
+
+
+    <section class="view" id="view-tools">
+      <div class="section-head"><div><span class="eyebrow">INTERACTIVE TOOLS</span><h2>Kalkulator & Lab Grafik</h2><p>Atur ketersediaan, judul, deskripsi, dan preset bawaan. Mesin hitung dan mesin grafik tetap menggunakan fungsi aman yang telah tersedia.</p></div></div>
+      <div class="tools-summary" id="tools-summary"></div><div class="panel"><h3>Kalkulator</h3><p class="helper">Atur sembilan kalkulator bawaan, identitas tampilan, status, serta parameter konfigurasi.</p><div id="calc-config-list" class="content-list"></div></div>
+      <div class="panel"><h3>Lab Grafik</h3><p class="helper">Atur enam fungsi grafik bawaan dan data preset/parameter yang ditawarkan kepada pengunjung.</p><div id="graph-config-list" class="content-list"></div></div>
+      <dialog id="tool-config-dialog"><form id="tool-config-form"><div class="dialog-head"><h2 id="tool-config-heading">Edit Konfigurasi</h2><button type="button" class="close" id="tool-config-close">×</button></div><input id="tool-config-id" type="hidden"><input id="tool-config-kind" type="hidden"><label>Nama tampilan<input id="tool-config-title" required></label><label>Deskripsi<textarea id="tool-config-description" rows="3"></textarea></label><label class="check-label"><input type="checkbox" id="tool-config-enabled"> Aktif untuk pengunjung</label><label>Konfigurasi lanjutan (JSON)<textarea id="tool-config-data" rows="8" spellcheck="false" placeholder='{"presets":[],"parameters":{}}'></textarea><small class="form-hint">Simpan preset dan parameter khusus. Hanya data konfigurasi; mesin perhitungan tetap memakai fungsi aman bawaan.</small></label><div class="dialog-actions"><button type="button" class="secondary" id="tool-config-cancel">Batal</button><button class="primary">Simpan</button></div><p id="tool-config-status" class="helper"></p></form></dialog>
+    </section>
+    <section class="view" id="view-references">
+      <div class="section-head"><div><span class="eyebrow">REFERENCE LIBRARY</span><h2>Referensi</h2><p>Kelola buku, modul, jurnal, PDF, dan sumber belajar.</p></div><button class="primary" id="reference-add">+ Tambah Referensi</button></div>
+      <div class="content-toolbar"><input id="reference-search" type="search" placeholder="Cari judul, penulis, penerbit..."><select id="reference-status"><option value="">Semua status</option><option value="draft">Draft</option><option value="published">Dipublikasikan</option></select></div><div id="reference-list" class="content-list"></div>
+      <dialog id="reference-dialog"><form id="reference-form"><div class="dialog-head"><h2 id="reference-heading">Tambah Referensi</h2><button type="button" class="close" id="reference-close">×</button></div><input id="reference-id" type="hidden"><label>Judul sumber<input id="reference-title" required maxlength="220"></label><label>Penulis / Institusi<input id="reference-author" maxlength="180"></label><div class="form-row"><label>Tahun<input id="reference-year" type="number" min="1000" max="2200"></label><label>Jenis<select id="reference-type"><option>Buku</option><option>Modul</option><option>Jurnal</option><option>PDF</option><option>Website</option><option>Lainnya</option></select></label></div><label>Topik terkait<select id="reference-topic"><option value="">Umum</option></select></label><label>URL / tautan PDF<input id="reference-url" type="url" placeholder="https://..."></label><label>Deskripsi<textarea id="reference-description" rows="3"></textarea></label><div class="form-row"><label>Status<select id="reference-publish"><option value="draft">Draft</option><option value="published">Dipublikasikan</option></select></label><label>Urutan<input id="reference-order" type="number" value="0"></label></div><div class="dialog-actions"><button type="button" class="secondary" id="reference-cancel">Batal</button><button class="primary">Simpan Referensi</button></div><p class="helper" id="reference-form-status"></p></form></dialog>
+    </section>
+
+    <section class="view" id="view-profile">
+      <div class="section-head"><div><span class="eyebrow">WEBSITE IDENTITY</span><h2>Profil Website</h2><p>Atur identitas yang ditampilkan di sidebar halaman pengunjung.</p></div></div>
+      <div class="panel profile-editor-panel">
+        <form id="site-profile-form" class="profile-editor-form">
+          <div class="profile-preview"><img id="admin-profile-preview" src="https://ui-avatars.com/api/?name=Irma&background=7C3AED&color=fff" alt="Pratinjau foto profil"><div><b>Pratinjau profil pengunjung</b><small>Perubahan akan terlihat setelah disimpan dan halaman pengunjung dimuat ulang.</small></div></div>
+          <label>Nama tampilan<input id="site-profile-name" maxlength="100" required value="Irma Alfa Innes Gea"></label>
+          <label>Keterangan profil<input id="site-profile-subtitle" maxlength="140" value="Tifa 1 • Matematika Dasar"></label>
+          <label>URL foto profil<input id="site-profile-avatar" type="url" placeholder="https://contoh.com/foto-profil.jpg"><small class="helper">Masukkan URL gambar publik (HTTPS). Unggah gambar ke layanan penyimpanan publik terlebih dahulu, lalu tempel tautannya.</small></label>
+          <div class="dialog-actions"><button class="primary" type="submit" id="save-site-profile">Simpan Profil</button></div>
+          <p class="helper">Profil ini berbeda dari akun login Admin. Pengaturan ini mengubah identitas yang terlihat oleh pengunjung, bukan email atau password akun.</p>
+          <p id="site-profile-status" class="helper" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+</div>
+
+<dialog id="topic-dialog"><form id="topic-form" method="dialog"><div class="dialog-head"><div><span class="eyebrow">DATA TOPIK</span><h2 id="dialog-title">Tambah Topik</h2></div><button type="button" class="close" id="close-dialog">×</button></div><input type="hidden" id="topic-id"><label>Nama topik<input id="topic-title" required maxlength="100" placeholder="Contoh: Kalkulus Dasar"></label><label>Judul singkat<input id="topic-short" maxlength="60" placeholder="Contoh: Kalkulus"></label><label>Slug / ID URL<input id="topic-slug" required pattern="[a-z0-9]+(?:-[a-z0-9]+)*" placeholder="kalkulus-dasar"><small>Gunakan huruf kecil, angka, dan tanda hubung.</small></label><label>Deskripsi<textarea id="topic-description" rows="3" maxlength="240" placeholder="Deskripsi singkat topik..."></textarea></label><label>Halaman materi (opsional)<input id="topic-page" placeholder="misalnya: kalkulus.html"></label><div class="form-row"><label>Status<select id="topic-status"><option value="coming-soon">Segera hadir</option><option value="available">Tersedia</option></select></label><label class="check-label"><input type="checkbox" id="topic-material"> Materi tersedia</label></div><div class="dialog-actions"><button type="button" class="secondary" id="cancel-dialog">Batal</button><button class="primary" type="submit">Simpan Topik</button></div></form></dialog>
+
+<dialog id="content-dialog"><form id="content-form" method="dialog"><div class="dialog-head"><div><span class="eyebrow" id="content-eyebrow">CONTENT MANAGEMENT</span><h2 id="content-dialog-title">Tambah Konten</h2></div><button type="button" class="close" id="close-content-dialog">×</button></div><input type="hidden" id="content-id"><input type="hidden" id="content-type"><div id="content-fields"></div><div class="dialog-actions"><button type="button" class="secondary" id="cancel-content-dialog">Batal</button><button class="primary" type="submit">Simpan Konten</button></div></form></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<dialog id="formula-dialog"><form id="formula-form"><div class="dialog-head"><div><span class="eyebrow">FORMULA MANAGEMENT</span><h2 id="formula-dialog-title">Tambah Rumus</h2></div><button type="button" class="close" id="formula-close">×</button></div>
+<input type="hidden" id="formula-id">
+<label>Topik<select id="formula-topic" required></select></label>
+<label>Subbab<input id="formula-subchapter" maxlength="140" placeholder="Contoh: Barisan Aritmetika"></label>
+<label>Judul rumus<input id="formula-title" required maxlength="180" placeholder="Contoh: Suku ke-n Aritmetika"></label>
+<label>Rumus LaTeX<textarea id="formula-latex" rows="3" required placeholder="U_n = a + (n-1)d"></textarea><small>Gunakan sintaks LaTeX. Preview akan ditampilkan di bawah.</small></label>
+<div class="formula-preview" id="formula-preview">Preview rumus</div>
+<label>Penjelasan<textarea id="formula-explanation" rows="3" placeholder="Jelaskan kegunaan dan kondisi rumus."></textarea></label>
+<label>Variabel (format JSON)<textarea id="formula-variables" rows="4" placeholder='[{"symbol":"a","meaning":"Suku pertama"}]'></textarea><small>Isi sebagai array JSON. Contoh: [{"symbol":"a","meaning":"suku pertama"}]</small></label>
+<label>Contoh penerapan<textarea id="formula-example" rows="3" placeholder="Tuliskan contoh dan penyelesaiannya."></textarea></label>
+<label>Materi terkait (opsional)<select id="formula-material"><option value="">Tidak dihubungkan</option></select></label>
+<label>Urutan tampilan<input id="formula-order" type="number" step="1" value="0"></label>
+<div class="dialog-actions"><button type="button" class="secondary" id="formula-cancel">Batal</button><button class="primary" type="submit" id="formula-save">Simpan sebagai Draft</button></div>
+<p class="helper" id="formula-form-status" role="status"></p></form></dialog>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../assets/supabase-config.js"></script>
+<script src="../assets/supabase-client.js"></script>
+<script src="admin.js"></script>
+<script src="formula-bank-admin.js"></script>
+<script src="advanced-admin.js"></script>
+</body></html>
