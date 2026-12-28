@@ -5,23 +5,47 @@
   window.mathVerseSupabase = window.mathVerseCloudReady ? window.supabase.createClient(cfg.url, cfg.anonKey) : null;
 
   window.mathVerseRequireAdmin = async function () {
-    if (!window.mathVerseCloudReady) {
+    const loginUrl = new URL('login.html', window.location.href).href;
+
+    // Fail closed: dashboard tetap tersembunyi jika Supabase belum siap.
+    if (!window.mathVerseCloudReady || !window.mathVerseSupabase) {
+      document.body.classList.add('auth-pending');
+      location.replace(loginUrl);
+      return false;
+    }
+
+    try {
+      const client = window.mathVerseSupabase;
+      const { data: { session }, error: sessionError } = await client.auth.getSession();
+
+      if (sessionError || !session) {
+        document.body.classList.add('auth-pending');
+        location.replace(loginUrl);
+        return false;
+      }
+
+      const { data: profile, error: profileError } = await client
+        .from('profiles')
+        .select('role')
+        .eq('id', session.user.id)
+        .maybeSingle();
+
+      if (profileError || profile?.role !== 'admin') {
+        document.body.classList.add('auth-pending');
+        await client.auth.signOut();
+        location.replace(loginUrl);
+        return false;
+      }
+
+      // Hanya sesi dengan role admin yang boleh menampilkan dashboard.
       document.body.classList.remove('auth-pending');
-      alert('Supabase belum dikonfigurasi. Isi assets/supabase-config.js terlebih dahulu.');
+      return true;
+    } catch (error) {
+      console.error('Pemeriksaan akses Admin gagal:', error);
+      document.body.classList.add('auth-pending');
+      location.replace(loginUrl);
       return false;
     }
-    const client = window.mathVerseSupabase;
-    const { data: { session } } = await client.auth.getSession();
-    if (!session) { location.href = 'login.html'; return false; }
-    const { data: profile, error } = await client.from('profiles').select('role').eq('id', session.user.id).single();
-    if (error || profile?.role !== 'admin') {
-      await client.auth.signOut();
-      alert('Akun ini belum memiliki akses Admin MathVerse.');
-      location.href = 'login.html';
-      return false;
-    }
-    document.body.classList.remove('auth-pending');
-    return true;
   };
 
   window.mathVerseCloud = {
