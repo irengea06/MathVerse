@@ -1,6 +1,7 @@
-/* MathVerse — penyimpanan hasil kuis peserta ke Supabase.
-   Catatan: skor dihitung di browser; integrasi ini mengikat hasil ke akun peserta,
-   tetapi belum merupakan sistem anti-kecurangan karena kunci jawaban ada di halaman kuis. */
+/* MathVerse — penyimpanan hasil Kuis & Latihan ke Supabase.
+   RPC submit_quiz_result menetapkan source='practice' di server.
+   Evaluasi PPT tidak boleh memanggil fungsi ini.
+   Skor dihitung di browser; ini bukan sistem anti-kecurangan penuh. */
 (()=>{
   const config=window.MATHVERSE_SUPABASE_CONFIG;
   const ready=!!(window.supabase&&config&&config.url&&config.anonKey);
@@ -36,8 +37,8 @@
         p_correct_answers:correctCount,p_total_questions:totalCount
       });
       if(error)throw error;
-      status(`Berhasil disimpan ke ranking bersama: ${correctCount} jawaban benar × 10 = ${points} poin.`);
-      window.dispatchEvent(new CustomEvent('mathverse:score-saved',{detail:{quizId,points}}));
+      status(`Berhasil disimpan ke ranking: ${correctCount} jawaban benar × 10 = ${points} poin.`);
+      window.dispatchEvent(new CustomEvent('mathverse:score-saved',{detail:{quizId,points,source:'practice'}}));
     }catch(error){
       console.error('MathVerse score save:',error);
       status('Hasil kuis belum berhasil disimpan ke Supabase: '+(error.message||'Kesalahan koneksi.'),true);
