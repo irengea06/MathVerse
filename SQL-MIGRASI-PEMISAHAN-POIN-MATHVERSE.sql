@@ -71,6 +71,43 @@ begin
 end;
 $$;
 
+
+-- Rekap khusus Admin. Hanya akun ber-role admin yang dapat membaca data ini.
+create or replace function public.get_admin_participant_stats()
+returns table (
+  participant_name text,
+  total_points bigint,
+  quiz_attempts bigint,
+  last_attempt timestamptz
+)
+language plpgsql
+stable
+security definer
+set search_path = public, auth
+as $
+begin
+  if auth.uid() is null or not exists (
+    select 1 from public.profiles me
+    where me.id = auth.uid() and me.role = 'admin'
+  ) then
+    raise exception 'Akses hanya untuk Admin MathVerse.';
+  end if;
+
+  return query
+  select coalesce(nullif(trim(p.display_name), ''), 'Peserta MathVerse')::text,
+         coalesce(sum(r.points), 0)::bigint,
+         count(r.id)::bigint,
+         max(r.created_at)
+  from public.profiles p
+  left join public.participant_quiz_results r
+    on r.user_id = p.id and r.source = 'practice'
+  where p.role = 'viewer'
+  group by p.id, p.display_name
+  order by coalesce(sum(r.points), 0) desc,
+           coalesce(nullif(trim(p.display_name), ''), 'Peserta MathVerse') asc;
+end;
+$;
+
 -- Ranking publik hanya mengakumulasi hasil practice.
 create or replace function public.get_participant_leaderboard()
 returns table (
@@ -101,8 +138,10 @@ $$;
 revoke all on public.participant_quiz_results from anon, authenticated;
 revoke all on function public.submit_quiz_result(text,text,integer,integer) from public;
 revoke all on function public.get_participant_leaderboard() from public;
+revoke all on function public.get_admin_participant_stats() from public;
 grant execute on function public.submit_quiz_result(text,text,integer,integer) to authenticated;
 grant execute on function public.get_participant_leaderboard() to anon, authenticated;
+grant execute on function public.get_admin_participant_stats() to authenticated;
 
 comment on column public.participant_quiz_results.source is
   'practice = Kuis & Latihan yang dihitung ke ranking; presentation = evaluasi PPT yang tidak dihitung.';
