@@ -24,6 +24,8 @@
     <button class="nav-item" data-view="formulas">∑ <span>Bank Rumus</span></button>
     <button class="nav-item" data-view="tools">⚙ <span>Kalkulator & Lab Grafik</span></button>
     <button class="nav-item" data-view="references">📚 <span>Referensi</span></button>
+    <button class="nav-item" data-view="participants">♙ <span>Data Peserta</span></button>
+    <button class="nav-item" data-view="ranking">🏆 <span>Ranking Peserta</span></button>
     <button class="nav-item" data-view="profile">◉ <span>Profil Website</span></button>
     <div class="sidebar-bottom"><a href="../index.html">← Kembali ke MathVerse</a></div>
   </aside>
@@ -80,6 +82,17 @@
       <dialog id="reference-dialog"><form id="reference-form"><div class="dialog-head"><h2 id="reference-heading">Tambah Referensi</h2><button type="button" class="close" id="reference-close">×</button></div><input id="reference-id" type="hidden"><label>Judul sumber<input id="reference-title" required maxlength="220"></label><label>Penulis / Institusi<input id="reference-author" maxlength="180"></label><div class="form-row"><label>Tahun<input id="reference-year" type="number" min="1000" max="2200"></label><label>Jenis<select id="reference-type"><option>Buku</option><option>Modul</option><option>Jurnal</option><option>PDF</option><option>Website</option><option>Lainnya</option></select></label></div><label>Topik terkait<select id="reference-topic"><option value="">Umum</option></select></label><label>URL / tautan PDF<input id="reference-url" type="url" placeholder="https://..."></label><label>Deskripsi<textarea id="reference-description" rows="3"></textarea></label><div class="form-row"><label>Status<select id="reference-publish"><option value="draft">Draft</option><option value="published">Dipublikasikan</option></select></label><label>Urutan<input id="reference-order" type="number" value="0"></label></div><div class="dialog-actions"><button type="button" class="secondary" id="reference-cancel">Batal</button><button class="primary">Simpan Referensi</button></div><p class="helper" id="reference-form-status"></p></form></dialog>
     </section>
 
+    <section class="view" id="view-participants">
+      <div class="section-head"><div><span class="eyebrow">PARTICIPANT DATA</span><h2>Data Peserta</h2><p>Rekap poin dan jumlah percobaan dari Kuis & Latihan saja.</p></div><button class="secondary" id="refresh-participants">↻ Perbarui</button></div>
+      <div class="stats"><article><span>Total peserta</span><b id="participant-count">—</b></article><article><span>Total poin practice</span><b id="participant-points">—</b></article><article><span>Total percobaan</span><b id="participant-attempts">—</b></article></div>
+      <div class="table-wrap"><table><thead><tr><th>Peserta</th><th>Total poin</th><th>Percobaan kuis</th><th>Aktivitas terakhir</th></tr></thead><tbody id="participant-table"><tr><td colspan="4">Tekan Perbarui untuk memuat data.</td></tr></tbody></table></div>
+      <p class="helper">Evaluasi di dalam PPT Interaktif tidak masuk ke rekap ini.</p>
+    </section>
+    <section class="view" id="view-ranking">
+      <div class="section-head"><div><span class="eyebrow">LEADERBOARD</span><h2>Ranking Peserta</h2><p>Peringkat berdasarkan akumulasi poin Kuis & Latihan.</p></div><button class="secondary" id="refresh-ranking">↻ Perbarui</button></div>
+      <div class="panel"><div id="admin-ranking-list" class="content-list"><div class="empty-content">Tekan Perbarui untuk memuat ranking.</div></div></div>
+    </section>
+
     <section class="view" id="view-profile">
       <div class="section-head"><div><span class="eyebrow">WEBSITE IDENTITY</span><h2>Profil Website</h2><p>Atur identitas yang ditampilkan di sidebar halaman pengunjung.</p></div></div>
       <div class="panel profile-editor-panel">
@@ -122,4 +135,5 @@
 <script src="admin.js?v=admin-auth-2"></script>
 <script src="formula-bank-admin.js"></script>
 <script src="advanced-admin.js"></script>
+<script src="participant-admin.js?v=practice-ranking-1"></script>
 </body></html>
