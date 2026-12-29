@@ -6,9 +6,11 @@ PANDUAN MIGRASI — POIN & RANKING MATHVERSE
 4. Pastikan query berikut menghasilkan dua kolom dan nilai source hanya practice/presentation:
    select source, count(*) from public.participant_quiz_results group by source;
 5. Kuis & Latihan tetap mengirim hasil melalui RPC submit_quiz_result. RPC ini sekarang menetapkan source='practice' di server.
-6. Ranking get_participant_leaderboard hanya menjumlahkan source='practice'.
-7. Evaluasi di dalam PPT Interaktif tidak boleh memanggil MathVerseParticipantScore.save() atau RPC submit_quiz_result. Nilainya harus dihitung lokal/terpisah.
-8. Uji dengan akun peserta:
+6. Ranking peserta get_participant_leaderboard hanya menjumlahkan source='practice'.
+7. Menu Admin → Data Peserta dan Ranking Peserta memakai RPC get_admin_participant_stats. Akses RPC dibatasi untuk profiles.role='admin'.
+8. Pastikan akun Admin memiliki role admin dan akun peserta memiliki role viewer.
+9. Evaluasi di dalam PPT Interaktif tidak boleh memanggil MathVerseParticipantScore.save() atau RPC submit_quiz_result. Nilainya harus dihitung lokal/terpisah.
+10. Uji dengan akun peserta:
    - Kerjakan satu kuis Kuis & Latihan dengan 2 jawaban benar. Pastikan bertambah 20 poin dan 1 percobaan.
    - Ulangi kuis. Pastikan poin bertambah lagi dan percobaan menjadi 2.
    - Kerjakan evaluasi PPT. Pastikan poin dan jumlah percobaan ranking tidak berubah.
